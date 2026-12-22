@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPSC-CCE-72 | Prep Hub</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #f59e0b;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 0.25rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.75rem 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    nav button {
+      border: none;
+      background: #e5e7eb;
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sub-tabs button {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-tabs button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111827;
+    }
+
+    .note-pane {
+      display: none;
+    }
+
+    .note-pane.active {
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      margin: 0.45rem 0;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f9fafb;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .quiz-option:hover {
+      background: #eef2ff;
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.75rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BPSC-CCE-72 Preparation Hub</h1>
+    <p>Previous Year Questions • Subject Notes • Current Affairs • Videos • Practice Quiz</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showSection('pyq', this)">PYQs</button>
+    <button onclick="showSection('notes', this)">Notes</button>
+    <button onclick="showSection('current-affairs', this)">Current Affairs</button>
+    <button onclick="showSection('videos', this)">Videos</button>
+    <button onclick="showSection('quiz', this)">Quiz</button>
+  </nav>
+
+  <main>
+    <!-- 1. PREVIOUS YEAR QUESTIONS -->
+    <section id="pyq" class="section active">
+      <div class="card">
+        <h2>Previous Year Questions (PYQs)</h2>
+        <p class="muted">Yahan aap year-wise questions ya PDF links add kar sakte hain.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">70th BPSC Prelims</span>
+        <h3>History &amp; Bihar Special</h3>
+        <ul class="clean-list">
+          <li><strong>Q:</strong> Champaran Satyagraha kis varsh hua tha?<br><span class="muted">Ans: 1917</span></li>
+          <li><strong>Q:</strong> Kunwar Singh ne 1857 ke vidroh ka netritva kahan se kiya tha?<br><span class="muted">Ans: Jagdishpur (Arrah)</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">69th BPSC Prelims</span>
+        <h3>Polity &amp; Geography</h3>
+        <ul class="clean-list">
+          <li><strong>Q:</strong> Bhartiya Samvidhan ka kaun sa Article "Right to Constitutional Remedies" se sambandhit hai?<br><span class="muted">Ans: Article 32</span></li>
+          <li><strong>Q:</strong> Ganga nadi Bihar mein kis jile se pravesh karti hai?<br><span class="muted">Ans: Buxar</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. NOTES (HISTORY, POLITY, GEOGRAPHY, ECONOMICS) -->
+    <section id="notes" class="section">
+      <div class="card">
+        <h2>Subject-Wise Notes</h2>
+        <div class="sub-tabs">
+          <button class="active" onclick="showNote('history', this)">History</button>
+          <button onclick="showNote('polity', this)">Polity</button>
+          <button onclick="showNote('geography', this)">Geography</button>
+          <button onclick="showNote('economics', this)">Economics</button>
+        </div>
+
+        <div id="note-history" class="note-pane active">
+          <h3>History Notes</h3>
+          <ul class="clean-list">
+            <li><strong>Ancient India:</strong> Indus Valley Civilization, Maurya Empire (Ashoka's Edicts), Gupta Period.</li>
+            <li><strong>Medieval India:</strong> Delhi Sultanate, Mughal Administration, Sher Shah Suri (Bihar link).</li>
+            <li><strong>Modern India:</strong> 1857 Revolt, INC Sessions in Bihar (Bankipore 1912, Gaya 1922), Quit India Movement.</li>
+          </ul>
+        </div>
+
+        <div id="note-polity" class="note-pane">
+          <h3>Polity Notes</h3>
+          <ul class="clean-list">
+            <li><strong>Constitutional Framework:</strong> Preamble, Fundamental Rights (Articles 12–35), DPSP (Articles 36–51).</li>
+            <li><strong>Union &amp; State:</strong> President, Parliament, Governor, Chief Minister &amp; State Legislature.</li>
+            <li><strong>Local Government:</strong> 73rd &amp; 74th Constitutional Amendments (Panchayati Raj).</li>
+          </ul>
+        </div>
+
+        <div id="note-geography" class="note-pane">
+          <h3>Geography Notes</h3>
+          <ul class="clean-list">
+            <li><strong>Indian Geography:</strong> Himalayas, Peninsular Plateau, Monsoon system, River basins.</li>
+            <li><strong>Bihar Geography:</strong> Rivers of North &amp; South Bihar (Kosi, Gandak, Son), Soils, Wildlife Sanctuaries (Valmiki Nagar).</li>
+          </ul>
+        </div>
+
+        <div id="note-economics" class="note-pane">
+          <h3>Economics Notes</h3>
+          <ul class="clean-list">
+            <li><strong>Core Concepts:</strong> GDP, GNP, Inflation, Monetary Policy (RBI Repo/Reverse Repo), Fiscal Policy.</li>
+            <li><strong>Bihar Economy:</strong> Bihar Budget highlights, Economic Survey, Agriculture &amp; Saat Nischay scheme.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CURRENT AFFAIRS -->
+    <section id="current-affairs" class="section">
+      <div class="card">
+        <h2>Current Affairs (December 2026)</h2>
+        <p class="muted">Bihar Special &amp; National updates for BPSC-CCE-72.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Bihar Special</span>
+        <ul class="clean-list">
+          <li>
+            <strong>Barabar &amp; Nagarjuni Caves (UNESCO Tentative List):</strong>
+            Bihar ke Jehanabad jile mein sthit 3rd century BCE ki Mauryan rock-cut caves (7 caves) ko India ki UNESCO World Heritage Tentative List mein shamil kiya gaya hai.
+          </li>
+          <li>
+            <strong>Two Nuclear Power Plants Proposed:</strong>
+            Bihar Government ne Banka aur Siwan mein do nuclear power plants propose kiye hain (kul ₹1.40 lakh crore investment, 5,600 MW combined capacity).
+          </li>
+          <li>
+            <strong>President's Colour to Bihar Police:</strong>
+            12 December 2026 ko Patna mein Union Home Minister Amit Shah ne Bihar Police ko President's Colour se sammanit kiya; Bihar Police ye samman paane wali desh ki 21st police force bani.
+          </li>
+          <li>
+            <strong>Bihar Anti-Paper Leak (Amendment) Bill, 2026:</strong>
+            Paper leak ke doshiyon ke liye jail term 4–8 saal se badha kar 5–10 saal aur maximum fine ₹1 crore se badha kar ₹10 crore kar diya gaya hai.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">National &amp; Economy</span>
+        <ul class="clean-list">
+          <li>
+            <strong>India–EU, US &amp; Canada Trade Pacts:</strong>
+            December 2026 mein India ne Canada ke sath CEPA negotiations conclude kiye, US ke sath interim trade agreement final kiya, aur EU ke sath Free Trade Agreement sign kiya.
+          </li>
+          <li>
+            <strong>India's Maiden Bronze (World Squash Team Championship 2026):</strong>
+            Cheongju (South Korea) mein hue tournament mein India ne pehli baar semi-final mein pahunch kar bronze medal jeeta.
+          </li>
+          <li>
+            <strong>Samudra Prachet Inducted:</strong>
+            17 December 2026 ko Indian Coast Guard ne Goa Shipyard Limited mein apna doosra indigenous Pollution Control Vessel 'Samudra Prachet' induct kiya.
+          </li>
+          <li>
+            <strong>RBI Monetary Policy:</strong>
+            Repo rate ko 6.00% par set kiya gaya hai (SDF: 5.75%, MSF &amp; Bank Rate: 6.25%) aur stance 'calibrated tightening' rakha gaya hai.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. VIDEOS -->
+    <section id="videos" class="section">
+      <div class="card">
+        <h2>Video Lectures</h2>
+        <p class="muted">Code mein <code>VIDEO_ID</code> ki jagah apne YouTube video ka ID daal dein (URL ke <code>?v=</code> ke baad wala hissa).</p>
+      </div>
+
+      <div class="video-grid">
+        <div class="card video-card">
+          <h3>History Crash Course</h3>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe>
+        </div>
+        <div class="card video-card">
+          <h3>Bihar Special &amp; Polity</h3>
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quiz" class="section">
+      <div class="card">
+        <h2>Daily Practice Quiz</h2>
+        <div id="quiz-container">
+          <p id="quiz-progress" class="muted"></p>
+          <h3 id="quiz-question" style="margin: 0.5rem 0 0.75rem;"></h3>
+          <div id="quiz-options"></div>
+          <p id="quiz-feedback" style="margin-top: 0.6rem; font-weight: 600;"></p>
+          <button id="next-btn" class="btn-primary" style="display:none;" onclick="nextQuestion()">Next Question</button>
+        </div>
+        <div id="quiz-result" style="display:none;">
+          <h3>Quiz Completed!</h3>
+          <p id="score-text" style="margin: 0.5rem 0;"></p>
+          <button class="btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    BPSC-CCE-72 Study Portal
+  </footer>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function showNote(subject, btn) {
+      document.querySelectorAll('.note-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('note-' + subject).classList.add('active');
+      document.querySelectorAll('.sub-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const quizData = [
+      {
+        q: "1. 1922 ka Bhartiya Rashtriya Congress adhiveshan Bihar ke kis shahar mein hua tha?",
+        options: ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur"],
+        answer: 1
+      },
+      {
+        q: "2. Bhartiya Samvidhan ke kis Article mein 'Gram Panchayat' ke sangathan ki baat ki gayi hai?",
+        options: ["Article 32", "Article 40", "Article 44", "Article 50"],
+        answer: 1
+      },
+      {
+        q: "3. Kosi nadi ko kis naam se bhi jana jata hai?",
+        options: ["Bihar ka Shok", "Bangal ka Shok", "Dakshin Ganga", "Pavitra Nadi"],
+        answer: 0
+      },
+      {
+        q: "4. Bharat mein Monetary Policy ka niyantran kaun karta hai?",
+        options: ["Finance Ministry", "RBI", "SEBI", "NITI Aayog"],
+        answer: 1
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      answered = false;
+      document.getElementById('quiz-progress').textContent = `Question ${currentQ + 1} of ${quizData.length}`;
+      document.getElementById('quiz-question').textContent = q.q;
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const optionsDiv = document.getElementById('quiz-options');
+      optionsDiv.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, btn) {
+      if (answered) return;
+      answered = true;
+      const correctIdx = quizData[currentQ].answer;
+      const allBtns = document.querySelectorAll('.quiz-option');
+
+      if (selected === correctIdx) {
+        btn.classList.add('correct');
+        document.getElementById('quiz-feedback').textContent = "Sahi jawab!";
+        score++;
+      } else {
+        btn.classList.add('wrong');
+        allBtns[correctIdx].classList.add('correct');
+        document.getElementById('quiz-feedback').textContent = "Galat jawab. Sahi option green mein highlight hai.";
+      }
+      document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        document.getElementById('score-text').textContent = `Aapka score: ${score} / ${quizData.length}`;
+      }
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
