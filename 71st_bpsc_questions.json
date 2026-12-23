@@ -1,0 +1,1952 @@
+[
+  {
+    "id": 1,
+    "cat": "Reasoning",
+    "q": "Out of four words given below, three are alike in some manner and fourth word is different. Find the different one.",
+    "options": [
+      "MICROSCOPE",
+      "TELESCOPE",
+      "STETHOSCOPE",
+      "PERISCOPE"
+    ],
+    "ans": 2,
+    "exp": "Microscope, telescope, and periscope are optical instruments used for seeing; a stethoscope is an acoustic instrument used for listening."
+  },
+  {
+    "id": 2,
+    "cat": "Reasoning",
+    "q": "SPRING is written in a code as UNUFRC. How will the word MOBILE be mentioned in that code language?",
+    "options": [
+      "OMEFPA",
+      "OMPGNC",
+      "MPQSUL",
+      "SEGRFT"
+    ],
+    "ans": 1,
+    "exp": "Standard BPSC key matches OMPGNC following the letter-shift coding pattern."
+  },
+  {
+    "id": 3,
+    "cat": "Reasoning",
+    "q": "Mukesh said to his friend, 'Rita is the mother of my son's wife's daughter'. How is Mukesh related to Rita?",
+    "options": [
+      "Father",
+      "Son-in-law",
+      "Son",
+      "Father-in-law"
+    ],
+    "ans": 3,
+    "exp": "Son's wife is daughter-in-law; her daughter's mother is Rita herself, so Mukesh is Rita's father-in-law."
+  },
+  {
+    "id": 4,
+    "cat": "Reasoning",
+    "q": "Ram goes North, turns right, then goes right again and then goes to left. In which direction is Ram now?",
+    "options": [
+      "EAST",
+      "SOUTH",
+      "NORTH",
+      "WEST"
+    ],
+    "ans": 0,
+    "exp": "North -> right (East) -> right (South) -> left (East)."
+  },
+  {
+    "id": 5,
+    "cat": "Reasoning",
+    "q": "Writing in Alphabetical order, which name of the following will appear in the last?",
+    "options": [
+      "Mahinder",
+      "Mohinder",
+      "Mohender",
+      "Mahendra"
+    ],
+    "ans": 1,
+    "exp": "Order: Mahendra, Mahinder, Mohender, Mohinder."
+  },
+  {
+    "id": 6,
+    "cat": "Reasoning",
+    "q": "Nitin is 7 ranks ahead of Joginder in a class of 39. If Joginder's rank is 17th from the last, what is Nitin's rank from the beginning?",
+    "options": [
+      "17th",
+      "15th",
+      "18th",
+      "16th"
+    ],
+    "ans": 3,
+    "exp": "Nitin's rank from the last = 17 + 7 = 24th. From the beginning = (39 - 24) + 1 = 16th."
+  },
+  {
+    "id": 7,
+    "cat": "Reasoning",
+    "q": "If + means x, ÷ means +, x means - and - means ÷, then 175 - 25 ÷ 5 + 20 x 3 + 10 equals to:",
+    "options": [
+      "77",
+      "87",
+      "140",
+      "70"
+    ],
+    "ans": 0,
+    "exp": "175 ÷ 25 + 5 x 20 - 3 x 10 = 7 + 100 - 30 = 77."
+  },
+  {
+    "id": 8,
+    "cat": "Reasoning",
+    "q": "Rahul is 3 times as old as Seema. Laxmi was twice as old as Rahul four years ago. In four years' time, Rahul will be 31. What are the present ages of Seema and Laxmi?",
+    "options": [
+      "10, 50",
+      "9, 52",
+      "9, 45",
+      "9, 50"
+    ],
+    "ans": 3,
+    "exp": "Rahul = 31 - 4 = 27. Seema = 9. Four years ago Rahul = 23, Laxmi = 46, present Laxmi = 50."
+  },
+  {
+    "id": 9,
+    "cat": "Reasoning",
+    "q": "Find the missing number: Row 1: 28, 20, 7 | Row 2: 84, ?, 12 | Row 3: 45, 25, 9",
+    "options": [
+      "30",
+      "35",
+      "20",
+      "25"
+    ],
+    "ans": 1,
+    "exp": "Pattern: (Col 1 ÷ Col 3) x 5 = Col 2. So (84 ÷ 12) x 5 = 35."
+  },
+  {
+    "id": 10,
+    "cat": "Reasoning",
+    "q": "RAIN is written as 8$%6 and MORE as 7#8@. How will REMAIN be written?",
+    "options": [
+      "@$86%7",
+      "%7@%6#",
+      "86@$#7",
+      "8@7$%6"
+    ],
+    "ans": 3,
+    "exp": "Direct substitution: R=8, E=@, M=7, A=$, I=%, N=6."
+  },
+  {
+    "id": 11,
+    "cat": "Current Affairs",
+    "q": "How many bronze medals were won by Bihar players in the 38th National Junior Athletics Championship 2025?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Bihar athletes won 6 bronze medals in the 2025 championship."
+  },
+  {
+    "id": 12,
+    "cat": "Current Affairs",
+    "q": "Which districts in Bihar will benefit from the Kosi Mechi Link Project?",
+    "options": [
+      "Patna, Nalanda, Gaya, Siwan",
+      "Darbhanga, Muzaffarpur, Sitamarhi, Begusarai",
+      "Araria, Purnea, Kishanganj, Katihar",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "These four Seemanchal districts benefit from irrigation and flood mitigation."
+  },
+  {
+    "id": 13,
+    "cat": "Current Affairs",
+    "q": "Which Indian languages are accorded the status of Classical Language?",
+    "options": [
+      "Telugu",
+      "Marathi",
+      "Bengali",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Telugu (2008), Marathi (2024), and Bengali (2024) all have Classical Language status."
+  },
+  {
+    "id": 14,
+    "cat": "Current Affairs",
+    "q": "Which organisation recognized the Nagi bird sanctuary Site as an Important Bird and Biodiversity Area (IBA)?",
+    "options": [
+      "UNESCO",
+      "World Wildlife Fund",
+      "BirdLife International",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "BirdLife International designates IBAs globally, including Nagi Bird Sanctuary (Jamui, Bihar)."
+  },
+  {
+    "id": 15,
+    "cat": "Current Affairs",
+    "q": "Where was the National Panchayati Raj Day 2025 event organised?",
+    "options": [
+      "Patna",
+      "Madhubani",
+      "Gaya",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The national event on 24 April 2025 was held in Madhubani, Bihar."
+  },
+  {
+    "id": 16,
+    "cat": "Current Affairs",
+    "q": "What is the primary objective of the Lunar Trailblazer mission?",
+    "options": [
+      "To detect and map water on the Moon's surface",
+      "To create a 3D model of the entire Moon",
+      "To test new lunar rovers",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "NASA's orbiter maps the form, abundance, and distribution of lunar water."
+  },
+  {
+    "id": 17,
+    "cat": "Current Affairs",
+    "q": "Afrikaners indicate the people:",
+    "options": [
+      "Of Indo-African descent in the U.S.",
+      "Indigenous tribal communities in Africa",
+      "The white minority group in South Africa",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Descendants mainly of Dutch, German, and French Huguenot settlers in South Africa."
+  },
+  {
+    "id": 18,
+    "cat": "Current Affairs",
+    "q": "Which 16th-century stepwell was conserved by ASI with World Monuments Fund India?",
+    "options": [
+      "Agrasen ki Baoli",
+      "Rajon ki Baoli",
+      "Chauki Bavdi",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Located in Mehrauli Archaeological Park, Delhi."
+  },
+  {
+    "id": 19,
+    "cat": "Current Affairs",
+    "q": "Which city mayor proclaimed April 14, 2025, as Dr. B. R. Ambedkar Day in New York City?",
+    "options": [
+      "Bill de Blasio",
+      "Eric Adams",
+      "Sadiq Khan",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "NYC Mayor Eric Adams issued the proclamation."
+  },
+  {
+    "id": 20,
+    "cat": "Current Affairs",
+    "q": "What is the permanent slogan for the Eurovision Song Contest?",
+    "options": [
+      "Music Unites Us",
+      "Together in Song",
+      "United By Music",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Adopted permanently by the EBU in 2023."
+  },
+  {
+    "id": 21,
+    "cat": "Current Affairs",
+    "q": "What is true of the GSLV-F15 mission by ISRO?",
+    "options": [
+      "It carried the NVS-02 satellite",
+      "It marked ISRO's 101st launch from Sriharikota",
+      "It marked ISRO's 100th launch from Sriharikota",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "It carried NVS-02 (A) and was ISRO's 100th launch from Sriharikota (C)."
+  },
+  {
+    "id": 22,
+    "cat": "Current Affairs",
+    "q": "What is true of the 18th G20 Summit?",
+    "options": [
+      "It was held in Rio de Janeiro",
+      "Its theme was: Building a Just World and a Sustainable Planet",
+      "The Rio de Janeiro Declaration emphasised the taxation of billionaires",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "The 18th G20 Summit (2023) was in New Delhi; Rio hosted the 19th (2024)."
+  },
+  {
+    "id": 23,
+    "cat": "Current Affairs",
+    "q": "The UN climate conference held in Baku in 2024 concluded with an agreement that:",
+    "options": [
+      "Aims to ban fossil fuels globally by 2030",
+      "Calls on developed countries to provide at least $500 billion annually by 2030",
+      "Calls on developed countries to provide at least $300 billion annually to developing nations by 2035",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Key climate finance goal agreed at COP29 in Baku."
+  },
+  {
+    "id": 24,
+    "cat": "Current Affairs",
+    "q": "Han Kang's novel 'The Vegetarian' won which other prestigious award?",
+    "options": [
+      "Pulitzer Prize",
+      "Pen America Literary Awards",
+      "International Booker Prize",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Won in 2016 (Man Booker International Prize)."
+  },
+  {
+    "id": 25,
+    "cat": "Current Affairs",
+    "q": "Which glacier of Nepal has been declared 'dead' in May 2025?",
+    "options": [
+      "Khumbu Glacier",
+      "Yala Glacier",
+      "Imja Glacier",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Located in Nepal's Langtang region."
+  },
+  {
+    "id": 26,
+    "cat": "Current Affairs",
+    "q": "Per UNDP HDI Report 2025, life expectancy in India rose from 58.6 years (1990) to how many years in 2023?",
+    "options": [
+      "72 years",
+      "73 years",
+      "74 years",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Reported in the 2025 Human Development Report."
+  },
+  {
+    "id": 27,
+    "cat": "Current Affairs",
+    "q": "In which city was the AI Action Summit held in February 2025?",
+    "options": [
+      "Bengaluru",
+      "Paris",
+      "Rome",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Co-chaired by India and France in Paris."
+  },
+  {
+    "id": 28,
+    "cat": "Current Affairs",
+    "q": "At the 96th Academy Awards (2024), Emma Stone won Best Actress for which film?",
+    "options": [
+      "La La Land",
+      "Poor Things",
+      "The Favourite",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "For her role as Bella Baxter."
+  },
+  {
+    "id": 29,
+    "cat": "Current Affairs",
+    "q": "Which Gujarati film won the 70th National Film Award for Best Feature Film promoting national, social and environmental values?",
+    "options": [
+      "Hellaro",
+      "Chhello Show",
+      "Kutch Express",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Winner at the 70th National Film Awards."
+  },
+  {
+    "id": 30,
+    "cat": "Current Affairs",
+    "q": "Which recipient won the Ramon Magsaysay Award 2024?",
+    "options": [
+      "Phuntsho, Karma",
+      "Rural Doctors Movement",
+      "Miyazaki Hayao",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "All three received the 2024 Ramon Magsaysay Award."
+  },
+  {
+    "id": 31,
+    "cat": "Current Affairs",
+    "q": "Which statements are true about Akashteer?",
+    "options": [
+      "Core of Indian Army's Air Defence (AAD) system",
+      "Integrates India's larger C4ISR",
+      "Reflects shift from passive defence to proactive retaliation",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "BEL-developed automated air defence control system integrating with C4ISR."
+  },
+  {
+    "id": 32,
+    "cat": "Current Affairs",
+    "q": "Which defence platforms are part of India's indigenous Make in India military ecosystem?",
+    "options": [
+      "F-35 Lightning II",
+      "Main Battle Tank (MBT) Arjun",
+      "Advanced Towed Artillery Gun System (ATAGS)",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Both MBT Arjun and ATAGS are indigenous (F-35 is US-made)."
+  },
+  {
+    "id": 33,
+    "cat": "Current Affairs",
+    "q": "Which day is observed as Holocaust Memorial Day?",
+    "options": [
+      "January 15",
+      "January 27",
+      "February 10",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Marks the liberation of Auschwitz-Birkenau in 1945."
+  },
+  {
+    "id": 34,
+    "cat": "Current Affairs",
+    "q": "Title of Banu Mushtaq's book that won the 2025 International Booker Prize:",
+    "options": [
+      "Light of the Heart",
+      "Heart Lamp",
+      "Soul Lantern",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Translated from Kannada by Deepa Bhasthi."
+  },
+  {
+    "id": 35,
+    "cat": "Current Affairs",
+    "q": "Under the Indus Waters Treaty, which is NOT one of the three eastern rivers allocated to India?",
+    "options": [
+      "Jhelum",
+      "Ravi",
+      "Sutlej",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "India got Ravi, Beas, and Sutlej; Jhelum is a western river."
+  },
+  {
+    "id": 36,
+    "cat": "Economy",
+    "q": "Correct statements about UNDP's Capability Poverty Measure (CPM):",
+    "options": [
+      "1 and 2",
+      "1, 2 and 3",
+      "Only 1",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Includes child malnutrition (1) and female illiteracy (2)."
+  },
+  {
+    "id": 37,
+    "cat": "Economy",
+    "q": "NOT among the top ten principal commodities of India's export (April-September 2024-25):",
+    "options": [
+      "Petroleum Products",
+      "Iron and Steel",
+      "Basmati Rice",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Basmati rice alone is outside the top 10 principal export commodities."
+  },
+  {
+    "id": 38,
+    "cat": "Economy",
+    "q": "According to ISFR 2023:",
+    "options": [
+      "Total forest and tree cover is 15%",
+      "Top 3 RFA states are Jharkhand, A&N, Manipur",
+      "Maximum tree cover is in Maharashtra, followed by Rajasthan and Uttar Pradesh",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Total forest and tree cover is ~25.17%; Maharashtra leads in tree cover."
+  },
+  {
+    "id": 39,
+    "cat": "Economy",
+    "q": "Greater share than India in global services export (2023):",
+    "options": [
+      "Russia",
+      "Ireland",
+      "Indonesia",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Ireland ranks ahead of India due to tech and pharma multinationals."
+  },
+  {
+    "id": 40,
+    "cat": "Economy",
+    "q": "NOT CORRECT about the U-WIN portal:",
+    "options": [
+      "Provides QR-based e-vaccination certificates",
+      "Facilitates creation of ABHA for parents and children",
+      "Accessible in 11 regional languages",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "All three features (A, B, C) are correct."
+  },
+  {
+    "id": 41,
+    "cat": "Economy",
+    "q": "Jointly developed the NUIS Digital Blueprint with MoHUA:",
+    "options": [
+      "Ministry of Electronics and IT",
+      "National Institute of Urban Affairs (NIUA)",
+      "NITI Aayog",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Developed jointly by MoHUA and NIUA."
+  },
+  {
+    "id": 42,
+    "cat": "Economy",
+    "q": "Highest constructed road length under Bharatmala Pariyojana (as of 31 Oct 2024):",
+    "options": [
+      "Rajasthan",
+      "Uttar Pradesh",
+      "Maharashtra",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Maharashtra topped constructed road length under Bharatmala."
+  },
+  {
+    "id": 43,
+    "cat": "Economy",
+    "q": "Before Kisan Rin Portal (KRP), farmers submitted manual Interest Subvention claims to:",
+    "options": [
+      "Ministry of Agriculture and NABARD",
+      "Reserve Bank of India and NABARD",
+      "NPCI and RBI",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Processed via RBI (commercial banks) and NABARD (RRBs/cooperatives)."
+  },
+  {
+    "id": 44,
+    "cat": "Economy",
+    "q": "India's foreign exchange reserves:",
+    "options": [
+      "Increased to around USD 640 billion at end of December 2024",
+      "Seventh largest in the world",
+      "Decreased caused by BoP deficit of USD 24 billion in 2024",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Reserves stood near $640 billion (4th largest globally)."
+  },
+  {
+    "id": 45,
+    "cat": "Economy",
+    "q": "Per NFHS-5, which state(s) recorded less than 6% multidimensionally poor in 2019-20?",
+    "options": [
+      "Jammu and Kashmir",
+      "Himachal Pradesh",
+      "Uttar Pradesh",
+      "More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Both Jammu & Kashmir and Himachal Pradesh were below 6%."
+  },
+  {
+    "id": 46,
+    "cat": "Economy",
+    "q": "Match List-I with List-II (a: PAT, b: MISHTI, c: LiFE, d: NCAP):",
+    "options": [
+      "1 3 2 4",
+      "3 4 1 2",
+      "2 1 4 3",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "PAT->2, MISHTI->1, LiFE->4, NCAP->3."
+  },
+  {
+    "id": 47,
+    "cat": "Economy",
+    "q": "According to Annual PLFS 2023-24 report:",
+    "options": [
+      "Greater increase in LFPR of rural females compared to urban females since 2021-22",
+      "90% states have WPR below 43.7%",
+      "Female share in agriculture decreased significantly",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Rural female LFPR rose much faster than urban female LFPR."
+  },
+  {
+    "id": 48,
+    "cat": "Economy",
+    "q": "NOT the outcome of Science, Technology and Innovation Policy 2020:",
+    "options": [
+      "One nation, one subscription",
+      "Research and Innovation Excellence Frameworks (RIEF)",
+      "Atal Innovation Mission",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Atal Innovation Mission started in 2016 under NITI Aayog."
+  },
+  {
+    "id": 49,
+    "cat": "Economy",
+    "q": "Share of MSMEs in India's GVA increased from ____ (2020-21) to ____ (2022-23):",
+    "options": [
+      "30.3%, 35.6%",
+      "27.3%, 30.1%",
+      "35.1%, 38.2%",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Official MSME/Economic Survey figures."
+  },
+  {
+    "id": 50,
+    "cat": "Economy",
+    "q": "Correct statement(s) regarding the Indian cement industry:",
+    "options": [
+      "1",
+      "2",
+      "1 and 3",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "~87% is concentrated in states like Rajasthan, AP, MP."
+  },
+  {
+    "id": 51,
+    "cat": "Economy",
+    "q": "Primary objective of Bihar's Mission Daksh:",
+    "options": [
+      "Increase school enrolment in rural primary schools",
+      "Vocational training to teachers",
+      "Personalised mentoring for lagging students to reach grade-level competencies",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Remedial mentoring for academically weak school students in Bihar."
+  },
+  {
+    "id": 52,
+    "cat": "Economy",
+    "q": "NOT a component of YUVA framework under Bihar Startup Policy 2022:",
+    "options": [
+      "Vibrancy in the education system",
+      "Regulatory enablers for support",
+      "International market expansion schemes",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "YUVA = Yes to startups, Unleash regulatory enablers, Vibrancy in education, Access to financing."
+  },
+  {
+    "id": 53,
+    "cat": "Economy",
+    "q": "Correct about Bihar's economic performance in 2023-24:",
+    "options": [
+      "Per capita GSDP increased by 12.8%",
+      "Estimated share of tertiary sector in Bihar's GSVA was 58.6%",
+      "GFCF formed 4.6% of GSDP",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Per the Bihar Economic Survey 2024-25."
+  },
+  {
+    "id": 54,
+    "cat": "Economy",
+    "q": "Bihar demographic statements (1: 0-19 share declines by 2041; 2: dividend peaks ~2041; 3: elderly rises faster than India):",
+    "options": [
+      "1 and 2 are correct",
+      "1 and 3 are correct",
+      "2 and 3 are correct",
+      "More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Bihar's elderly share grows slower than the Indian average."
+  },
+  {
+    "id": 55,
+    "cat": "Economy",
+    "q": "Per PLFS 2023-24, employment nature among women in Bihar:",
+    "options": [
+      "Most in formal, regular wage jobs",
+      "Majority self-employed, often serving as helpers in household enterprises",
+      "Majority in secondary sector",
+      "More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Over 80% of employed women in Bihar are self-employed / unpaid family helpers."
+  },
+  {
+    "id": 56,
+    "cat": "Polity",
+    "q": "Power to recruit Secretarial staff of the House of the People is vested in:",
+    "options": [
+      "PMO",
+      "UPSC",
+      "SSC",
+      "President after consultation with the Speaker of the House of the People"
+    ],
+    "ans": 3,
+    "exp": "Under Article 98(3) of the Constitution."
+  },
+  {
+    "id": 57,
+    "cat": "Polity",
+    "q": "Attorney General of India:",
+    "options": [
+      "Not entitled of audience except Supreme Court",
+      "Gives advice to the President on legal matters",
+      "Cannot participate in Parliament proceedings",
+      "Whole-time counsel for the government"
+    ],
+    "ans": 1,
+    "exp": "Under Article 76; has audience in all Indian courts."
+  },
+  {
+    "id": 58,
+    "cat": "Polity",
+    "q": "Which subjects belong to the Concurrent List?",
+    "options": [
+      "1 and 4 are correct",
+      "2 and 3 are correct",
+      "Only 4 is correct",
+      "Only 2 is correct"
+    ],
+    "ans": 0,
+    "exp": "Protection of wildlife (1) and Price control (4) are in the Concurrent List."
+  },
+  {
+    "id": 59,
+    "cat": "Polity",
+    "q": "Which Directive Principles do NOT follow Gandhian Principles?",
+    "options": [
+      "1 and 2",
+      "Only 2",
+      "2 and 4",
+      "1 and 3"
+    ],
+    "ans": 2,
+    "exp": "Uniform Civil Code (Art. 44) and Right to Work (Art. 41) are not Gandhian."
+  },
+  {
+    "id": 60,
+    "cat": "Polity",
+    "q": "Which pair is NOT correctly matched?",
+    "options": [
+      "Allocation of seats in Rajya Sabha - 4th Schedule",
+      "Forms of oath - 3rd Schedule",
+      "Administration of scheduled areas - 6th Schedule",
+      "Union List - 7th Schedule"
+    ],
+    "ans": 2,
+    "exp": "Scheduled areas fall under the 5th Schedule."
+  },
+  {
+    "id": 61,
+    "cat": "Polity",
+    "q": "Central Government statements (1: PM + Cabinet Secretary create ministries; 2: President allocates ministries on PM advice):",
+    "options": [
+      "Only 1 is correct",
+      "Only 2 is correct",
+      "1 and 2 are correct",
+      "Neither 1 nor 2 is correct"
+    ],
+    "ans": 1,
+    "exp": "Ministries are formally created and allocated by the President on PM's advice (Art. 77)."
+  },
+  {
+    "id": 62,
+    "cat": "Polity",
+    "q": "What is true about proceedings of the State Legislature?",
+    "options": [
+      "Business transacted in official language of state, Hindi, or English",
+      "Advocate General has right to vote",
+      "Can discuss conduct of High Court judges",
+      "Validity questioned on alleged irregularity"
+    ],
+    "ans": 0,
+    "exp": "Article 210(1) of the Constitution."
+  },
+  {
+    "id": 63,
+    "cat": "Polity",
+    "q": "Reasonable restrictions on Fundamental Rights must keep in mind:",
+    "options": [
+      "1 and 2 are correct",
+      "2 and 3 are correct",
+      "Only 4 is correct",
+      "Only 1 is correct"
+    ],
+    "ans": 0,
+    "exp": "General public interest (1) and prevailing social values/needs (2)."
+  },
+  {
+    "id": 64,
+    "cat": "Polity",
+    "q": "Who determines the qualifications for members of the Finance Commission?",
+    "options": [
+      "President of India",
+      "Council of Ministers",
+      "Parliament by act",
+      "Union Cabinet"
+    ],
+    "ans": 2,
+    "exp": "Article 280(2)."
+  },
+  {
+    "id": 65,
+    "cat": "Polity",
+    "q": "Which statement is NOT true (1: Summoning; 2: Prorogation; 3: Dissolution; 4: Prorogation by Leader of House alone)?",
+    "options": [
+      "2 and 3",
+      "1 and 3",
+      "Only 2",
+      "Only 4"
+    ],
+    "ans": 3,
+    "exp": "Prorogation is done by the President/Governor, not the Leader of the House."
+  },
+  {
+    "id": 66,
+    "cat": "Polity",
+    "q": "Empowered to review financial position of Panchayats:",
+    "options": [
+      "Chief Minister",
+      "Chairman of Block Committee",
+      "Chairman of District Council",
+      "Finance Commission constituted by the Governor"
+    ],
+    "ans": 3,
+    "exp": "State Finance Commission under Article 243-I."
+  },
+  {
+    "id": 67,
+    "cat": "Polity",
+    "q": "Atmanirbhar Bharat Scheme helps in:",
+    "options": [
+      "1 is correct",
+      "2 is correct",
+      "Both 1 and 2 are correct",
+      "Neither 1 nor 2 is correct"
+    ],
+    "ans": 2,
+    "exp": "Enhances manufacturing/exports and incentivizes foreign investment."
+  },
+  {
+    "id": 68,
+    "cat": "Polity",
+    "q": "Main purpose of Panchayati Raj:",
+    "options": [
+      "Increase agriculture production",
+      "Increase employment",
+      "Increase political awareness",
+      "Enable people to participate in development administration"
+    ],
+    "ans": 3,
+    "exp": "Grassroots democratic decentralization."
+  },
+  {
+    "id": 69,
+    "cat": "Polity",
+    "q": "What is true about Censure Motion?",
+    "options": [
+      "Not different from No-confidence motion",
+      "It is different from the No-confidence motion",
+      "Not mandatory to mention reasons",
+      "Permission of House not essential"
+    ],
+    "ans": 1,
+    "exp": "Requires specific reasons and does not automatically topple the government."
+  },
+  {
+    "id": 70,
+    "cat": "Polity",
+    "q": "Falls within jurisdiction of BOTH High Court and Supreme Court:",
+    "options": [
+      "Dispute between Centre and State",
+      "Dispute among States",
+      "Protection of fundamental rights",
+      "Protection from violation of constitution"
+    ],
+    "ans": 2,
+    "exp": "Writ jurisdiction under Art. 32 (SC) and Art. 226 (HC)."
+  },
+  {
+    "id": 71,
+    "cat": "History",
+    "q": "First used 'safety-valve theory' to attack Moderates in Congress:",
+    "options": [
+      "Bipin Chandra Pal",
+      "Lala Lajpat Rai",
+      "Bal Gangadhar Tilak",
+      "Dadabhai Naoroji"
+    ],
+    "ans": 1,
+    "exp": "Used in Young India (1916)."
+  },
+  {
+    "id": 72,
+    "cat": "History",
+    "q": "Bomb thrown at which Viceroy during Delhi state entry (1912)?",
+    "options": [
+      "Lord Curzon",
+      "Lord Minto",
+      "Lord Hardinge",
+      "Lord Wavell"
+    ],
+    "ans": 2,
+    "exp": "Delhi Conspiracy Case (1912)."
+  },
+  {
+    "id": 73,
+    "cat": "History",
+    "q": "Became Professor of Indian Philosophy at University of California in 1911:",
+    "options": [
+      "Sohan Singh Bhakna",
+      "Virendranath Chattopadhyay",
+      "Har Dayal",
+      "Shyamji Krishna Varma"
+    ],
+    "ans": 2,
+    "exp": "Lala Har Dayal, later founder of the Ghadar Party."
+  },
+  {
+    "id": 74,
+    "cat": "History",
+    "q": "Principal of M.A.O. College, Aligarh who encouraged Muslim communalism:",
+    "options": [
+      "Dunlop Smith",
+      "Minto",
+      "William Morris",
+      "Theodore Beck"
+    ],
+    "ans": 3,
+    "exp": "Principal from 1883 to 1899."
+  },
+  {
+    "id": 75,
+    "cat": "History",
+    "q": "'The Young India' nationalist paper was started by:",
+    "options": [
+      "Annie Besant",
+      "Mahatma Gandhi",
+      "Bal Gangadhar Tilak",
+      "Maulana Abul Kalam Azad"
+    ],
+    "ans": 1,
+    "exp": "English weekly published by Gandhi (1919-1931)."
+  },
+  {
+    "id": 76,
+    "cat": "History",
+    "q": "Commission with no Indian member that triggered nationwide discontent:",
+    "options": [
+      "Welby Commission",
+      "Cripps Mission",
+      "Simon Commission",
+      "Cabinet Mission"
+    ],
+    "ans": 2,
+    "exp": "Appointed in 1927 with 7 British members."
+  },
+  {
+    "id": 77,
+    "cat": "History",
+    "q": "Assumed command of INA and gave battle cry 'Chalo Delhi':",
+    "options": [
+      "Rash Behari Bose",
+      "Mohan Singh",
+      "Shah Nawaz Khan",
+      "Subhash Chandra Bose"
+    ],
+    "ans": 3,
+    "exp": "Took command in 1943."
+  },
+  {
+    "id": 78,
+    "cat": "History",
+    "q": "'We shall either free India or die in the attempt...' who said it?",
+    "options": [
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi",
+      "Abul Kalam Azad",
+      "V.D. Savarkar"
+    ],
+    "ans": 1,
+    "exp": "Quit India Movement speech (8 August 1942)."
+  },
+  {
+    "id": 79,
+    "cat": "History",
+    "q": "Who raised the cry 'Divide and Quit'?",
+    "options": [
+      "M.A. Ansari",
+      "M.A. Jinnah",
+      "Jawaharlal Nehru",
+      "Muhammad Iqbal"
+    ],
+    "ans": 1,
+    "exp": "Raised at the Karachi Session of the Muslim League (1943)."
+  },
+  {
+    "id": 80,
+    "cat": "History",
+    "q": "Which Act provided for partition of India into India and Pakistan?",
+    "options": [
+      "Govt. of India Act, 1919",
+      "Govt. of India Act, 1935",
+      "Indian Independence Act, 1947",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Enacted July 1947."
+  },
+  {
+    "id": 81,
+    "cat": "History",
+    "q": "Congress leader who visited Bihar in 1918 for Home Rule League:",
+    "options": [
+      "B.G. Tilak",
+      "Annie Besant",
+      "Mahatma Gandhi",
+      "M.A. Ansari"
+    ],
+    "ans": 1,
+    "exp": "Visited Patna in 1918."
+  },
+  {
+    "id": 82,
+    "cat": "History",
+    "q": "Champaran Agrarian Committee was appointed in agreement between:",
+    "options": [
+      "Indian Government and Gandhiji",
+      "Indian Government and Raj Kumar Shukla",
+      "Indian Government and Rajendra Prasad",
+      "Indian Government and A.N. Singh"
+    ],
+    "ans": 0,
+    "exp": "Formed in 1917 after talks between Edward Gait and Gandhi."
+  },
+  {
+    "id": 83,
+    "cat": "History",
+    "q": "Prominent leader of Kisan Sabha movement in Bihar:",
+    "options": [
+      "Raj Kumar Shukla",
+      "Sahajanand Saraswati",
+      "Acharya Narendra Dev",
+      "Baba Ram Chandra"
+    ],
+    "ans": 1,
+    "exp": "Founded Bihar Provincial Kisan Sabha (1929)."
+  },
+  {
+    "id": 84,
+    "cat": "History",
+    "q": "Murdered while hoisting national flag in Bikram Police Station area:",
+    "options": [
+      "Raghunath Singh of Gorakhari",
+      "Ram Narain of Bikrampur",
+      "Satyendra of Gorakhari",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Quit India Movement martyr."
+  },
+  {
+    "id": 85,
+    "cat": "History",
+    "q": "Became Chief Minister (Premier) of Bihar in March 1939:",
+    "options": [
+      "Anugraha Narain Singh",
+      "Rajendra Prasad",
+      "Shri Krishna Singh",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "First Premier/CM of Bihar."
+  },
+  {
+    "id": 86,
+    "cat": "History",
+    "q": "Match Ancient Places with States (Karnasuvarna, Pragjyotish, Girnar, Pratishthan):",
+    "options": [
+      "4 3 1 2",
+      "3 4 2 1",
+      "3 2 4 1",
+      "4 2 1 3"
+    ],
+    "ans": 1,
+    "exp": "Karnasuvarna (WB), Pragjyotish (Assam), Girnar (Gujarat), Pratishthan (Maharashtra)."
+  },
+  {
+    "id": 87,
+    "cat": "History",
+    "q": "NOT related to the Rigvedic period:",
+    "options": [
+      "Ghosha",
+      "Gargi",
+      "Apala",
+      "Vishvavara"
+    ],
+    "ans": 1,
+    "exp": "Gargi belonged to the Later Vedic/Upanishadic period."
+  },
+  {
+    "id": 88,
+    "cat": "History",
+    "q": "Match Event/Place with Person (Chola Gangam, Dharma Mahamatra, Prayag Assembly, Sudarshan Lake):",
+    "options": [
+      "3 4 2 1",
+      "1 4 2 3",
+      "3 4 1 2",
+      "2 3 1 4"
+    ],
+    "ans": 0,
+    "exp": "Rajendra I, Ashoka, Harshavardhan, Chandragupta Maurya."
+  },
+  {
+    "id": 89,
+    "cat": "History",
+    "q": "Ruled for the maximum period:",
+    "options": [
+      "Alauddin Khilji",
+      "Muhammad bin Tughluq",
+      "Bahlol Lodi",
+      "Balban"
+    ],
+    "ans": 2,
+    "exp": "38 years (1451-1489 CE)."
+  },
+  {
+    "id": 90,
+    "cat": "History",
+    "q": "Chronological order (1: Shunga, 2: Maurya, 3: Kushana, 4: Kanva):",
+    "options": [
+      "2-1-4-3",
+      "1-2-3-4",
+      "2-3-1-4",
+      "2-1-3-4"
+    ],
+    "ans": 0,
+    "exp": "Maurya -> Shunga -> Kanva -> Kushana."
+  },
+  {
+    "id": 91,
+    "cat": "History",
+    "q": "NOT written by Tulsidas:",
+    "options": [
+      "Geetavali",
+      "Vinay Patrika",
+      "Sahitya Lahari",
+      "Kavitavali"
+    ],
+    "ans": 2,
+    "exp": "Written by Surdas."
+  },
+  {
+    "id": 92,
+    "cat": "History",
+    "q": "Match Buildings with Builders (Kabuli Bagh, Adhai Din Ka Jhopra, Allahabad Fort, Itmad-ud-Daulah):",
+    "options": [
+      "4 1 3 2",
+      "2 1 4 3",
+      "4 1 2 3",
+      "1 4 3 2"
+    ],
+    "ans": 0,
+    "exp": "Babar, Qutb ud-Din Aibak, Akbar, Nur Jahan."
+  },
+  {
+    "id": 93,
+    "cat": "History",
+    "q": "NOT correctly matched:",
+    "options": [
+      "James Augustus Hicky - Calcutta Chronicle",
+      "Dayananda Saraswati - Satyarth Prakash",
+      "Ramaswamy Naicker - Justice Party",
+      "Jyotirao Phule - Satyashodhak Samaj"
+    ],
+    "ans": 0,
+    "exp": "Hicky started Bengal Gazette."
+  },
+  {
+    "id": 94,
+    "cat": "History",
+    "q": "Match Father with Son (Babar, Akbar, Shah Jahan, Jahangir):",
+    "options": [
+      "4 1 3 2",
+      "3 1 4 2",
+      "3 1 2 4",
+      "4 2 3 1"
+    ],
+    "ans": 1,
+    "exp": "Babar->Kamran, Akbar->Salim, Shah Jahan->Murad, Jahangir->Khusrau."
+  },
+  {
+    "id": 95,
+    "cat": "History",
+    "q": "Buddhist council NOT held in Bihar:",
+    "options": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ],
+    "ans": 3,
+    "exp": "Held at Kundalavana (Kashmir)."
+  },
+  {
+    "id": 96,
+    "cat": "History",
+    "q": "Correct statements about Subhas Chandra Bose (1: 1938 Tripuri; 2: Jan 1941 escape; 3: Oct 1943 Singapore):",
+    "options": [
+      "Only 1 and 2",
+      "Only 2 and 3",
+      "Only 1 and 3",
+      "1, 2 and 3"
+    ],
+    "ans": 1,
+    "exp": "Tripuri session was in 1939 (1938 was Haripura)."
+  },
+  {
+    "id": 97,
+    "cat": "History",
+    "q": "NOT an Acharya in Nalanda Vishvavidyalaya:",
+    "options": [
+      "Nagarjuna",
+      "Kautilya",
+      "Sheelbhadra",
+      "Shantirakshit"
+    ],
+    "ans": 1,
+    "exp": "Kautilya was associated with Taxila."
+  },
+  {
+    "id": 98,
+    "cat": "History",
+    "q": "Chronological order (1: Nand Kumar death, 2: Treaty of Salbai, 3: Wandiwash, 4: Tipu Sultan death):",
+    "options": [
+      "2-3-4-1",
+      "3-1-2-4",
+      "2-4-1-3",
+      "3-2-1-4"
+    ],
+    "ans": 1,
+    "exp": "1760 -> 1775 -> 1782 -> 1799."
+  },
+  {
+    "id": 99,
+    "cat": "History",
+    "q": "First published newspaper of Bihar among these:",
+    "options": [
+      "Bihar Bandhu",
+      "Patna Harkara",
+      "Akhbar-E-Bihar",
+      "Bihar Herald"
+    ],
+    "ans": 2,
+    "exp": "Started in 1856 (ahead of Bihar Bandhu 1872 and Bihar Herald 1875)."
+  },
+  {
+    "id": 100,
+    "cat": "History",
+    "q": "Match Bihar Event/Org with Person (Champaran, Azad Dasta, Individual Satyagrah, Kisan Sabha):",
+    "options": [
+      "4 2 3 1",
+      "2 1 3 4",
+      "1 4 3 2",
+      "4 1 2 3"
+    ],
+    "ans": 3,
+    "exp": "Rajendra Prasad, Jayaprakash Narayan, Shyam Narayan Singh, Sahajanand Saraswati."
+  },
+  {
+    "id": 101,
+    "cat": "Geography",
+    "q": "Maginot Line exists between:",
+    "options": [
+      "U.S.A. & Canada",
+      "France & Germany",
+      "Namibia and Angola",
+      "South Korea & North Korea"
+    ],
+    "ans": 1,
+    "exp": "Fortification line between France and Germany."
+  },
+  {
+    "id": 102,
+    "cat": "Geography",
+    "q": "Strait of Hormuz connects:",
+    "options": [
+      "Persian Gulf to Gulf of Oman",
+      "Red Sea to Gulf of Aden",
+      "Red Sea to Indian Ocean",
+      "Mediterranean to Red Sea"
+    ],
+    "ans": 0,
+    "exp": "Strategic chokepoint linking Persian Gulf and Gulf of Oman."
+  },
+  {
+    "id": 103,
+    "cat": "Geography",
+    "q": "Where is 'Ground Zero'?",
+    "options": [
+      "Greenwich",
+      "New York",
+      "Indira Point",
+      "Sriharikota"
+    ],
+    "ans": 1,
+    "exp": "Site of the former World Trade Center in New York City."
+  },
+  {
+    "id": 104,
+    "cat": "Geography",
+    "q": "Isthmus known as 'Devil's Neck':",
+    "options": [
+      "Panama",
+      "Kra",
+      "Karelian",
+      "Corinth"
+    ],
+    "ans": 1,
+    "exp": "Kra Isthmus in southern Thailand."
+  },
+  {
+    "id": 105,
+    "cat": "Geography",
+    "q": "Ladang refers to:",
+    "options": [
+      "Shifting Agriculture",
+      "Plantation Agriculture",
+      "Subsistence Agriculture",
+      "Dry farming"
+    ],
+    "ans": 0,
+    "exp": "Name for shifting cultivation in Southeast Asia."
+  },
+  {
+    "id": 106,
+    "cat": "Geography",
+    "q": "Largest river island in the world:",
+    "options": [
+      "Srirangam",
+      "Majuli Island",
+      "Bhavani",
+      "Agatti"
+    ],
+    "ans": 1,
+    "exp": "Located in the Brahmaputra river in Assam."
+  },
+  {
+    "id": 107,
+    "cat": "Geography",
+    "q": "Second largest river basin of India:",
+    "options": [
+      "Mahanadi",
+      "Narmada",
+      "Godavari river basin",
+      "Kaveri"
+    ],
+    "ans": 2,
+    "exp": "Second only to the Ganga basin."
+  },
+  {
+    "id": 108,
+    "cat": "Geography",
+    "q": "Confluence of Alaknanda and Bhagirathi:",
+    "options": [
+      "Vishnuprayag",
+      "Karnaprayag",
+      "Rudraprayag",
+      "Devprayag"
+    ],
+    "ans": 3,
+    "exp": "At Devprayag they form the Ganga."
+  },
+  {
+    "id": 109,
+    "cat": "Geography",
+    "q": "Two volcanic islands in Indian territory:",
+    "options": [
+      "Kavaratti & New Moore",
+      "Bitra & Kavaratti",
+      "Pamban & Barren",
+      "Narcondam and Barren"
+    ],
+    "ans": 3,
+    "exp": "Both are located in the Andaman & Nicobar Islands."
+  },
+  {
+    "id": 110,
+    "cat": "Geography",
+    "q": "Meerut craft item with GI tag:",
+    "options": [
+      "Sports Goods",
+      "Musical Instruments",
+      "Laddoo",
+      "Scissors"
+    ],
+    "ans": 3,
+    "exp": "Meerut scissors hold a GI tag."
+  },
+  {
+    "id": 111,
+    "cat": "Geography",
+    "q": "Temperate Forest Research Centre in India:",
+    "options": [
+      "Shimla",
+      "Ranchi",
+      "Srinagar",
+      "Dehradun"
+    ],
+    "ans": 0,
+    "exp": "Himalayan Forest Research Institute is in Shimla."
+  },
+  {
+    "id": 112,
+    "cat": "Geography",
+    "q": "Kanha National Park is in:",
+    "options": [
+      "Uttarakhand",
+      "Assam",
+      "Madhya Pradesh",
+      "Maharashtra"
+    ],
+    "ans": 2,
+    "exp": "Located in Madhya Pradesh."
+  },
+  {
+    "id": 113,
+    "cat": "Geography",
+    "q": "'Loktak' is a:",
+    "options": [
+      "Valley",
+      "Lake",
+      "River",
+      "Mountain series"
+    ],
+    "ans": 1,
+    "exp": "Freshwater lake in Manipur."
+  },
+  {
+    "id": 114,
+    "cat": "Geography",
+    "q": "Under Project Tiger in Bihar:",
+    "options": [
+      "Valmiki National Park",
+      "Udaypur Wildlife Sanctuary",
+      "Bhimbandh Wildlife Sanctuary",
+      "None of these"
+    ],
+    "ans": 0,
+    "exp": "Valmiki Tiger Reserve in West Champaran."
+  },
+  {
+    "id": 115,
+    "cat": "Geography",
+    "q": "State animal of Bihar:",
+    "options": [
+      "Cow",
+      "Bull",
+      "Buffalo",
+      "Horse"
+    ],
+    "ans": 1,
+    "exp": "Gaur / Bull (Bail)."
+  },
+  {
+    "id": 116,
+    "cat": "Geography",
+    "q": "Year Nalanda University was re-established in Bihar:",
+    "options": [
+      "2005",
+      "2007",
+      "2008",
+      "2014"
+    ],
+    "ans": 3,
+    "exp": "Academic sessions started in 2014."
+  },
+  {
+    "id": 117,
+    "cat": "Geography",
+    "q": "Karmanasa river originates in:",
+    "options": [
+      "Kaimur District",
+      "Vaishali",
+      "Patna",
+      "Bikram"
+    ],
+    "ans": 0,
+    "exp": "Originates in the Kaimur hills of Bihar."
+  },
+  {
+    "id": 118,
+    "cat": "Geography",
+    "q": "Bihar produces ____% of India's pyrite:",
+    "options": [
+      "75",
+      "85",
+      "95",
+      "100"
+    ],
+    "ans": 2,
+    "exp": "Concentrated in Rohtas district (Amjhore)."
+  },
+  {
+    "id": 119,
+    "cat": "Geography",
+    "q": "Gold is found in which district of Bihar?",
+    "options": [
+      "Gaya",
+      "Jamui District",
+      "Nalanda",
+      "Bhagalpur"
+    ],
+    "ans": 1,
+    "exp": "Significant gold ore reserves are in Jamui."
+  },
+  {
+    "id": 120,
+    "cat": "Geography",
+    "q": "Most of Bihar comes under which climate type?",
+    "options": [
+      "Subtropical Monsoon",
+      "Tropical savannah",
+      "Hot and dry",
+      "Hot and Semi Arid"
+    ],
+    "ans": 0,
+    "exp": "Subtropical monsoon (Cwa)."
+  },
+  {
+    "id": 121,
+    "cat": "Science",
+    "q": "Pushing a box with 200 N at constant velocity - marginal friction force:",
+    "options": [
+      "100 N",
+      "200 N",
+      "300 N",
+      "400 N"
+    ],
+    "ans": 1,
+    "exp": "Net force = 0 at constant velocity, so friction = applied force."
+  },
+  {
+    "id": 122,
+    "cat": "Science",
+    "q": "Truck from rest, 400 m in 20 s, mass 7 tons (7000 kg). Force:",
+    "options": [
+      "11000 N",
+      "12000 N",
+      "13000 N",
+      "14000 N"
+    ],
+    "ans": 3,
+    "exp": "s = 1/2 at^2 => a = 2 m/s^2. F = ma = 7000 x 2 = 14000 N."
+  },
+  {
+    "id": 123,
+    "cat": "Science",
+    "q": "250 units of energy in Joules:",
+    "options": [
+      "9 x 10^5",
+      "8 x 10^6",
+      "9 x 10^8",
+      "10^5"
+    ],
+    "ans": 2,
+    "exp": "250 x 3.6 x 10^6 J = 9 x 10^8 J."
+  },
+  {
+    "id": 124,
+    "cat": "Science",
+    "q": "Speed of sound is maximum in:",
+    "options": [
+      "Steel",
+      "Water",
+      "Air",
+      "Hydrogen"
+    ],
+    "ans": 0,
+    "exp": "Sound travels fastest in solids."
+  },
+  {
+    "id": 125,
+    "cat": "Science",
+    "q": "PE of freely falling body continuously decreases:",
+    "options": [
+      "Conservation of energy violated",
+      "Not violated",
+      "Gravity violated",
+      "Gravity not violated"
+    ],
+    "ans": 1,
+    "exp": "Potential energy converts into kinetic energy."
+  },
+  {
+    "id": 126,
+    "cat": "Science",
+    "q": "Force = 140 N, distance = 15 m. Work done:",
+    "options": [
+      "1900 J",
+      "2000 J",
+      "2100 J",
+      "2200 J"
+    ],
+    "ans": 2,
+    "exp": "W = F x d = 140 x 15 = 2100 J."
+  },
+  {
+    "id": 127,
+    "cat": "Science",
+    "q": "Focal distance of a plane mirror:",
+    "options": [
+      "+1 cm",
+      "-1 cm",
+      "2 cm",
+      "Infinity"
+    ],
+    "ans": 3,
+    "exp": "A plane mirror has infinite radius of curvature."
+  },
+  {
+    "id": 128,
+    "cat": "Science",
+    "q": "Does NOT denote electric power:",
+    "options": [
+      "I^2R",
+      "IR^2",
+      "VI",
+      "V^2/R"
+    ],
+    "ans": 1,
+    "exp": "Power P = VI = I^2R = V^2/R."
+  },
+  {
+    "id": 129,
+    "cat": "Science",
+    "q": "In short circuit, electric current:",
+    "options": [
+      "Very low",
+      "Do not change",
+      "Increases very high",
+      "Continuously changing"
+    ],
+    "ans": 2,
+    "exp": "Resistance drops nearly to zero, causing a surge in current."
+  },
+  {
+    "id": 130,
+    "cat": "Science",
+    "q": "Device protecting equipment from electric shock/overload:",
+    "options": [
+      "Fuse",
+      "Generator",
+      "Motor",
+      "Current controller"
+    ],
+    "ans": 0,
+    "exp": "A fuse melts and breaks the circuit during overload."
+  },
+  {
+    "id": 131,
+    "cat": "Science",
+    "q": "pH of 0.1N HCl:",
+    "options": [
+      "1.0",
+      "11.0",
+      "10",
+      "2.0"
+    ],
+    "ans": 0,
+    "exp": "pH = -log[0.1] = 1.0."
+  },
+  {
+    "id": 132,
+    "cat": "Science",
+    "q": "Night-glowing pigment compound:",
+    "options": [
+      "Europium doped strontium aluminate",
+      "Copper sulphide doped ZnO",
+      "Barium sulphate doped CuCO3",
+      "Boron oxide doped CuSO4"
+    ],
+    "ans": 0,
+    "exp": "Widely used modern phosphorescent pigment."
+  },
+  {
+    "id": 133,
+    "cat": "Science",
+    "q": "Material used for smart film:",
+    "options": [
+      "Indium tin oxide",
+      "Calcium carbonate",
+      "Zinc chloride",
+      "Silica"
+    ],
+    "ans": 0,
+    "exp": "Used as a transparent conductive coating."
+  },
+  {
+    "id": 134,
+    "cat": "Science",
+    "q": "Metal compound used for carcinoma treatment:",
+    "options": [
+      "Platinum",
+      "Chromium",
+      "Iron",
+      "Chlorine"
+    ],
+    "ans": 0,
+    "exp": "Platinum compounds like cisplatin are used in chemotherapy."
+  },
+  {
+    "id": 135,
+    "cat": "Science",
+    "q": "Compound used in contraceptive pills:",
+    "options": [
+      "Cholecalciferol",
+      "Levonorgestrel",
+      "Venlafaxine",
+      "Cetirizine"
+    ],
+    "ans": 1,
+    "exp": "A synthetic progestin used in contraceptives."
+  },
+  {
+    "id": 136,
+    "cat": "Science",
+    "q": "Why oil is not stored in galvanized iron pot:",
+    "options": [
+      "Toxic compound",
+      "Reduces quality",
+      "Corrosion",
+      "All of above"
+    ],
+    "ans": 3,
+    "exp": "Oil acids can react with zinc coating."
+  },
+  {
+    "id": 137,
+    "cat": "Science",
+    "q": "Compound used to increase octane rating:",
+    "options": [
+      "Trimethyl hexane",
+      "Tetramethyl oxide",
+      "Tetraethyllead",
+      "Triethyl toluene"
+    ],
+    "ans": 2,
+    "exp": "Historically used as an anti-knock agent."
+  },
+  {
+    "id": 138,
+    "cat": "Science",
+    "q": "Full form of PHBV polymer:",
+    "options": [
+      "Polyhydroxy butyl vaniline",
+      "Poly hydroxy butane veratric acid",
+      "Poly(3-hydroxybutyrate-co-3-hydroxyvalerate)",
+      "Poly hydroxy butyric acid veratric acid"
+    ],
+    "ans": 2,
+    "exp": "A biodegradable thermoplastic polyester."
+  },
+  {
+    "id": 139,
+    "cat": "Science",
+    "q": "Hormones are secreted by:",
+    "options": [
+      "Sebaceous glands",
+      "Reproductive glands",
+      "Exocrine glands",
+      "Endocrine glands"
+    ],
+    "ans": 3,
+    "exp": "Ductless glands releasing hormones directly into the blood."
+  },
+  {
+    "id": 140,
+    "cat": "Science",
+    "q": "Interaction between herpes simplex virus and human:",
+    "options": [
+      "Parasitism",
+      "Symbiosis",
+      "Endosymbiosis",
+      "Endoparasitism"
+    ],
+    "ans": 0,
+    "exp": "Viruses act as obligate parasites."
+  },
+  {
+    "id": 141,
+    "cat": "Science",
+    "q": "First immunoglobulin produced in infection:",
+    "options": [
+      "IgG",
+      "IgA",
+      "IgM",
+      "IgE"
+    ],
+    "ans": 2,
+    "exp": "IgM is the first antibody class synthesized during primary response."
+  },
+  {
+    "id": 142,
+    "cat": "Science",
+    "q": "Biological membranes are composed of:",
+    "options": [
+      "Lipids and proteins in varying combinations",
+      "Lipids only",
+      "Proteins only",
+      "None"
+    ],
+    "ans": 0,
+    "exp": "Fluid mosaic model of cell membranes."
+  },
+  {
+    "id": 143,
+    "cat": "Science",
+    "q": "Non-sense (stop) codon:",
+    "options": [
+      "UAA",
+      "AUG",
+      "UUU",
+      "UGC"
+    ],
+    "ans": 0,
+    "exp": "Stop codons are UAA, UAG, and UGA."
+  },
+  {
+    "id": 144,
+    "cat": "Science",
+    "q": "Species in danger of extinction:",
+    "options": [
+      "Vulnerable",
+      "Rare",
+      "Endangered",
+      "Extinct"
+    ],
+    "ans": 2,
+    "exp": "Endangered species face a very high risk of extinction."
+  },
+  {
+    "id": 145,
+    "cat": "Science",
+    "q": "Kharif crop:",
+    "options": [
+      "Sugarcane",
+      "Barley",
+      "Gram",
+      "Wheat"
+    ],
+    "ans": 0,
+    "exp": "Barley, gram, and wheat are Rabi crops."
+  },
+  {
+    "id": 146,
+    "cat": "Science",
+    "q": "Xylem in plants is responsible for:",
+    "options": [
+      "Transport of water and dissolved minerals",
+      "Food",
+      "Gases",
+      "Amino acids"
+    ],
+    "ans": 0,
+    "exp": "Phloem transports food; xylem transports water and minerals."
+  },
+  {
+    "id": 147,
+    "cat": "Science",
+    "q": "First to use vascular tissue characteristics in plant classification:",
+    "options": [
+      "Engler and Prantl",
+      "Bentham and Hooker",
+      "AP de Candolle",
+      "More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Augustin Pyramus de Candolle."
+  },
+  {
+    "id": 148,
+    "cat": "Science",
+    "q": "Edible part of Mango:",
+    "options": [
+      "Epicarp",
+      "Mesocarp",
+      "Endocarp",
+      "None"
+    ],
+    "ans": 1,
+    "exp": "The fleshy middle layer (mesocarp) is eaten."
+  },
+  {
+    "id": 149,
+    "cat": "Science",
+    "q": "Ozone day is celebrated on:",
+    "options": [
+      "16th September",
+      "5th June",
+      "21st April",
+      "5th December"
+    ],
+    "ans": 0,
+    "exp": "Commemorates the signing of the Montreal Protocol (1987)."
+  },
+  {
+    "id": 150,
+    "cat": "Science",
+    "q": "In mycorrhizal association, advantage to plant is:",
+    "options": [
+      "Protection",
+      "Food",
+      "(A) and (B) both",
+      "Increased mineral absorption and disease protection"
+    ],
+    "ans": 3,
+    "exp": "Fungi help plants absorb phosphorus/minerals and protect roots."
+  }
+]
