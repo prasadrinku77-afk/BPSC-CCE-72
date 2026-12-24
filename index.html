@@ -38,11 +38,14 @@
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px; margin-top: 0.5rem; }
     .quiz-option { display: block; width: 100%; text-align: left; padding: 0.7rem 0.9rem; margin: 0.45rem 0; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; font-size: 0.95rem; }
-    .quiz-option:hover { background: #eef2ff; }
+    .quiz-option:hover:not(:disabled) { background: #eef2ff; }
+    .quiz-option:disabled { cursor: default; }
     .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
     .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 0.75rem; margin-right: 0.5rem; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
     .muted { color: var(--muted); font-size: 0.9rem; }
+    .error-box { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; }
     .pyq-item { border-bottom: 1px solid #e5e7eb; padding: 0.9rem 0; }
     .pyq-item:last-child { border-bottom: none; }
     .ans-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
@@ -81,7 +84,7 @@
           <button onclick="filterPYQ('Geography', this)">Geography</button>
           <button onclick="filterPYQ('Science', this)">Science</button>
         </div>
-        <div id="pyq-list"></div>
+        <div id="pyq-list"><p class="muted">Loading questions...</p></div>
       </div>
     </section>
 
@@ -178,7 +181,7 @@
           <button onclick="startQuizCategory('Science', this)">Science</button>
         </div>
         <div id="quiz-container">
-          <p id="quiz-progress" class="muted"></p>
+          <p id="quiz-progress" class="muted">Loading questions...</p>
           <h3 id="quiz-question" style="margin: 0.5rem 0 0.75rem;"></h3>
           <div id="quiz-options"></div>
           <p id="quiz-feedback" style="margin-top: 0.6rem; font-weight: 600;"></p>
@@ -198,4 +201,266 @@
   <footer>BPSC-CCE-72 Study Portal</footer>
 
   <script>
-    const allQuestions = [{"id": 1, "cat": "Reasoning", "q": "Out of four words given below, three are alike in some manner and fourth word is different. Find the different one.", "options": ["MICROSCOPE", "TELESCOPE", "STETHOSCOPE", "PERISCOPE"], "ans": 2, "exp": "Microscope, telescope, and periscope are optical instruments used for seeing; a stethoscope is an acoustic instrument used for listening."}, {"id": 2, "cat": "Reasoning", "q": "SPRING is written in a code as UNUFRC. How will the word MOBILE be mentioned in that code language?", "options": ["OMEFPA", "OMPGNC", "MPQSUL", "SEGRFT"], "ans": 1, "exp": "Standard BPSC key matches OMPGNC following the letter-shift coding pattern."}, {"id": 3, "cat": "Reasoning", "q": "Mukesh said to his friend, 'Rita is the mother of my son's wife's daughter'. How is Mukesh related to Rita?", "options": ["Father", "Son-in-law", "Son", "Father-in-law"], "ans": 3, "exp": "Son's wife is daughter-in-law; her daughter's mother is Rita herself, so Mukesh is Rita's father-in-law."}, {"id": 4, "cat": "Reasoning", "q": "Ram goes North, turns right, then goes right again and then goes to left. In which direction is Ram now?", "options": ["EAST", "SOUTH", "NORTH", "WEST"], "ans": 0, "exp": "North -> right (East) -> right (South) -> left (East)."}, {"id": 5, "cat": "Reasoning", "q": "Writing in Alphabetical order, which name of the following will appear in the last?", "options": ["Mahinder", "Mohinder", "Mohender", "Mahendra"], "ans": 1, "exp": "Order: Mahendra, Mahinder, Mohender, Mohinder."}, {"id": 6, "cat": "Reasoning", "q": "Nitin is 7 ranks ahead of Joginder in a class of 39. If Joginder's rank is 17th from the last, what is Nitin's rank from the beginning?", "options": ["17th", "15th", "18th", "16th"], "ans": 3, "exp": "Nitin's rank from the last = 17 + 7 = 24th. From the beginning = (39 - 24) + 1 = 16th."}, {"id": 7, "cat": "Reasoning", "q": "If + means x, ÷ means +, x means - and - means ÷, then 175 - 25 ÷ 5 + 20 x 3 + 10 equals to:", "options": ["77", "87", "140", "70"], "ans": 0, "exp": "175 ÷ 25 + 5 x 20 - 3 x 10 = 7 + 100 - 30 = 77."}, {"id": 8, "cat": "Reasoning", "q": "Rahul is 3 times as old as Seema. Laxmi was twice as old as Rahul four years ago. In four years' time, Rahul will be 31. What are the present ages of Seema and Laxmi?", "options": ["10, 50", "9, 52", "9, 45", "9, 50"], "ans": 3, "exp": "Rahul = 31 - 4 = 27. Seema = 9. Four years ago Rahul = 23, Laxmi = 46, present Laxmi = 50."}, {"id": 9, "cat": "Reasoning", "q": "Find the missing number: Row 1: 28, 20, 7 | Row 2: 84, ?, 12 | Row 3: 45, 25, 9", "options": ["30", "35", "20", "25"], "ans": 1, "exp": "Pattern: (Col 1 ÷ Col 3) x 5 = Col 2. So (84 ÷ 12) x 5 = 35."}, {"id": 10, "cat": "Reasoning", "q": "RAIN is written as 8$%6 and MORE as 7#8@. How will REMAIN be written?", "options": ["@$86%7", "%7@%6#", "86@$#7", "8@7$%6"], "ans": 3, "exp": "Direct substitution: R=8, E=@, M=7, A=$, I=%, N=6."}, {"id": 11, "cat": "Current Affairs", "q": "How many bronze medals were won by Bihar players in the 38th National Junior Athletics Championship 2025?", "options": ["4", "5", "6", "More than one of the above"], "ans": 2, "exp": "Bihar athletes won 6 bronze medals in the 2025 championship."}, {"id": 12, "cat": "Current Affairs", "q": "Which districts in Bihar will benefit from the Kosi Mechi Link Project?", "options": ["Patna, Nalanda, Gaya, Siwan", "Darbhanga, Muzaffarpur, Sitamarhi, Begusarai", "Araria, Purnea, Kishanganj, Katihar", "More than one of the above"], "ans": 2, "exp": "These four Seemanchal districts benefit from irrigation and flood mitigation."}, {"id": 13, "cat": "Current Affairs", "q": "Which Indian languages are accorded the status of Classical Language?", "options": ["Telugu", "Marathi", "Bengali", "More than one of the above"], "ans": 3, "exp": "Telugu (2008), Marathi (2024), and Bengali (2024) all have Classical Language status."}, {"id": 14, "cat": "Current Affairs", "q": "Which organisation recognized the Nagi bird sanctuary Site as an Important Bird and Biodiversity Area (IBA)?", "options": ["UNESCO", "World Wildlife Fund", "BirdLife International", "More than one of the above"], "ans": 2, "exp": "BirdLife International designates IBAs globally, including Nagi Bird Sanctuary (Jamui, Bihar)."}, {"id": 15, "cat": "Current Affairs", "q": "Where was the National Panchayati Raj Day 2025 event organised?", "options": ["Patna", "Madhubani", "Gaya", "More than one of the above"], "ans": 1, "exp": "The national event on 24 April 2025 was held in Madhubani, Bihar."}, {"id": 16, "cat": "Current Affairs", "q": "What is the primary objective of the Lunar Trailblazer mission?", "options": ["To detect and map water on the Moon's surface", "To create a 3D model of the entire Moon", "To test new lunar rovers", "More than one of the above"], "ans": 0, "exp": "NASA's orbiter maps the form, abundance, and distribution of lunar water."}, {"id": 17, "cat": "Current Affairs", "q": "Afrikaners indicate the people:", "options": ["Of Indo-African descent in the U.S.", "Indigenous tribal communities in Africa", "The white minority group in South Africa", "More than one of the above"], "ans": 2, "exp": "Descendants mainly of Dutch, German, and French Huguenot settlers in South Africa."}, {"id": 18, "cat": "Current Affairs", "q": "Which 16th-century stepwell was conserved by ASI with World Monuments Fund India?", "options": ["Agrasen ki Baoli", "Rajon ki Baoli", "Chauki Bavdi", "More than one of the above"], "ans": 1, "exp": "Located in Mehrauli Archaeological Park, Delhi."}, {"id": 19, "cat": "Current Affairs", "q": "Which city mayor proclaimed April 14, 2025, as Dr. B. R. Ambedkar Day in New York City?", "options": ["Bill de Blasio", "Eric Adams", "Sadiq Khan", "More than one of the above"], "ans": 1, "exp": "NYC Mayor Eric Adams issued the proclamation."}, {"id": 20, "cat": "Current Affairs", "q": "What is the permanent slogan for the Eurovision Song Contest?", "options": ["Music Unites Us", "Together in Song", "United By Music", "More than one of the above"], "ans": 2, "exp": "Adopted permanently by the EBU in 2023."}, {"id": 21, "cat": "Current Affairs", "q": "What is true of the GSLV-F15 mission by ISRO?", "options": ["It carried the NVS-02 satellite", "It marked ISRO's 101st launch from Sriharikota", "It marked ISRO's 100th launch from Sriharikota", "More than one of the above"], "ans": 3, "exp": "It carried NVS-02 (A) and was ISRO's 100th launch from Sriharikota (C)."}, {"id": 22, "cat": "Current Affairs", "q": "What is true of the 18th G20 Summit?", "options": ["It was held in Rio de Janeiro", "Its theme was: Building a Just World and a Sustainable Planet", "The Rio de Janeiro Declaration emphasised the taxation of billionaires", "None of the above"], "ans": 3, "exp": "The 18th G20 Summit (2023) was in New Delhi; Rio hosted the 19th (2024)."}, {"id": 23, "cat": "Current Affairs", "q": "The UN climate conference held in Baku in 2024 concluded with an agreement that:", "options": ["Aims to ban fossil fuels globally by 2030", "Calls on developed countries to provide at least $500 billion annually by 2030", "Calls on developed countries to provide at least $300 billion annually to developing nations by 2035", "More than one of the above"], "ans": 2, "exp": "Key climate finance goal agreed at COP29 in Baku."}, {"id": 24, "cat": "Current Affairs", "q": "Han Kang's novel 'The Vegetarian' won which other prestigious award?", "options": ["Pulitzer Prize", "Pen America Literary Awards", "International Booker Prize", "More than one of the above"], "ans": 2, "exp": "Won in 2016 (Man Booker International Prize)."}, {"id": 25, "cat": "Current Affairs", "q": "Which glacier of Nepal has been declared 'dead' in May 2025?", "options": ["Khumbu Glacier", "Yala Glacier", "Imja Glacier", "More than one of the above"], "ans": 1, "exp": "Located in Nepal's Langtang region."}, {"id": 26, "cat": "Current Affairs", "q": "Per UNDP HDI Report 2025, life expectancy in India rose from 58.6 years (1990) to how many years in 2023?", "options": ["72 years", "73 years", "74 years", "More than one of the above"], "ans": 0, "exp": "Reported in the 2025 Human Development Report."}, {"id": 27, "cat": "Current Affairs", "q": "In which city was the AI Action Summit held in February 2025?", "options": ["Bengaluru", "Paris", "Rome", "More than one of the above"], "ans": 1, "exp": "Co-chaired by India and France in Paris."}, {"id": 28, "cat": "Current Affairs", "q": "At the 96th Academy Awards (2024), Emma Stone won Best Actress for which film?", "options": ["La La Land", "Poor Things", "The F
+    let allQuestions = [];
+    let currentPYQCategory = 'All';
+
+    let quizList = [];
+    let currentQuizIndex = 0;
+    let userAnswers = {};
+
+    // Navigation between main sections
+    function showSection(sectionId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (sectionId === 'quiz' && allQuestions.length > 0 && quizList.length === 0) {
+        startQuizCategory('All', document.querySelector('#quiz-filters button'));
+      }
+    }
+
+    // Subject Notes sub-tabs
+    function showNote(noteId, btn) {
+      document.querySelectorAll('.note-pane').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('note-' + noteId);
+      if (target) target.classList.add('active');
+
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Filter PYQs by category
+    function filterPYQ(category, btn) {
+      currentPYQCategory = category;
+      document.querySelectorAll('#pyq-filters button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderPYQs();
+    }
+
+    // Helper to safely escape HTML text
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render PYQ list
+    function renderPYQs() {
+      const container = document.getElementById('pyq-list');
+      const query = (document.getElementById('pyq-search').value || '').trim().toLowerCase();
+
+      if (allQuestions.length === 0) {
+        return;
+      }
+
+      const filtered = allQuestions.filter(item => {
+        const cat = (item.cat || item.category || '').toString();
+        const qText = (item.q || item.question || '').toString().toLowerCase();
+        const expText = (item.exp || item.explanation || '').toString().toLowerCase();
+        const optsText = Array.isArray(item.options) ? item.options.join(' ').toLowerCase() : '';
+
+        const matchCat = currentPYQCategory === 'All' || cat.toLowerCase() === currentPYQCategory.toLowerCase();
+        const matchQuery = !query || qText.includes(query) || expText.includes(query) || optsText.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="muted">No matching questions found.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const id = item.id ?? (idx + 1);
+        const cat = item.cat || item.category || 'General';
+        const q = item.q || item.question || '';
+        const options = Array.isArray(item.options) ? item.options : [];
+        const ansIdx = item.ans ?? item.answer ?? -1;
+        const exp = item.exp || item.explanation || '';
+
+        const optHtml = options.map((opt, i) => {
+          const label = String.fromCharCode(65 + i);
+          return `<li>${label}) ${escapeHtml(opt)}</li>`;
+        }).join('');
+
+        const ansLabel = (typeof ansIdx === 'number' && options[ansIdx] !== undefined)
+          ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx])}`
+          : escapeHtml(ansIdx);
+
+        return `
+          <div class="pyq-item">
+            <span class="badge">${escapeHtml(cat)}</span>
+            <h3>Q${escapeHtml(id)}. ${escapeHtml(q)}</h3>
+            <ul class="clean-list" style="margin-top:0.35rem;">${optHtml}</ul>
+            <div class="ans-box">
+              <strong>Answer:</strong> ${ansLabel}
+              ${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Start Quiz by Category
+    function startQuizCategory(category, btn) {
+      if (btn) {
+        document.querySelectorAll('#quiz-filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      quizList = allQuestions.filter(item => {
+        const cat = (item.cat || item.category || '').toString();
+        return category === 'All' || cat.toLowerCase() === category.toLowerCase();
+      });
+
+      currentQuizIndex = 0;
+      userAnswers = {};
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      renderQuizQuestion();
+    }
+
+    // Render current quiz question
+    function renderQuizQuestion() {
+      const progressEl = document.getElementById('quiz-progress');
+      const questionEl = document.getElementById('quiz-question');
+      const optionsEl = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const expEl = document.getElementById('quiz-exp');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (quizList.length === 0) {
+        progressEl.textContent = '';
+        questionEl.textContent = 'No questions available in this category.';
+        optionsEl.innerHTML = '';
+        feedbackEl.textContent = '';
+        expEl.textContent = '';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const item = quizList[currentQuizIndex];
+      const q = item.q || item.question || '';
+      const options = Array.isArray(item.options) ? item.options : [];
+      const ansIdx = item.ans ?? item.answer;
+      const exp = item.exp || item.explanation || '';
+      const chosen = userAnswers[currentQuizIndex];
+
+      progressEl.textContent = `Question ${currentQuizIndex + 1} of ${quizList.length} • ${item.cat || item.category || 'General'}`;
+      questionEl.textContent = q;
+      optionsEl.innerHTML = '';
+      feedbackEl.textContent = '';
+      expEl.textContent = '';
+
+      options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = `${String.fromCharCode(65 + i)}) ${opt}`;
+
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (i === ansIdx) btn.classList.add('correct');
+          else if (i === chosen && chosen !== ansIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(i);
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      if (chosen !== undefined) {
+        if (chosen === ansIdx) {
+          feedbackEl.textContent = 'Correct!';
+          feedbackEl.style.color = '#16a34a';
+        } else {
+          feedbackEl.textContent = `Incorrect. Correct answer: ${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}`;
+          feedbackEl.style.color = '#dc2626';
+        }
+        expEl.textContent = exp;
+      }
+
+      prevBtn.disabled = currentQuizIndex === 0;
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentQuizIndex === quizList.length - 1 ? 'Finish Quiz' : 'Next Question';
+    }
+
+    function selectOption(selectedIdx) {
+      if (userAnswers[currentQuizIndex] !== undefined) return;
+      userAnswers[currentQuizIndex] = selectedIdx;
+      renderQuizQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuizIndex < quizList.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      let score = 0;
+      quizList.forEach((item, idx) => {
+        const ansIdx = item.ans ?? item.answer;
+        if (userAnswers[idx] === ansIdx) score++;
+      });
+
+      document.getElementById('quiz-container').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('score-text').textContent = `You scored ${score} out of ${quizList.length} (${Math.round((score / quizList.length) * 100)}%).`;
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      userAnswers = {};
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      renderQuizQuestion();
+    }
+
+    // Load 71st_bpsc_questions.json on page load
+    async function loadQuestions() {
+      const pyqContainer = document.getElementById('pyq-list');
+      try {
+        const response = await fetch('./71st_bpsc_questions.json');
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} — Could not find 71st_bpsc_questions.json`);
+        }
+        const data = await response.json();
+        allQuestions = Array.isArray(data) ? data : (data.questions || []);
+
+        if (allQuestions.length === 0) {
+          throw new Error('JSON file loaded, but no questions array was found.');
+        }
+
+        renderPYQs();
+        startQuizCategory('All', document.querySelector('#quiz-filters button'));
+      } catch (err) {
+        pyqContainer.innerHTML = `
+          <div class="error-box">
+            <strong>Failed to load questions:</strong> ${escapeHtml(err.message)}<br>
+            Make sure <code>71st_bpsc_questions.json</code> is in the same folder as <code>index.html</code> and contains valid JSON.
+          </div>
+        `;
+        document.getElementById('quiz-progress').textContent = 'Questions failed to load.';
+      }
+    }
+
+    loadQuestions();
+  </script>
+</body>
+</html>
