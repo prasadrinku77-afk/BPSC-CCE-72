@@ -3,47 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPSC-CCE-72 | Prep Hub</title>
+  <title>BPSC-CCE-72 | Coaching &amp; Prep Hub</title>
   <style>
     :root {
-      --primary: #1e3a8a;
+      --primary: #0f296b;
+      --primary-2: #1d4ed8;
       --accent: #f59e0b;
-      --bg: #f3f4f6;
+      --accent-dark: #d97706;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --err: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--primary); color: #fff; padding: 1.25rem 1rem; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    header h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
-    header p { font-size: 0.9rem; opacity: 0.9; margin-top: 0.25rem; }
-    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; padding: 0.75rem 0.5rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    nav button { border: none; background: #e5e7eb; color: var(--text); padding: 0.55rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+
+    /* Top Ticker & Header */
+    .ticker { background: #091840; color: #fde68a; font-size: 0.82rem; padding: 0.4rem 1rem; text-align: center; font-weight: 600; }
+    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: #fff; padding: 1.35rem 1rem; text-align: center; box-shadow: 0 4px 14px rgba(15,41,107,0.22); }
+    header h1 { font-size: 1.6rem; letter-spacing: 0.4px; }
+    header p { font-size: 0.92rem; opacity: 0.92; margin-top: 0.25rem; }
+
+    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; padding: 0.75rem 0.5rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    nav button { border: none; background: #e2e8f0; color: var(--text); padding: 0.55rem 1.05rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    nav button:hover { background: #cbd5e1; }
     nav button.active { background: var(--primary); color: #fff; }
-    main { max-width: 960px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
+
+    main { max-width: 1020px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
     .section { display: none; }
     .section.active { display: block; }
-    .card { background: var(--card); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.6rem; }
+
+    /* Coaching Hero & Countdown */
+    .hero { background: linear-gradient(120deg, #0f296b 0%, #1e3a8a 58%, #312e81 100%); color: #fff; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.1rem; box-shadow: 0 10px 24px rgba(15,41,107,0.18); display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: center; }
+    .hero-tag { display: inline-block; background: rgba(245,158,11,0.2); border: 1px solid rgba(251,191,36,0.5); color: #fde68a; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    .hero h2 { font-size: 1.65rem; line-height: 1.22; margin-bottom: 0.55rem; }
+    .hero p { font-size: 0.95rem; opacity: 0.92; }
+    .countdown-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 1.1rem; text-align: center; backdrop-filter: blur(6px); }
+    .countdown-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; color: #fde68a; font-weight: 700; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; margin-top: 0.65rem; }
+    .cd-cell { background: rgba(9,24,64,0.65); border-radius: 10px; padding: 0.55rem 0.25rem; }
+    .cd-num { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
+    .cd-unit { font-size: 0.7rem; opacity: 0.8; text-transform: uppercase; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+    .kpi { background: #fff; border-radius: 12px; padding: 0.95rem 1rem; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .kpi .val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .card { background: var(--card); border-radius: 14px; padding: 1.3rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+    .card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.55rem; }
     .card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
-    .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
-    .home-tile { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; background: #f9fafb; }
+
+    .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
+    .home-tile { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .meter-row { margin-top: 0.65rem; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .meter-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); border-radius: 999px; }
+
+    .sprint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .sprint-card { border-left: 4px solid var(--primary); background: #f8fafc; border-radius: 8px; padding: 0.85rem; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sprint-card.highlight { border-left-color: var(--accent-dark); background: #fffbeb; }
+
+    /* PYQ Schedule */
     .pyq-schedule { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
     .pyq-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 0.95rem 1.1rem; background: #fafafa; }
     .pyq-row.active-exam { border-color: #93c5fd; background: #eff6ff; }
     .pyq-row.scheduled { border-left-color: var(--accent); background: #fffbeb; }
-    .pyq-row.error { border-left-color: #dc2626; background: #fef2f2; }
+    .pyq-row.error { border-left-color: var(--err); background: #fef2f2; }
     .pyq-meta { flex: 1 1 360px; }
     .pyq-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .status-pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
     .status-ready { background: #dcfce7; color: #14532d; }
     .status-scheduled { background: #fef3c7; color: #92400e; }
     .status-error { background: #fee2e2; color: #991b1b; }
+
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .sub-tabs button { border: 1px solid var(--primary); background: #fff; color: var(--primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .sub-tabs button.active { background: var(--accent); border-color: var(--accent); color: #111827; }
+    .sub-tabs button.active { background: var(--accent); border-color: var(--accent); color: #0f172a; }
     .note-pane { display: none; }
     .note-pane.active { display: block; }
     .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 6px; margin-bottom: 0.35rem; }
@@ -51,89 +92,171 @@
     ul.clean-list li { margin-bottom: 0.45rem; }
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px; margin-top: 0.5rem; }
+
     .quiz-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
     .score-pill { background: #eff6ff; color: var(--primary); font-weight: 700; font-size: 0.88rem; padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; }
     .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
     .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
     .q-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 1rem 0 0.25rem; }
-    .q-dot { width: 34px; height: 30px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .q-dot { width: 34px; height: 30px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .q-dot.current { border-color: var(--primary); outline: 2px solid #93c5fd; }
-    .q-dot.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .q-dot.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .quiz-option { display: block; width: 100%; text-align: left; padding: 0.72rem 0.95rem; margin: 0.45rem 0; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; font-size: 0.95rem; }
+    .q-dot.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
+    .q-dot.wrong { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
+    .quiz-option { display: block; width: 100%; text-align: left; padding: 0.72rem 0.95rem; margin: 0.45rem 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 0.95rem; }
     .quiz-option:hover:not(:disabled) { background: #eef2ff; }
     .quiz-option:disabled { cursor: default; }
-    .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
-    .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-option.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; font-weight: 600; }
+    .quiz-option.wrong { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
     .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); border: none; padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); border: none; padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
     .muted { color: var(--muted); font-size: 0.9rem; }
-    .error-box { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; margin-bottom: 0.85rem; }
+    .error-box { background: #fee2e2; border-left: 4px solid var(--err); color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; margin-bottom: 0.85rem; }
+    .notice-box { background: #fffbeb; border-left: 4px solid var(--accent-dark); color: #78350f; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.9rem; margin-bottom: 0.85rem; }
     .pyq-item, .review-item { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
     .pyq-item:last-child, .review-item:last-child { border-bottom: none; }
-    .ans-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
-    input.search-box { width: 100%; padding: 0.6rem 0.9rem; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .ans-box { background: #f0fdf4; border-left: 4px solid var(--ok); padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
+    input.search-box { width: 100%; padding: 0.6rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.75rem; font-size: 0.95rem; }
     footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
+  <div class="ticker">
+    LIVE ALERT: 72nd BPSC CCE Prelims scheduled for 17 January 2027 (12:00 PM – 2:00 PM) • Daily Revision &amp; Previous Year Question Drills Active
+  </div>
+
   <header>
-    <h1>BPSC-CCE-72 Preparation Hub</h1>
-    <p>Scheduled PYQ Quizzes • Subject Notes • Current Affairs • Video Lectures</p>
+    <h1>BPSC-CCE-72 Coaching &amp; Prep Hub</h1>
+    <p>Previous Year Questions • Subject Notes • Current Affairs • Video Lectures</p>
   </header>
 
   <nav>
     <button id="nav-home" class="active" onclick="showSection('home', this)">Home</button>
-    <button id="nav-pyq" onclick="showSection('pyq', this)">PYQ Reference</button>
+    <button id="nav-pyq" onclick="showSection('pyq', this)">Previous Year Questions</button>
     <button id="nav-notes" onclick="showSection('notes', this)">Notes</button>
     <button id="nav-current-affairs" onclick="showSection('current-affairs', this)">Current Affairs</button>
     <button id="nav-videos" onclick="showSection('videos', this)">Videos</button>
   </nav>
 
   <main>
-    <!-- HOME -->
+    <!-- DYNAMIC COACHING HOME -->
     <section id="home" class="section active">
+      <div class="hero">
+        <div>
+          <span class="hero-tag">72nd CCE Prelims Sprint</span>
+          <h2>Crack BPSC Prelims on 17 January 2027</h2>
+          <p>Structured test-series discipline, instant answer-key breakdowns, and targeted Bihar GS drills built for the final stretch.</p>
+          <div class="btn-row" style="margin-top:1rem;">
+            <button class="btn-primary" style="background:var(--accent); color:#0f172a;" onclick="openPYQQuiz('71st')">Start 71st Mock Drill</button>
+            <button class="btn-secondary" onclick="showSection('pyq', document.getElementById('nav-pyq'))">Previous Year Questions</button>
+          </div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-label">Exam Countdown • 17/01/2027</div>
+          <div class="countdown-grid">
+            <div class="cd-cell"><div class="cd-num" id="cd-days">--</div><div class="cd-unit">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-hrs">--</div><div class="cd-unit">Hrs</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-min">--</div><div class="cd-unit">Min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-sec">--</div><div class="cd-unit">Sec</div></div>
+          </div>
+          <p style="font-size:0.78rem; opacity:0.85; margin-top:0.55rem;" id="cd-status">Target: Sunday, 12:00 PM IST</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><div class="val">150 MCQs</div><div class="lbl">Prelims Paper (2 Hours)</div></div>
+        <div class="kpi"><div class="val">−1/3</div><div class="lbl">Negative Marking Rule</div></div>
+        <div class="kpi"><div class="val" id="kpi-datasets">--</div><div class="lbl">PYQ Sets Online</div></div>
+        <div class="kpi"><div class="val" id="kpi-questions">--</div><div class="lbl">Practice Questions</div></div>
+      </div>
+
       <div class="card">
-        <h2>Welcome to BPSC-CCE-72 Hub</h2>
-        <p class="muted">Jump straight into any deployed BPSC prelims PYQ quiz, review answer keys, or revise notes and current affairs.</p>
-        <div class="home-grid" id="home-quick-grid">
+        <h2>Batch Tracks &amp; Fast Launch</h2>
+        <div class="home-grid">
           <div class="home-tile">
-            <span class="badge">PYQ Reference</span>
-            <h3>71st BPSC Prelims Quiz</h3>
-            <p class="muted">Full interactive quiz mode with live score, question navigator, and review.</p>
+            <div>
+              <span class="badge">Flagship Drill</span>
+              <h3>71st BPSC Full Test</h3>
+              <p class="muted">Simulate exam pressure with question-by-question navigator and review.</p>
+            </div>
             <div class="btn-row">
-              <button class="btn-primary" onclick="openPYQQuiz('71st')">Open 71st Quiz</button>
+              <button class="btn-primary" onclick="openPYQQuiz('71st')">Launch Quiz</button>
             </div>
           </div>
           <div class="home-tile">
-            <span class="badge">PYQ Archive</span>
-            <h3>All Prelims Sets (60–71)</h3>
-            <p class="muted">Browse every deployed JSON dataset including 70th Re-Exam and 69th Complete.</p>
+            <div>
+              <span class="badge">Latest Pattern</span>
+              <h3>70th &amp; Re-Exam Sets</h3>
+              <p class="muted">Practice both 70th Prelims and Re-Exam datasets in one click.</p>
+            </div>
             <div class="btn-row">
-              <button class="btn-secondary" onclick="showSection('pyq', document.getElementById('nav-pyq'))">View All Sets</button>
+              <button class="btn-secondary" onclick="openPYQQuiz('70th_reexam')">70th Re-Exam</button>
+              <button class="btn-secondary" onclick="openPYQQuiz('70th')">70th Main</button>
             </div>
           </div>
           <div class="home-tile">
-            <span class="badge">Revision</span>
-            <h3>Notes &amp; Current Affairs</h3>
-            <p class="muted">Quick subject notes and Bihar/National updates.</p>
+            <div>
+              <span class="badge">High Yield</span>
+              <h3>Notes &amp; Current Affairs</h3>
+              <p class="muted">Bihar Budget, UNESCO updates, Polity articles, and quick revision sheets.</p>
+            </div>
             <div class="btn-row">
               <button class="btn-secondary" onclick="showSection('notes', document.getElementById('nav-notes'))">Notes</button>
-              <button class="btn-secondary" onclick="showSection('current-affairs', document.getElementById('nav-current-affairs'))">Current Affairs</button>
+              <button class="btn-secondary" onclick="showSection('current-affairs', document.getElementById('nav-current-affairs'))">Updates</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Syllabus Readiness &amp; Final Sprint Plan</h2>
+        <div class="meter-row">
+          <div class="meter-head"><span>Modern History &amp; Bihar Movement</span><span>85%</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:85%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-head"><span>Polity, Economy &amp; Bihar Survey</span><span>75%</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:75%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-head"><span>General Science &amp; Current Affairs</span><span>70%</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:70%"></div></div>
+        </div>
+
+        <div class="sprint-grid">
+          <div class="sprint-card">
+            <span class="badge">Phase 1 • Now–Jan 3</span>
+            <h3>PYQ Error Log</h3>
+            <p class="muted">Solve 1 paper every 2 days; tag every E-option and elimination trap.</p>
+          </div>
+          <div class="sprint-card">
+            <span class="badge">Phase 2 • Jan 4–Jan 12</span>
+            <h3>Fact &amp; Bihar Lock</h3>
+            <p class="muted">Revise census ratios, rivers, schemes, acts, and 12-month current affairs.</p>
+          </div>
+          <div class="sprint-card highlight">
+            <span class="badge">Phase 3 • Jan 13–Jan 17</span>
+            <h3>OMR Calm &amp; Taper</h3>
+            <p class="muted">Light flashcards only; sleep early and match 12:00 PM–2:00 PM focus.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PYQ REFERENCE -->
+    <!-- PREVIOUS YEAR QUESTIONS -->
     <section id="pyq" class="section">
       <div class="card">
-        <h2>PYQ Reference — Deployed Prelims Sets</h2>
-        <p class="muted" id="pyq-summary">Loading JSON datasets from repository root...</p>
+        <h2>Previous Year Questions — Prelims Archive</h2>
+        <p class="muted" id="pyq-summary">Loading available JSON datasets from repository root...</p>
+        <div class="notice-box" style="margin-top:0.65rem;">
+          <strong>Dataset Status Note:</strong> 64th, 65th, and 66th BPSC Prelims JSON files are currently marked <strong>Pending Upload</strong> (disabled in code until uploaded) so they do not break active quizzes.
+        </div>
         <div class="pyq-schedule" id="pyq-schedule-list"></div>
       </div>
 
@@ -285,10 +408,39 @@
     </section>
   </main>
 
-  <footer>BPSC-CCE-72 Study Portal • Deployed on Vercel</footer>
+  <footer>BPSC-CCE-72 Coaching Hub • Prelims Target: 17 January 2027</footer>
 
   <script>
-    // All JSON datasets present in prasadrinku77-afk/BPSC-CCE-72
+    const EXAM_DATE_IST = new Date('2027-01-17T12:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = EXAM_DATE_IST - now;
+      const statusEl = document.getElementById('cd-status');
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hrs').textContent = '00';
+        document.getElementById('cd-min').textContent = '00';
+        document.getElementById('cd-sec').textContent = '00';
+        if (statusEl) statusEl.textContent = 'Exam Day Live • Good Luck!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const min = Math.floor((diff / (1000 * 60)) % 60);
+      const sec = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hrs').textContent = String(hrs).padStart(2, '0');
+      document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
+      document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     const PYQ_ORDER = [
       '71st',
       '70th_reexam',
@@ -303,95 +455,19 @@
       '60_62nd'
     ];
 
+    // 64th, 65th, and 66th are disabled until their JSON files are uploaded to the repo.
     const PYQ_SCHEDULE = {
-      '71st': {
-        label: '71st BPSC Prelims Questions',
-        file: './71st_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '70th_reexam': {
-        label: '70th BPSC Re-Exam Questions',
-        file: './70th_reexam_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '70th': {
-        label: '70th BPSC Prelims Questions',
-        file: './70th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '69th': {
-        label: '69th BPSC CCE Prelims (Complete)',
-        file: './69th_bpsc_questions_complete.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '68th': {
-        label: '68th BPSC Prelims Questions',
-        file: './68th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '67th': {
-        label: '67th BPSC Prelims Questions',
-        file: './67th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '66th': {
-        label: '66th BPSC Prelims Questions',
-        file: './66th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '65th': {
-        label: '65th BPSC Prelims Questions',
-        file: './65th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '64th': {
-        label: '64th BPSC Prelims Questions',
-        file: './64th_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '63rd': {
-        label: '63rd BPSC Prelims Questions',
-        file: './63rd_bpsc_questions.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      },
-      '60_62nd': {
-        label: '60th–62nd BPSC Prelims Questions',
-        file: './60_62nd_bpsc_prelims.json',
-        enabled: true,
-        loaded: false,
-        error: '',
-        questions: []
-      }
+      '71st':       { label: '71st BPSC Prelims Questions',        file: './71st_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
+      '70th_reexam':{ label: '70th BPSC Re-Exam Questions',        file: './70th_reexam_bpsc_questions.json',   enabled: true,  loaded: false, error: '', questions: [] },
+      '70th':       { label: '70th BPSC Prelims Questions',        file: './70th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
+      '69th':       { label: '69th BPSC CCE Prelims (Complete)',   file: './69th_bpsc_questions_complete.json', enabled: true,  loaded: false, error: '', questions: [] },
+      '68th':       { label: '68th BPSC Prelims Questions',        file: './68th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
+      '67th':       { label: '67th BPSC Prelims Questions',        file: './67th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
+      '66th':       { label: '66th BPSC Prelims Questions',        file: './66th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
+      '65th':       { label: '65th BPSC Prelims Questions',        file: './65th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
+      '64th':       { label: '64th BPSC Prelims Questions',        file: './64th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
+      '63rd':       { label: '63rd BPSC Prelims Questions',        file: './63rd_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
+      '60_62nd':    { label: '60th–62nd BPSC Prelims Questions',   file: './60_62nd_bpsc_prelims.json',         enabled: true,  loaded: false, error: '', questions: [] }
     };
 
     let activeExamKey = '71st';
@@ -428,9 +504,7 @@
     function matchesCategory(item, category) {
       if (category === 'All') return true;
       const cat = (item.cat || item.category || '').toString().toLowerCase();
-      if (category === 'Reasoning') {
-        return cat.includes('reasoning') || cat.includes('math');
-      }
+      if (category === 'Reasoning') return cat.includes('reasoning') || cat.includes('math');
       return cat === category.toLowerCase();
     }
 
@@ -438,7 +512,6 @@
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(sectionId);
       if (target) target.classList.add('active');
-
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
     }
@@ -447,7 +520,6 @@
       document.querySelectorAll('.note-pane').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('note-' + noteId);
       if (target) target.classList.add('active');
-
       btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
@@ -460,20 +532,18 @@
         const isActive = key === activeExamKey;
 
         let pillClass = 'status-scheduled';
-        let pillText = 'Scheduled';
+        let pillText = 'Pending Upload';
         let rowClass = 'pyq-row scheduled';
-        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Pending`;
+        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Not deployed yet`;
         let disabledAttr = 'disabled';
 
-        if (!entry.enabled) {
-          rowClass = 'pyq-row scheduled';
-        } else if (entry.loaded) {
+        if (entry.enabled && entry.loaded) {
           pillClass = 'status-ready';
           pillText = `Ready (${entry.questions.length} Qs)`;
           rowClass = `pyq-row${isActive ? ' active-exam' : ''}`;
           metaText = `Source: <code>${escapeHtml(fileName)}</code> • ${entry.questions.length} Questions Loaded`;
           disabledAttr = '';
-        } else if (entry.error) {
+        } else if (entry.enabled && entry.error) {
           pillClass = 'status-error';
           pillText = 'Unavailable';
           rowClass = 'pyq-row error';
@@ -483,10 +553,7 @@
         return `
           <div class="${rowClass}" id="row-${key}">
             <div class="pyq-meta">
-              <h3>
-                ${escapeHtml(entry.label)}
-                <span class="status-pill ${pillClass}">${pillText}</span>
-              </h3>
+              <h3>${escapeHtml(entry.label)} <span class="status-pill ${pillClass}">${pillText}</span></h3>
               <p class="muted">${metaText}</p>
             </div>
             <div class="pyq-actions">
@@ -501,33 +568,24 @@
     function openPYQQuiz(examKey) {
       const entry = PYQ_SCHEDULE[examKey];
       if (!entry || !entry.enabled || !entry.loaded) return;
-
       activeExamKey = examKey;
       renderScheduleRows();
       showSection('pyq', document.getElementById('nav-pyq'));
-      document.getElementById('quiz-error').innerHTML = '';
       document.getElementById('active-quiz-title').textContent = `${entry.label} — Full Interactive Quiz`;
       document.getElementById('pyq-quiz-panel').style.display = 'block';
-
-      const allBtn = document.querySelector('#quiz-filters button');
-      startQuizCategory('All', allBtn);
+      startQuizCategory('All', document.querySelector('#quiz-filters button'));
       renderPYQs();
     }
 
     function toggleKeyView(examKey) {
       const entry = PYQ_SCHEDULE[examKey];
       if (!entry || !entry.enabled || !entry.loaded) return;
-
       const wasSame = activeExamKey === examKey;
       activeExamKey = examKey;
       renderScheduleRows();
       showSection('pyq', document.getElementById('nav-pyq'));
       const keyPanel = document.getElementById('pyq-key-panel');
-      if (!wasSame) {
-        keyPanel.style.display = 'block';
-      } else {
-        keyPanel.style.display = keyPanel.style.display === 'none' ? 'block' : 'none';
-      }
+      keyPanel.style.display = !wasSame ? 'block' : (keyPanel.style.display === 'none' ? 'block' : 'none');
       document.getElementById('active-key-title').textContent = `${entry.label} — Answer Key Reference`;
       renderPYQs();
     }
@@ -541,8 +599,7 @@
 
     function renderPYQs() {
       const container = document.getElementById('pyq-list');
-      const entry = PYQ_SCHEDULE[activeExamKey];
-      const questions = entry ? entry.questions : [];
+      const questions = PYQ_SCHEDULE[activeExamKey]?.questions || [];
       const query = (document.getElementById('pyq-search').value || '').trim().toLowerCase();
 
       if (!questions.length) {
@@ -554,9 +611,7 @@
         const qText = (item.q || item.question || '').toString().toLowerCase();
         const expText = (item.exp || item.explanation || '').toString().toLowerCase();
         const optsText = Array.isArray(item.options) ? item.options.join(' ').toLowerCase() : '';
-        const matchCat = matchesCategory(item, currentPYQCategory);
-        const matchQuery = !query || qText.includes(query) || expText.includes(query) || optsText.includes(query);
-        return matchCat && matchQuery;
+        return matchesCategory(item, currentPYQCategory) && (!query || qText.includes(query) || expText.includes(query) || optsText.includes(query));
       });
 
       if (!filtered.length) {
@@ -571,7 +626,6 @@
         const options = Array.isArray(item.options) ? item.options : [];
         const ansIdx = normalizeAnswerIndex(item);
         const exp = item.exp || item.explanation || '';
-
         const optHtml = options.map((opt, i) => `<li>${String.fromCharCode(65 + i)}) ${escapeHtml(opt)}</li>`).join('');
         const ansLabel = (ansIdx >= 0 && options[ansIdx] !== undefined)
           ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx])}`
@@ -582,10 +636,7 @@
             <span class="badge">${escapeHtml(cat)}</span>
             <h3>Q${escapeHtml(id)}. ${escapeHtml(q)}</h3>
             <ul class="clean-list" style="margin-top:0.35rem;">${optHtml}</ul>
-            <div class="ans-box">
-              <strong>Answer:</strong> ${ansLabel}
-              ${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}
-            </div>
+            <div class="ans-box"><strong>Answer:</strong> ${ansLabel}${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}</div>
           </div>
         `;
       }).join('');
@@ -597,10 +648,8 @@
         document.querySelectorAll('#quiz-filters button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
-
       const sourceQuestions = PYQ_SCHEDULE[activeExamKey]?.questions || [];
       quizList = sourceQuestions.filter(item => matchesCategory(item, category));
-
       currentQuizIndex = 0;
       userAnswers = {};
       document.getElementById('quiz-container').style.display = 'block';
@@ -609,8 +658,7 @@
     }
 
     function getCurrentScore() {
-      let score = 0;
-      let attempted = 0;
+      let score = 0, attempted = 0;
       quizList.forEach((item, idx) => {
         if (userAnswers[idx] !== undefined) {
           attempted++;
@@ -621,21 +669,17 @@
     }
 
     function renderNavigator() {
-      const navEl = document.getElementById('quiz-navigator');
-      navEl.innerHTML = quizList.map((item, idx) => {
+      document.getElementById('quiz-navigator').innerHTML = quizList.map((item, idx) => {
         const chosen = userAnswers[idx];
         const ansIdx = normalizeAnswerIndex(item);
         let cls = 'q-dot';
         if (idx === currentQuizIndex) cls += ' current';
         if (chosen !== undefined) cls += chosen === ansIdx ? ' correct' : ' wrong';
-        return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="Question ${idx + 1}">${idx + 1}</button>`;
+        return `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
       }).join('');
     }
 
-    function jumpToQuestion(idx) {
-      currentQuizIndex = idx;
-      renderQuizQuestion();
-    }
+    function jumpToQuestion(idx) { currentQuizIndex = idx; renderQuizQuestion(); }
 
     function renderQuizQuestion() {
       const progressEl = document.getElementById('quiz-progress');
@@ -686,7 +730,6 @@
         const btn = document.createElement('button');
         btn.className = 'quiz-option';
         btn.textContent = `${String.fromCharCode(65 + i)}) ${opt}`;
-
         if (chosen !== undefined) {
           btn.disabled = true;
           if (i === ansIdx) btn.classList.add('correct');
@@ -700,11 +743,10 @@
       if (chosen !== undefined) {
         if (chosen === ansIdx) {
           feedbackEl.textContent = 'Correct!';
-          feedbackEl.style.color = '#16a34a';
+          feedbackEl.style.color = 'var(--ok)';
         } else {
-          const correctLabel = ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}` : 'N/A';
-          feedbackEl.textContent = `Incorrect. Correct answer: ${correctLabel}`;
-          feedbackEl.style.color = '#dc2626';
+          feedbackEl.textContent = `Incorrect. Correct answer: ${ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}` : 'N/A'}`;
+          feedbackEl.style.color = 'var(--err)';
         }
         expEl.textContent = exp ? `Explanation: ${exp}` : '';
       }
@@ -715,89 +757,40 @@
       renderNavigator();
     }
 
-    function selectOption(selectedIdx) {
-      if (userAnswers[currentQuizIndex] !== undefined) return;
-      userAnswers[currentQuizIndex] = selectedIdx;
-      renderQuizQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentQuizIndex > 0) {
-        currentQuizIndex--;
-        renderQuizQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentQuizIndex < quizList.length - 1) {
-        currentQuizIndex++;
-        renderQuizQuestion();
-      } else {
-        showQuizResult();
-      }
-    }
+    function selectOption(i) { if (userAnswers[currentQuizIndex] === undefined) { userAnswers[currentQuizIndex] = i; renderQuizQuestion(); } }
+    function prevQuestion() { if (currentQuizIndex > 0) { currentQuizIndex--; renderQuizQuestion(); } }
+    function nextQuestion() { if (currentQuizIndex < quizList.length - 1) { currentQuizIndex++; renderQuizQuestion(); } else { showQuizResult(); } }
 
     function showQuizResult() {
       if (!quizList.length) return;
       const { score, attempted } = getCurrentScore();
       const pct = Math.round((score / quizList.length) * 100);
-
       document.getElementById('quiz-container').style.display = 'none';
       document.getElementById('quiz-result').style.display = 'block';
-      document.getElementById('score-text').textContent =
-        `Score: ${score} / ${quizList.length} (${pct}%) • Attempted: ${attempted} / ${quizList.length}`;
-
-      const reviewEl = document.getElementById('quiz-review-list');
-      reviewEl.innerHTML = quizList.map((item, idx) => {
+      document.getElementById('score-text').textContent = `Score: ${score} / ${quizList.length} (${pct}%) • Attempted: ${attempted} / ${quizList.length}`;
+      document.getElementById('quiz-review-list').innerHTML = quizList.map((item, idx) => {
         const q = item.q || item.question || '';
         const options = Array.isArray(item.options) ? item.options : [];
         const ansIdx = normalizeAnswerIndex(item);
         const chosen = userAnswers[idx];
         const exp = item.exp || item.explanation || '';
-
-        const chosenText = chosen === undefined
-          ? 'Not Attempted'
-          : `${String.fromCharCode(65 + chosen)}) ${escapeHtml(options[chosen] ?? '')}`;
-        const correctText = ansIdx >= 0
-          ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx] ?? '')}`
-          : 'N/A';
-
-        return `
-          <div class="review-item">
-            <strong>Q${idx + 1}. ${escapeHtml(q)}</strong>
-            <div class="muted" style="margin-top:0.25rem;">Your answer: ${chosenText}</div>
-            <div class="ans-box">
-              <strong>Correct:</strong> ${correctText}
-              ${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}
-            </div>
-          </div>
-        `;
+        const chosenText = chosen === undefined ? 'Not Attempted' : `${String.fromCharCode(65 + chosen)}) ${escapeHtml(options[chosen] ?? '')}`;
+        const correctText = ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx] ?? '')}` : 'N/A';
+        return `<div class="review-item"><strong>Q${idx + 1}. ${escapeHtml(q)}</strong><div class="muted">Your answer: ${chosenText}</div><div class="ans-box"><strong>Correct:</strong> ${correctText}${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}</div></div>`;
       }).join('');
     }
 
-    function backToQuizQuestions() {
-      document.getElementById('quiz-result').style.display = 'none';
-      document.getElementById('quiz-container').style.display = 'block';
-      renderQuizQuestion();
-    }
-
-    function restartQuiz() {
-      currentQuizIndex = 0;
-      userAnswers = {};
-      document.getElementById('quiz-result').style.display = 'none';
-      document.getElementById('quiz-container').style.display = 'block';
-      renderQuizQuestion();
-    }
+    function backToQuizQuestions() { document.getElementById('quiz-result').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block'; renderQuizQuestion(); }
+    function restartQuiz() { currentQuizIndex = 0; userAnswers = {}; document.getElementById('quiz-result').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block'; renderQuizQuestion(); }
 
     async function loadScheduledPYQs() {
       const errBox = document.getElementById('quiz-error');
       const summaryEl = document.getElementById('pyq-summary');
       renderScheduleRows();
 
-      const tasks = PYQ_ORDER.map(async key => {
+      await Promise.allSettled(PYQ_ORDER.map(async key => {
         const entry = PYQ_SCHEDULE[key];
         if (!entry.enabled) return;
-
         try {
           const response = await fetch(entry.file, { cache: 'no-store' });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -810,35 +803,23 @@
           entry.loaded = false;
           entry.error = err.message || 'Fetch failed';
         }
-      });
+      }));
 
-      await Promise.allSettled(tasks);
-
-      const loadedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].loaded);
+      const loadedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && PYQ_SCHEDULE[k].loaded);
+      const pendingKeys = PYQ_ORDER.filter(k => !PYQ_SCHEDULE[k].enabled);
+      const failedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && !PYQ_SCHEDULE[k].loaded);
       const totalQuestions = loadedKeys.reduce((sum, k) => sum + PYQ_SCHEDULE[k].questions.length, 0);
-      const failedEntries = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && !PYQ_SCHEDULE[k].loaded);
 
-      summaryEl.textContent =
-        `${loadedKeys.length} of ${PYQ_ORDER.length} datasets deployed • ${totalQuestions} total questions ready.`;
+      document.getElementById('kpi-datasets').textContent = `${loadedKeys.length}/${PYQ_ORDER.length}`;
+      document.getElementById('kpi-questions').textContent = `${totalQuestions}+`;
+      summaryEl.textContent = `${loadedKeys.length} datasets live • ${pendingKeys.length} pending upload (64th, 65th, 66th) • ${totalQuestions} total questions.`;
 
-      if (!PYQ_SCHEDULE[activeExamKey]?.loaded && loadedKeys.length > 0) {
-        activeExamKey = loadedKeys[0];
-      }
-
+      if (!PYQ_SCHEDULE[activeExamKey]?.loaded && loadedKeys.length > 0) activeExamKey = loadedKeys[0];
       renderScheduleRows();
 
-      if (failedEntries.length > 0) {
-        const failedList = failedEntries
-          .map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`)
-          .join(', ');
-        errBox.innerHTML = `
-          <div class="error-box">
-            <strong>Some JSON files could not be loaded:</strong> ${escapeHtml(failedList)}
-          </div>
-        `;
-      } else {
-        errBox.innerHTML = '';
-      }
+      errBox.innerHTML = failedKeys.length
+        ? `<div class="error-box"><strong>Could not load enabled files:</strong> ${escapeHtml(failedKeys.map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`).join(', '))}</div>`
+        : '';
 
       const activeEntry = PYQ_SCHEDULE[activeExamKey];
       if (activeEntry && activeEntry.loaded) {
