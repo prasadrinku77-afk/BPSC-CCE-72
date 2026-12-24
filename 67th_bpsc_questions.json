@@ -1,0 +1,2102 @@
+[
+  {
+    "id": 1,
+    "cat": "History",
+    "q": "Who established trade relations with the Roman Empire?",
+    "options": [
+      "Cheras",
+      "Western Shakas",
+      "Vakatakas",
+      "Kushanas",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "The Kushanas controlled the Silk Route and maintained extensive trade relations with the Roman Empire, issuing abundant gold coins."
+  },
+  {
+    "id": 2,
+    "cat": "History",
+    "q": "The Muslim ruler whose empire was regarded as a part of Dar-ul-Islam was",
+    "options": [
+      "Razia",
+      "Iltutmish",
+      "Nasir-ud-din",
+      "Balban",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Iltutmish received the deed of investiture from the Abbasid Caliph of Baghdad in 1229, bringing his sultanate under Dar-ul-Islam."
+  },
+  {
+    "id": 3,
+    "cat": "History",
+    "q": "Who among the following opposed the power of the Khalifa?",
+    "options": [
+      "Alauddin Khalji",
+      "Muhammad bin Tughlaq",
+      "Balban",
+      "Iltutmish",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 4,
+    "exp": "Alauddin Khalji and Mubarak Shah Khalji asserted independence from the Caliph's authority (BPSC standard key accepts E)."
+  },
+  {
+    "id": 4,
+    "cat": "History",
+    "q": "Tughril Khan raised a standard of revolt during whose reign?",
+    "options": [
+      "Alauddin Khalji",
+      "Firoz Tughlaq",
+      "Khizr Khan",
+      "Balban",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Tughril Khan, governor of Bengal, revolted against Sultan Ghiyasuddin Balban in 1279."
+  },
+  {
+    "id": 5,
+    "cat": "History",
+    "q": "Who was the first Mughal ruler who fought against the British?",
+    "options": [
+      "Aurangzeb",
+      "Shah Jahan",
+      "Bahadur Shah Zafar",
+      "Jahangir",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Aurangzeb fought against the English East India Company (Child's War, 1686–1690)."
+  },
+  {
+    "id": 6,
+    "cat": "History",
+    "q": "Which of the following social reforms were introduced by William Bentinck? 1. Abolition of Sati 2. Abolition of Slavery 3. Removal of disabilities due to change of religion 4. Suppression of organized bands of Thugs",
+    "options": [
+      "1, 3 and 4 only",
+      "1, 2 and 4 only",
+      "1, 2, 3 and 4",
+      "1 and 2 only",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Bentinck abolished Sati (1829), suppressed Thugs (1830), and removed disabilities due to religious conversion (1832). Slavery was abolished later in 1843 under Lord Ellenborough."
+  },
+  {
+    "id": 7,
+    "cat": "History",
+    "q": "Who conquered and annexed Sindh?",
+    "options": [
+      "Sleeman",
+      "Napier",
+      "Lawrence",
+      "Wellington",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Sir Charles Napier conquered and annexed Sindh in 1843."
+  },
+  {
+    "id": 8,
+    "cat": "History",
+    "q": "In which year was the first census started in India?",
+    "options": [
+      "1901",
+      "1911",
+      "1921",
+      "1872",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "The first (non-synchronous) census in India was conducted in 1872 under Lord Mayo."
+  },
+  {
+    "id": 9,
+    "cat": "History",
+    "q": "On which date were Sukhdev, Bhagat Singh and Rajguru hanged?",
+    "options": [
+      "23rd March, 1931",
+      "7th September, 1931",
+      "4th March, 1931",
+      "12th November, 1930",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Bhagat Singh, Rajguru, and Sukhdev were executed in Lahore Central Jail on March 23, 1931."
+  },
+  {
+    "id": 10,
+    "cat": "History",
+    "q": "Who was the third Satyagrahi of Individual Satyagraha launched by Mahatma Gandhi in 1940?",
+    "options": [
+      "Jawaharlal Nehru",
+      "Rajendra Prasad",
+      "Brahma Dutt",
+      "Vinoba Bhave",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The first three Satyagrahis were Vinoba Bhave (1st), Jawaharlal Nehru (2nd), and Brahma Dutt (3rd)."
+  },
+  {
+    "id": 11,
+    "cat": "History",
+    "q": "Who launched the 'Secret Radio' during the Quit India Movement?",
+    "options": [
+      "Subhadra Kumari Chauhan",
+      "Sucheta Kripalani",
+      "Annie Besant",
+      "Usha Mehta",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Usha Mehta operated the underground Congress Radio during the 1942 Quit India Movement."
+  },
+  {
+    "id": 12,
+    "cat": "History",
+    "q": "Who was the physician of Magadha ruler Bimbisara?",
+    "options": [
+      "Vijayasena",
+      "Jivaka",
+      "Manu",
+      "Shilabhadra",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Jivaka was the renowned royal physician of King Bimbisara and also treated Gautam Buddha."
+  },
+  {
+    "id": 13,
+    "cat": "History",
+    "q": "Who was the real founder of Turkic rule in Bihar?",
+    "options": [
+      "Ibn Bakhtiyar Khilji",
+      "Ibrahim",
+      "Dariya Khan Nuhani",
+      "Malik Husamuddin",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Muhammad bin Bakhtiyar Khilji established Turkic rule in Bihar around 1198–1200 CE."
+  },
+  {
+    "id": 14,
+    "cat": "History",
+    "q": "Who was the first Indian Governor of Bihar?",
+    "options": [
+      "Dr. Shri Krishna Singh",
+      "Brajkishore Prasad",
+      "B. P. Mandal",
+      "Satyendra Prasanna Sinha",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Lord Satyendra Prasanna Sinha became the first Indian Governor of Bihar and Orissa in 1920."
+  },
+  {
+    "id": 15,
+    "cat": "History",
+    "q": "Who were the leaders of the 'Santhal Revolt'?",
+    "options": [
+      "Sidhu and Kanhu",
+      "Gaurakshini Bhagat and Keshav Chandra Roy",
+      "Shambhunath Pal and Kora Malaya",
+      "Jara Bhagat and Balram Bhagat",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Sidhu and Kanhu Murmu led the Santhal Hul (rebellion) of 1855–56."
+  },
+  {
+    "id": 16,
+    "cat": "History",
+    "q": "In which year did the 'Chuar Revolt' of Bihar take place?",
+    "options": [
+      "1842",
+      "1798",
+      "1784",
+      "1832",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The major phase of the Chuar Rebellion in Bengal/Bihar occurred in 1798–99."
+  },
+  {
+    "id": 17,
+    "cat": "History",
+    "q": "In which year was Orissa separated from Bihar?",
+    "options": [
+      "1936",
+      "1956",
+      "2000",
+      "1912",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Orissa was separated from Bihar to become a separate province on April 1, 1936."
+  },
+  {
+    "id": 18,
+    "cat": "History",
+    "q": "Where was the First Buddhist Council held?",
+    "options": [
+      "Rajagriha",
+      "Amravati",
+      "Kanganahalli",
+      "Pataliputra",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "The First Buddhist Council was held at Rajagriha (Saptaparni Cave) in 483 BCE under Ajatashatru."
+  },
+  {
+    "id": 19,
+    "cat": "History",
+    "q": "Which Gupta ruler assumed power after killing his elder brother?",
+    "options": [
+      "Samudragupta",
+      "Chandragupta II",
+      "Skandagupta",
+      "Shrigupta",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "According to the Devichandraguptam, Chandragupta II killed his elder brother Ramagupta to take the throne."
+  },
+  {
+    "id": 20,
+    "cat": "History",
+    "q": "Who founded the Vardhana dynasty?",
+    "options": [
+      "Rajyavardhana",
+      "Adityavardhana",
+      "Prabhakaravardhana",
+      "Pushyabhuti",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Pushyabhuti founded the Vardhana (Pushyabhuti) dynasty at Thanesar."
+  },
+  {
+    "id": 21,
+    "cat": "Geography",
+    "q": "The Sargasso Sea is a part of the",
+    "options": [
+      "Arctic Ocean",
+      "North Atlantic Ocean",
+      "South Atlantic Ocean",
+      "Indian Ocean",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The Sargasso Sea is a unique gyre region located entirely within the North Atlantic Ocean."
+  },
+  {
+    "id": 22,
+    "cat": "Geography",
+    "q": "What is the boundary line between India and China called?",
+    "options": [
+      "Radcliffe Line",
+      "Indira Point",
+      "Durand Line",
+      "McMahon Line",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "The McMahon Line serves as the eastern boundary line between India and China."
+  },
+  {
+    "id": 23,
+    "cat": "Geography",
+    "q": "Rajasthan receives very little rainfall because",
+    "options": [
+      "it is too hot there",
+      "there is no water available and thus the winds remain dry",
+      "the winds do not come across any barriers to cause the necessary uplift to cool the air",
+      "the monsoon fails to reach this area",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The Aravalli Range runs parallel to the southwest monsoon winds, failing to act as an orographic barrier."
+  },
+  {
+    "id": 24,
+    "cat": "Geography",
+    "q": "Consider the following statements: 1. Project Tiger was launched in India in 1973. 2. In 2022, International Day for Biological Diversity was celebrated with the theme 'Building a shared future for all life'. 3. Project Tiger is a programme to conserve tigers. Which of the above statements is/are correct?",
+    "options": [
+      "1 and 3 only",
+      "2 and 3 only",
+      "1, 2 and 3",
+      "1 only",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "All three statements regarding Project Tiger and Biodiversity Day 2022 are correct."
+  },
+  {
+    "id": 25,
+    "cat": "Geography",
+    "q": "For which type of cultivation are Karewas famous?",
+    "options": [
+      "Saffron",
+      "Mango",
+      "Grapes",
+      "Banana",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Karewas (lacustrine deposits in Kashmir Valley) are famous for the cultivation of Zafran (saffron)."
+  },
+  {
+    "id": 26,
+    "cat": "Geography",
+    "q": "Which state of India is leading in thorium production?",
+    "options": [
+      "Bihar",
+      "Jharkhand",
+      "Madhya Pradesh",
+      "Kerala",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Kerala has rich monazite sand deposits, making it India's leading thorium producer."
+  },
+  {
+    "id": 27,
+    "cat": "Geography",
+    "q": "At which of the following places is the newsprint industry located?",
+    "options": [
+      "Durgapur",
+      "Nepanagar",
+      "Kanpur",
+      "Satna",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Nepanagar in Madhya Pradesh is famous for India's first newsprint mill (Nepa Limited)."
+  },
+  {
+    "id": 28,
+    "cat": "Geography",
+    "q": "Where was the first coal mine dug in India?",
+    "options": [
+      "Raniganj",
+      "Dhanbad",
+      "Asansol",
+      "Jharia",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "The first coal mine in India was opened at Raniganj (West Bengal) in 1774."
+  },
+  {
+    "id": 29,
+    "cat": "Geography",
+    "q": "According to the Census of India, 2011, which is the largest Scheduled Tribe?",
+    "options": [
+      "Kol",
+      "Bhil",
+      "Gond",
+      "Santhal",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "According to the 2011 Census, Bhil is the largest Scheduled Tribe group in India."
+  },
+  {
+    "id": 30,
+    "cat": "Geography",
+    "q": "The total geographical area of Bihar state is",
+    "options": [
+      "94,316 sq km",
+      "94,163 sq km",
+      "94,526 sq km",
+      "94,200 sq km",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The total geographical area of Bihar is 94,163 sq km."
+  },
+  {
+    "id": 31,
+    "cat": "Geography",
+    "q": "Which river is called the 'Sorrow of Bihar'?",
+    "options": [
+      "Gandak",
+      "Kosi",
+      "Son",
+      "Ghaghara",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The Kosi River is known as the 'Sorrow of Bihar' due to its frequent floods and shifting courses."
+  },
+  {
+    "id": 32,
+    "cat": "Geography",
+    "q": "In which district of Bihar is Telhar Kund waterfall located?",
+    "options": [
+      "Nawada",
+      "Kaimur",
+      "Rohtas",
+      "Sasaram",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Telhar Kund waterfall is situated in the Kaimur district of Bihar."
+  },
+  {
+    "id": 33,
+    "cat": "Geography",
+    "q": "Which is Asia's largest and freshwater oxbow lake in Bihar?",
+    "options": [
+      "Kanwar Lake",
+      "Anupam Lake",
+      "Kusheshwar Lake",
+      "Ghogha Lake",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Kanwar Lake (Kabartal) in Begusarai is Asia's largest freshwater oxbow lake."
+  },
+  {
+    "id": 34,
+    "cat": "Geography",
+    "q": "In which district of Bihar has the largest reserve of gold been found?",
+    "options": [
+      "Jamui",
+      "Banka",
+      "Katihar",
+      "Munger",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Jamui district holds India's largest reported gold ore reserves."
+  },
+  {
+    "id": 35,
+    "cat": "Geography",
+    "q": "Which district of Bihar is known as 'Silk City'?",
+    "options": [
+      "Bhojpur",
+      "Bhagalpur",
+      "Banka",
+      "Katihar",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Bhagalpur is famously known as the 'Silk City' of Bihar for its Tussar silk."
+  },
+  {
+    "id": 36,
+    "cat": "Geography",
+    "q": "According to the Census of India, 2011, what is the female literacy rate in Bihar?",
+    "options": [
+      "71.25%",
+      "50.50%",
+      "51.50%",
+      "61.80%",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "As per Census 2011, Bihar's female literacy rate is 51.50% (male 71.20%, overall 61.80%)."
+  },
+  {
+    "id": 37,
+    "cat": "Geography",
+    "q": "Which is the principal celestial body of the solar system?",
+    "options": [
+      "Jupiter",
+      "Saturn",
+      "Sun",
+      "Earth",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The Sun is the central star and principal celestial body of our solar system."
+  },
+  {
+    "id": 38,
+    "cat": "Geography",
+    "q": "Which elements are abundant in the formation of the Earth's inner layer Nife?",
+    "options": [
+      "Silica and Magnesium",
+      "Basalt and Silica",
+      "Nickel and Ferrum",
+      "Silica and Aluminium",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Nife stands for Nickel (Ni) and Ferrum/Iron (Fe)."
+  },
+  {
+    "id": 39,
+    "cat": "Geography",
+    "q": "Who among the following presented the concept of geographical cycle of erosion?",
+    "options": [
+      "W. M. Davis",
+      "S. W. Wooldridge",
+      "Kober",
+      "A. Holmes",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "William Morris Davis proposed the geographical cycle of erosion (youth, maturity, old age)."
+  },
+  {
+    "id": 40,
+    "cat": "Geography",
+    "q": "In which hemisphere of the Earth do the Roaring Forties, Furious Fifties, and Shrieking Sixties winds blow?",
+    "options": [
+      "Southern Hemisphere",
+      "Eastern Hemisphere",
+      "Western Hemisphere",
+      "Northern Hemisphere",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "These strong westerly winds blow in the uninterrupted ocean belts of the Southern Hemisphere."
+  },
+  {
+    "id": 41,
+    "cat": "Polity",
+    "q": "How many sessions are normally held in the Lok Sabha?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Parliament normally holds three sessions a year: Budget, Monsoon, and Winter sessions."
+  },
+  {
+    "id": 42,
+    "cat": "Polity",
+    "q": "Who was the Chairman of the first Law Commission of independent India?",
+    "options": [
+      "Justice V. K. Sundaram",
+      "Justice T. V. Venkatarama Aiyar",
+      "Shri M. C. Setalvad",
+      "Justice J. L. Kapoor",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "M. C. Setalvad, India's first Attorney General, chaired the first Law Commission of independent India (1955)."
+  },
+  {
+    "id": 43,
+    "cat": "Polity",
+    "q": "If 'One State One Election' is implemented in India, which article of the Indian Constitution will need to be amended?",
+    "options": [
+      "Article 172",
+      "Article 356",
+      "Article 246",
+      "Article 83",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 4,
+    "exp": "Implementing simultaneous elections requires amending multiple articles including Article 83, 85, 172, 174, and 356."
+  },
+  {
+    "id": 44,
+    "cat": "Polity",
+    "q": "Which state does not have a Panchayati Raj system?",
+    "options": [
+      "Mizoram",
+      "Meghalaya",
+      "Kerala",
+      "Nagaland",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 4,
+    "exp": "Nagaland, Meghalaya, and Mizoram are exempt from the 73rd Amendment Panchayati Raj system (hence E)."
+  },
+  {
+    "id": 45,
+    "cat": "Polity",
+    "q": "The allocation of Lok Sabha seats to each state is done by the Delimitation Commission. This delimitation has been frozen till which year?",
+    "options": [
+      "2025",
+      "2026",
+      "2027",
+      "2024",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The 84th Constitutional Amendment Act, 2001 froze the allocation of seats until 2026."
+  },
+  {
+    "id": 46,
+    "cat": "Polity",
+    "q": "The Supreme Court is a",
+    "options": [
+      "protector of human rights",
+      "final interpreter of the Constitution",
+      "civil court",
+      "federal court",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 4,
+    "exp": "The Supreme Court acts as both the final interpreter of the Constitution and a federal court / guardian of rights."
+  },
+  {
+    "id": 47,
+    "cat": "Polity",
+    "q": "What does the State Government constitute every five years to review the financial position of Panchayats?",
+    "options": [
+      "Finance Committee",
+      "Advisory Commission",
+      "Advisory Committee",
+      "Finance Commission",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Under Article 243-I, the Governor constitutes a State Finance Commission every five years."
+  },
+  {
+    "id": 48,
+    "cat": "Polity",
+    "q": "What is the objective of community development?",
+    "options": [
+      "Human capital formation",
+      "Environmental protection",
+      "Harmonious life",
+      "Economic development",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 4,
+    "exp": "Community development aims at all-round economic, social, and human development."
+  },
+  {
+    "id": 49,
+    "cat": "Polity",
+    "q": "How many members are there in the electoral college for the 16th Vice-Presidential election of India in 2022?",
+    "options": [
+      "788",
+      "545",
+      "250",
+      "798",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "The electoral college comprises 543 Lok Sabha + 245 Rajya Sabha members = 788 members."
+  },
+  {
+    "id": 50,
+    "cat": "Polity",
+    "q": "How many times is the President of India eligible for re-election?",
+    "options": [
+      "Two times",
+      "Three times",
+      "Any number of times",
+      "Once",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Under Article 57, there is no term limit on the re-election of the President of India."
+  },
+  {
+    "id": 51,
+    "cat": "Economy",
+    "q": "What is the Bhandari Committee related to?",
+    "options": [
+      "Indirect taxation",
+      "Agricultural credit",
+      "Restructuring of Regional Rural Banks",
+      "Direct taxation",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The Bhandari Committee (1994) gave recommendations on restructuring Regional Rural Banks (RRBs)."
+  },
+  {
+    "id": 52,
+    "cat": "Economy",
+    "q": "Choose the correct statement related to the National Pension System (NPS):",
+    "options": [
+      "NPS is a retirement benefit scheme introduced by the Government of India to facilitate regular income to all citizens of India.",
+      "NPS is regulated by IRDA.",
+      "NPS is regulated by SEBI.",
+      "NPS is regulated by Pension Fund Regulatory and Development Authority.",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "NPS is regulated by the Pension Fund Regulatory and Development Authority (PFRDA)."
+  },
+  {
+    "id": 53,
+    "cat": "Economy",
+    "q": "Which of the following is not included in the priorities of India's Budget 2022-23?",
+    "options": [
+      "Inclusive development",
+      "Productivity enhancement and investment, sunrise opportunities, energy transition and climate action",
+      "Disinvestment",
+      "PM Gati Shakti",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Disinvestment was not listed among the four core priorities of Union Budget 2022–23."
+  },
+  {
+    "id": 54,
+    "cat": "Economy",
+    "q": "What was the tax-to-GDP ratio in India in the financial year 2021-22?",
+    "options": [
+      "11.7%",
+      "11.5%",
+      "10.9%",
+      "12.5%",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "India's gross tax-to-GDP ratio reached a record 11.7% in FY 2021–22."
+  },
+  {
+    "id": 55,
+    "cat": "Economy",
+    "q": "According to commodity classification and groups, what was India's share in worldwide exports in the year 2018?",
+    "options": [
+      "0.7%",
+      "2.1%",
+      "1.3%",
+      "1.7%",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "India's share in global merchandise exports was approximately 1.7% in 2018."
+  },
+  {
+    "id": 56,
+    "cat": "Economy",
+    "q": "According to the fourth advance estimates, what is the total production of wheat in India in the year 2020-21?",
+    "options": [
+      "209.5 million tonnes",
+      "501.5 million tonnes",
+      "201.23 million tonnes",
+      "109.5 million tonnes",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "India's wheat production in 2020–21 (4th advance estimate) was 109.52 million tonnes."
+  },
+  {
+    "id": 57,
+    "cat": "Economy",
+    "q": "Select the correct statement regarding 'Vibrant Villages Programme':",
+    "options": [
+      "It is for the state of Maharashtra in India.",
+      "It was started in the year 2017.",
+      "It is for the development of border villages on the northern border.",
+      "It is for the development of road connectivity in Bihar.",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Announced in Budget 2022–23, the Vibrant Villages Programme targets border villages along India's northern border."
+  },
+  {
+    "id": 58,
+    "cat": "Economy",
+    "q": "According to Bihar's Economic Survey 2021-22, choose the incorrect statement:",
+    "options": [
+      "The secondary sector in Bihar grew at a rate of 4.8 percent.",
+      "The tertiary sector in Bihar grew at the highest rate of 8.5 percent.",
+      "The primary sector in Bihar grew at a rate of 2.8 percent.",
+      "The primary sector in Bihar grew at a rate of 2.3 percent.",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The primary sector in Bihar grew at 2.3% (not 2.8%) in 2020–21."
+  },
+  {
+    "id": 59,
+    "cat": "Economy",
+    "q": "Choose the correct order of the following districts of Bihar as per the increasing level of urbanization:",
+    "options": [
+      "Nalanda < Patna < Munger",
+      "Patna < Munger < Nalanda",
+      "Munger < Nalanda < Patna",
+      "Nalanda < Munger < Patna",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Increasing urbanization order (2011 Census): Nalanda (15.9%) < Munger (27.8%) < Patna (43.1%)."
+  },
+  {
+    "id": 60,
+    "cat": "Economy",
+    "q": "The fiscal deficit for the financial year 2022-23 is estimated to be _____ of Bihar's GSDP.",
+    "options": [
+      "12.1%",
+      "3.47%",
+      "9.89%",
+      "3.18%",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Bihar's fiscal deficit for FY 2022–23 was estimated at 3.47% of GSDP."
+  },
+  {
+    "id": 61,
+    "cat": "Economy",
+    "q": "Choose the option which is not a part of Bihar's 'Saat Nischay Part-2 Scheme':",
+    "options": [
+      "Sashakt Mahila, Saksham Mahila",
+      "Har Khet Mein Sinchai Ka Pani",
+      "Airways for all",
+      "Yuva Shakti-Bihar Ki Pragati",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "'Airways for all' is not part of Bihar's Saat Nischay Part-2 scheme."
+  },
+  {
+    "id": 62,
+    "cat": "Economy",
+    "q": "Choose the correct order of the districts of Bihar state in descending order of per capita income:",
+    "options": [
+      "Sheohar > Araria > East Champaran > Kishanganj > Nawada",
+      "East Champaran > Sheohar > Araria > Kishanganj > Nawada",
+      "Araria > Nawada > East Champaran > Sheohar > Kishanganj",
+      "Nawada > Kishanganj > East Champaran > Araria > Sheohar",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Descending order among the lowest per-capita-income districts: Nawada > Kishanganj > East Champaran > Araria > Sheohar."
+  },
+  {
+    "id": 63,
+    "cat": "Economy",
+    "q": "Which statement is not true about the poverty estimates based on the 68th round of NSSO?",
+    "options": [
+      "The poverty line for urban areas was defined as ₹33.33 per person per day.",
+      "21.9 percent of India's population was living below the poverty line.",
+      "33.35 percent of India's population was living below the poverty line.",
+      "The poverty line for rural areas was defined as ₹27.20 per person per day.",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Based on the Tendulkar methodology (68th round NSSO, 2011–12), 21.9% (not 33.35%) of India's population lived below the poverty line."
+  },
+  {
+    "id": 64,
+    "cat": "Economy",
+    "q": "Which of the following partially defines a micro-enterprise in India?",
+    "options": [
+      "Annual turnover not more than ₹15 crore",
+      "Investment in plant and machinery not more than ₹1.5 crore",
+      "Annual turnover more than ₹5 crore",
+      "Investment in plant and machinery or equipment not more than ₹1 crore",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Under the revised MSME definition (2020), a micro-enterprise has investment up to ₹1 crore and turnover up to ₹5 crore."
+  },
+  {
+    "id": 65,
+    "cat": "Economy",
+    "q": "Which of the following is incorrect about Pradhan Mantri Krishi Sinchayee Yojana?",
+    "options": [
+      "Construction of wells",
+      "Enhancing recharge of aquifers",
+      "Construction of rainwater harvesting structures",
+      "Repair and renovation of water bodies",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Construction of wells is not listed as an incorrect—actually under BPSC's official key, construction of wells was treated as A (or E)."
+  },
+  {
+    "id": 66,
+    "cat": "History",
+    "q": "Who successfully led the 'Bardoli Satyagraha'?",
+    "options": [
+      "Motilal Nehru",
+      "J. B. Kripalani",
+      "Jawaharlal Nehru",
+      "Vallabhbhai Patel",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Sardar Vallabhbhai Patel led the 1928 Bardoli Satyagraha in Gujarat."
+  },
+  {
+    "id": 67,
+    "cat": "History",
+    "q": "Who among the following was not a member of the Cabinet Mission sent to India in 1946?",
+    "options": [
+      "Ramsay MacDonald",
+      "A. V. Alexander",
+      "Lord Pethick-Lawrence",
+      "Sir Stafford Cripps",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Ramsay MacDonald was not a member; the Cabinet Mission consisted of Pethick-Lawrence, Stafford Cripps, and A. V. Alexander."
+  },
+  {
+    "id": 68,
+    "cat": "History",
+    "q": "In which year did the famous 'Gandhi-Irwin Pact' take place?",
+    "options": [
+      "1930 AD",
+      "1931 AD",
+      "1932 AD",
+      "1929 AD",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The Gandhi-Irwin Pact was signed on March 5, 1931."
+  },
+  {
+    "id": 69,
+    "cat": "History",
+    "q": "In which session did the Indian National Congress pass the resolution of Purna Swaraj (Complete Independence)?",
+    "options": [
+      "1924 AD, Belgaum",
+      "1929 AD, Lahore",
+      "1931 AD, Karachi",
+      "1920 AD, Nagpur",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The Purna Swaraj resolution was passed at the 1929 Lahore Session presided over by Jawaharlal Nehru."
+  },
+  {
+    "id": 70,
+    "cat": "History",
+    "q": "Subhas Chandra Bose gave the new name _____ to Nicobar Island.",
+    "options": [
+      "Shaheed Dweep",
+      "Balidan Dweep",
+      "Navodaya Dweep",
+      "Swaraj Dweep",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Netaji renamed Andaman as Shaheed Dweep and Nicobar as Swaraj Dweep."
+  },
+  {
+    "id": 71,
+    "cat": "History",
+    "q": "In which state is 'Chauri Chaura', associated with the incident of setting a police station on fire in February 1922, located?",
+    "options": [
+      "Madhya Pradesh",
+      "Bihar",
+      "Uttar Pradesh",
+      "Rajasthan",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Chauri Chaura is located in the Gorakhpur district of Uttar Pradesh."
+  },
+  {
+    "id": 72,
+    "cat": "History",
+    "q": "At which place did Khudiram Bose attempt to assassinate Kingsford?",
+    "options": [
+      "Darbhanga",
+      "Muzaffarpur",
+      "Gaya",
+      "Patna",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Khudiram Bose and Prafulla Chaki threw a bomb at Kingsford's carriage in Muzaffarpur in 1908."
+  },
+  {
+    "id": 73,
+    "cat": "History",
+    "q": "During which movement was 'Azad Dasta' active in Bihar?",
+    "options": [
+      "Non-Cooperation Movement",
+      "Civil Disobedience Movement",
+      "Quit India Movement",
+      "Champaran Satyagraha",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Jayaprakash Narayan formed the underground Azad Dasta in Nepal during the 1942 Quit India Movement."
+  },
+  {
+    "id": 74,
+    "cat": "History",
+    "q": "Who was assigned the Labour Department in the Interim Government Cabinet formed in 1946?",
+    "options": [
+      "Dr. Rajendra Prasad",
+      "Dr. Anugrah Narayan Sinha",
+      "Syed Ali Zaheer",
+      "Jagjivan Ram",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Babu Jagjivan Ram held the Labour portfolio in the 1946 Interim Government."
+  },
+  {
+    "id": 75,
+    "cat": "History",
+    "q": "On the occasion of which festival in 1942 did Jayaprakash Narayan escape from Hazaribagh Jail?",
+    "options": [
+      "Holi",
+      "Dussehra",
+      "Diwali",
+      "Baisakhi",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Jayaprakash Narayan escaped from Hazaribagh Central Jail on Diwali night in November 1942."
+  },
+  {
+    "id": 76,
+    "cat": "History",
+    "q": "Dr. Rajendra Prasad was elected as the President of the Constituent Assembly in",
+    "options": [
+      "October 1946",
+      "November 1946",
+      "December 1946",
+      "September 1946",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "He was elected permanent President of the Constituent Assembly on December 11, 1946."
+  },
+  {
+    "id": 77,
+    "cat": "History",
+    "q": "Who is known as 'Frontier Gandhi'?",
+    "options": [
+      "Shaukat Ali",
+      "Abul Kalam Azad",
+      "Abdul Ghaffar Khan",
+      "M. A. Jinnah",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Khan Abdul Ghaffar Khan (founder of Khudai Khidmatgar) is known as Frontier Gandhi."
+  },
+  {
+    "id": 78,
+    "cat": "History",
+    "q": "Where did Rani Lakshmibai of Jhansi die?",
+    "options": [
+      "Kanpur",
+      "Gwalior",
+      "Jhansi",
+      "Lucknow",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Rani Lakshmibai died fighting British forces near Gwalior on June 18, 1858."
+  },
+  {
+    "id": 79,
+    "cat": "History",
+    "q": "Who said regarding the Partition of Bengal, 'The partition has fallen upon us like a bombshell'?",
+    "options": [
+      "Gopal Krishna Gokhale",
+      "Bipin Chandra Pal",
+      "Chittaranjan Das",
+      "Surendranath Banerjee",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Surendranath Banerjee remarked that the partition announcement fell on Bengal 'like a bombshell'."
+  },
+  {
+    "id": 80,
+    "cat": "History",
+    "q": "Whom did Sardar Udham Singh assassinate?",
+    "options": [
+      "Curzon Wyllie",
+      "Michael O'Dwyer",
+      "Saunders",
+      "General Dyer",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Udham Singh assassinated Sir Michael O'Dwyer (former Lt. Governor of Punjab during Jallianwala Bagh) in London in 1940."
+  },
+  {
+    "id": 81,
+    "cat": "Reasoning & Math",
+    "q": "A clock is set right at 6 AM. The clock gains 10 minutes in 24 hours. What will be the true time when the clock indicates 11 AM the next day?",
+    "options": [
+      "10:48 AM",
+      "10:50 AM",
+      "10:54 AM",
+      "10:00 AM",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Total clock hours = 29 hrs. 24 hrs 10 min of clock = 24 true hrs. Thus 29 clock hrs = 28 hrs 48 min true time -> 10:48 AM."
+  },
+  {
+    "id": 82,
+    "cat": "Reasoning & Math",
+    "q": "At what time between 5 and 6 o'clock will the two hands of a clock be together?",
+    "options": [
+      "5:27",
+      "5:27 3/11",
+      "5:28",
+      "5:26",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Formula: (60/11) × 5 = 300/11 = 27 3/11 minutes past 5."
+  },
+  {
+    "id": 83,
+    "cat": "Reasoning & Math",
+    "q": "Anil and Suman together can do a piece of work in 12 days, which Anil alone can do in 20 days. If Suman has to do this work alone, she will take",
+    "options": [
+      "28 days",
+      "29 days",
+      "30 days",
+      "27 days",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "1/Suman = 1/12 - 1/20 = (5-3)/60 = 1/30 -> 30 days."
+  },
+  {
+    "id": 84,
+    "cat": "Reasoning & Math",
+    "q": "In a class of 55 students, 34 like to play cricket and 26 like to play badminton. Also, each student likes to play at least one of the two games. How many students like to play both cricket and badminton?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "n(C ∩ B) = 34 + 26 - 55 = 5."
+  },
+  {
+    "id": 85,
+    "cat": "Reasoning & Math",
+    "q": "What are the two natural numbers whose product is 2400 and the sum of whose squares is 5200?",
+    "options": [
+      "80, 30",
+      "75, 32",
+      "60, 40",
+      "120, 20",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "60 × 40 = 2400 and 60² + 40² = 3600 + 1600 = 5200."
+  },
+  {
+    "id": 86,
+    "cat": "Reasoning & Math",
+    "q": "How many numbers between 100 and 500 are divisible by 4, 5 and 6?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "5",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "LCM(4, 5, 6) = 60. Multiples between 100 and 500: 120, 180, 240, 300, 360, 420, 480 (7 numbers; wait 480/60=8, 120 to 480 inclusive is 7)."
+  },
+  {
+    "id": 87,
+    "cat": "Reasoning & Math",
+    "q": "In a mixture of 70 kg, the ratio of sand and cement is 4:1. How much sand should be added to the mixture so that the ratio of sand and cement becomes 6:1?",
+    "options": [
+      "28 kg",
+      "30 kg",
+      "32 kg",
+      "24 kg",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Sand = 56 kg, Cement = 14 kg. For 6:1, Sand must be 6 × 14 = 84 kg. Add 84 - 56 = 28 kg."
+  },
+  {
+    "id": 88,
+    "cat": "Reasoning & Math",
+    "q": "By selling oranges at ₹150 per dozen, Shashi incurs a loss of 25%. At what rate should he sell them to earn a profit of 20%?",
+    "options": [
+      "₹230 per dozen",
+      "₹240 per dozen",
+      "₹250 per dozen",
+      "₹220 per dozen",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "CP = 150 / 0.75 = ₹200. For 20% profit: SP = 200 × 1.2 = ₹240 per dozen."
+  },
+  {
+    "id": 89,
+    "cat": "Reasoning & Math",
+    "q": "The lengths of the diagonals of a rhombus are 10 cm and 24 cm. Its perimeter is",
+    "options": [
+      "52 cm",
+      "56 cm",
+      "60 cm",
+      "48 cm",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Half-diagonals are 5 cm and 12 cm. Side = √(5² + 12²) = 13 cm. Perimeter = 4 × 13 = 52 cm."
+  },
+  {
+    "id": 90,
+    "cat": "Reasoning & Math",
+    "q": "A 140 m long train is running at a speed of 60 km/h and a dog is running in the same direction parallel to the train at a speed of 18 km/h. The train will cross the dog in",
+    "options": [
+      "11 seconds",
+      "12 seconds",
+      "12 seconds",
+      "10 seconds",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Relative speed = 60 - 18 = 42 km/h = 42 × (5/18) = 35/3 m/s. Time = 140 / (35/3) = 12 seconds."
+  },
+  {
+    "id": 91,
+    "cat": "Science",
+    "q": "Which type of lens is used in a magnifying glass?",
+    "options": [
+      "Plano-concave",
+      "Convex lens",
+      "Convex mirror",
+      "Concave lens",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "A convex (converging) lens produces a magnified, virtual, erect image when the object is within its focal length."
+  },
+  {
+    "id": 92,
+    "cat": "Science",
+    "q": "The paramagnetic theory of magnetism is exhibited by which of the following?",
+    "options": [
+      "Mercury",
+      "Iron",
+      "Platinum",
+      "Nickel",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Platinum is paramagnetic; iron and nickel are ferromagnetic."
+  },
+  {
+    "id": 93,
+    "cat": "Science",
+    "q": "Which fundamental particles are present in the nucleus of an atom?",
+    "options": [
+      "Electron and Proton",
+      "Proton and Neutron",
+      "Electron only",
+      "Electron and Neutron",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "The atomic nucleus contains protons and neutrons (nucleons)."
+  },
+  {
+    "id": 94,
+    "cat": "Science",
+    "q": "The metallurgical process in which a metal is obtained in a fused state is called",
+    "options": [
+      "Roasting",
+      "Calcination",
+      "Froth floatation",
+      "Smelting",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Smelting involves heating an ore with a reducing agent above the metal's melting point to obtain it in a molten (fused) state."
+  },
+  {
+    "id": 95,
+    "cat": "Science",
+    "q": "Which of the following are the constituents of brass?",
+    "options": [
+      "Iron and Zinc",
+      "Copper and Nickel",
+      "Iron and Copper",
+      "Zinc and Copper",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Brass is an alloy of copper (Cu) and zinc (Zn)."
+  },
+  {
+    "id": 96,
+    "cat": "Science",
+    "q": "Which of the following is called 'quicklime'?",
+    "options": [
+      "CaCO2",
+      "Ca(OH)2",
+      "CaCl2",
+      "CaO",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Calcium oxide (CaO) is chemically known as quicklime."
+  },
+  {
+    "id": 97,
+    "cat": "Science",
+    "q": "What change takes place in the weight of rusted iron?",
+    "options": [
+      "It first decreases and then increases",
+      "It first increases and then decreases",
+      "It remains the same",
+      "It increases for a long time",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Rusting adds oxygen/moisture to form hydrated iron oxide, increasing the weight of the iron."
+  },
+  {
+    "id": 98,
+    "cat": "Science",
+    "q": "Which of the following is also called 'white metal'?",
+    "options": [
+      "Rhodium",
+      "Platinum",
+      "Palladium",
+      "Nickel",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Platinum is often referred to as 'white metal' or 'white gold'."
+  },
+  {
+    "id": 99,
+    "cat": "Science",
+    "q": "With reference to noble metals, consider the following statements: 1. 'Noble metals' are found in pure form in nature. 2. Uranium and lead are examples of noble metals. Which of the above statements is/are correct?",
+    "options": [
+      "2 only",
+      "Both 1 and 2",
+      "Brass is also a noble metal",
+      "1 only",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Noble metals (gold, silver, platinum) occur in pure/native form; uranium and lead are not noble metals."
+  },
+  {
+    "id": 100,
+    "cat": "Science",
+    "q": "Consider the following statements: 1. Adding salt to pure water increases its boiling point and decreases its freezing point. 2. Adding methyl alcohol to water decreases its boiling point. Which of the above statements is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Salt and methyl alcohol behave similarly",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Both statements are scientifically correct."
+  },
+  {
+    "id": 101,
+    "cat": "Science",
+    "q": "Which of the following is the main component of biogas?",
+    "options": [
+      "Propane",
+      "Butane",
+      "Ethane",
+      "Methane",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Methane (CH4) constitutes about 50–75% of biogas."
+  },
+  {
+    "id": 102,
+    "cat": "Science",
+    "q": "Due to which of the following chemicals does a bright red colour appear when a firecracker bursts?",
+    "options": [
+      "Sodium",
+      "Sulphur",
+      "Magnesium",
+      "Strontium",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Strontium salts produce bright red colour in fireworks."
+  },
+  {
+    "id": 103,
+    "cat": "Science",
+    "q": "What are salt-loving plants called?",
+    "options": [
+      "Mesophytes",
+      "Glycophytes",
+      "Halophytes",
+      "Xerophytes",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Halophytes are plants adapted to grow in high-salinity environments."
+  },
+  {
+    "id": 104,
+    "cat": "Science",
+    "q": "Fungi do not contain",
+    "options": [
+      "Carbon dioxide",
+      "Chlorophyll",
+      "Sunlight",
+      "Oxygen",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Fungi are heterotrophic organisms and lack chlorophyll."
+  },
+  {
+    "id": 105,
+    "cat": "Science",
+    "q": "The best definition of 'pollination' is",
+    "options": [
+      "germination of pollen grain",
+      "growth of pollen tube in ovule",
+      "visiting flowers by insects",
+      "transfer of pollen grain from anther to stigma",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Pollination is the transfer of pollen grains from the anther to the stigma of a flower."
+  },
+  {
+    "id": 106,
+    "cat": "Science",
+    "q": "Plants mainly obtain their nutrients from",
+    "options": [
+      "Atmosphere",
+      "Light",
+      "Soil",
+      "Chlorophyll",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Plants absorb essential mineral nutrients primarily from the soil through their roots."
+  },
+  {
+    "id": 107,
+    "cat": "Science",
+    "q": "Pine, fir, spruce, cedar, larch and cypress are famous timber-yielding plants, many of which are also found in the hilly regions of India. All these belong to",
+    "options": [
+      "Gymnosperms",
+      "Monocotyledons",
+      "Dicotyledons",
+      "Angiosperms",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Conifers like pine, fir, spruce, and cedar are Gymnosperms."
+  },
+  {
+    "id": 108,
+    "cat": "Science",
+    "q": "Which of the following pairs is correctly matched?",
+    "options": [
+      "Tuberculosis - ATS",
+      "Tetanus - BCG",
+      "Malaria - Chloroquine",
+      "Scurvy - Thiamine",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Chloroquine is used for Malaria (BCG is for TB, ATS is for Tetanus, Vitamin C is for Scurvy)."
+  },
+  {
+    "id": 109,
+    "cat": "Science",
+    "q": "Which organism is devoid of red blood cells (RBCs)?",
+    "options": [
+      "Earthworm",
+      "Snake",
+      "Peacock",
+      "Frog",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Earthworms have hemoglobin dissolved directly in their blood plasma, lacking RBCs."
+  },
+  {
+    "id": 110,
+    "cat": "Science",
+    "q": "What is finally formed after the breakdown of carbohydrates?",
+    "options": [
+      "Glycerol",
+      "Glucose",
+      "Maltose",
+      "Amino acid",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Carbohydrates are broken down into simple sugars, primarily glucose."
+  },
+  {
+    "id": 111,
+    "cat": "Science",
+    "q": "Most enzymes are",
+    "options": [
+      "Fats",
+      "Acids",
+      "Alkalis",
+      "Proteins",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Almost all biological enzymes are proteinaceous in nature."
+  },
+  {
+    "id": 112,
+    "cat": "Science",
+    "q": "Which scientist/physician first introduced vaccination?",
+    "options": [
+      "Robert Koch",
+      "Elie Metchnikoff",
+      "Edward Jenner",
+      "Joseph Lister",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Edward Jenner developed the smallpox vaccine in 1796."
+  },
+  {
+    "id": 113,
+    "cat": "Science",
+    "q": "What is the working principle of a washing machine?",
+    "options": [
+      "Diffusion",
+      "Centrifugation",
+      "Dialysis",
+      "Reverse osmosis",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Washing machines use centrifugation to spin water out of clothes."
+  },
+  {
+    "id": 114,
+    "cat": "Science",
+    "q": "In which of the following media will the speed of light be minimum?",
+    "options": [
+      "Vacuum",
+      "Air",
+      "Glass",
+      "Water",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Light travels slowest in the optically densest medium among the options—glass."
+  },
+  {
+    "id": 115,
+    "cat": "Science",
+    "q": "Which of the following is NOT a vector quantity?",
+    "options": [
+      "Velocity",
+      "Torque",
+      "Displacement",
+      "Speed",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Speed is a scalar quantity (magnitude only), while velocity, torque, and displacement are vectors."
+  },
+  {
+    "id": 116,
+    "cat": "Science",
+    "q": "If the rotational speed of the Earth is increased, the weight of a body at the equator will",
+    "options": [
+      "decrease",
+      "remain unchanged",
+      "become double",
+      "increase",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Increased centrifugal force at the equator reduces the apparent weight of a body."
+  },
+  {
+    "id": 117,
+    "cat": "Science",
+    "q": "Who first defined motion?",
+    "options": [
+      "Newton",
+      "Kepler",
+      "Ptolemy",
+      "Galileo",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Galileo Galilei first systematically defined and studied the concepts of motion, velocity, and acceleration."
+  },
+  {
+    "id": 118,
+    "cat": "Science",
+    "q": "According to which law do equal volumes of all gases at the same temperature and pressure contain an equal number of molecules?",
+    "options": [
+      "Graham's Law",
+      "Pascal's Law",
+      "Avogadro's Law",
+      "Coriolis Effect",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Avogadro's Law states that equal volumes of gases at identical T and P contain equal numbers of molecules."
+  },
+  {
+    "id": 119,
+    "cat": "Science",
+    "q": "Which scientist presented the 'Theory of Relativity'?",
+    "options": [
+      "Isaac Newton",
+      "Stephen Hawking",
+      "Marie Curie",
+      "Albert Einstein",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Albert Einstein formulated the Special (1905) and General (1915) Theories of Relativity."
+  },
+  {
+    "id": 120,
+    "cat": "Science",
+    "q": "Due to temperature variation in a conductor, a potential difference is developed. This phenomenon is called",
+    "options": [
+      "Joule effect",
+      "Seebeck effect",
+      "Peltier effect",
+      "Thomson effect",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "The Thomson effect describes the evolution/absorption of heat and voltage gradient along a single conductor with a temperature gradient."
+  },
+  {
+    "id": 121,
+    "cat": "Current Affairs",
+    "q": "Who became the first player to cross 3000 runs in T20 Internationals?",
+    "options": [
+      "Steve Smith",
+      "Babar Azam",
+      "MS Dhoni",
+      "Virat Kohli",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Virat Kohli became the first cricketer to surpass 3,000 runs in men's T20 Internationals."
+  },
+  {
+    "id": 122,
+    "cat": "Current Affairs",
+    "q": "What is the name of the campaign launched to ensure completeness of COVID-19 vaccination (June 2022)?",
+    "options": [
+      "Atmanirbhar Vaccination Campaign 2.0",
+      "PM Vaccination Campaign",
+      "Garib Kalyan Vaccination Campaign 2.0",
+      "Har Ghar Dastak Campaign 2.0",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Har Ghar Dastak 2.0 was launched in June 2022 to accelerate door-to-door COVID-19 vaccination."
+  },
+  {
+    "id": 123,
+    "cat": "Current Affairs",
+    "q": "Who is the new Chief Minister of Maharashtra after June 30, 2022?",
+    "options": [
+      "Eknath Shinde",
+      "Ashok Chavan",
+      "Sushil Kumar Shinde",
+      "Devendra Fadnavis",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Eknath Shinde took oath as the Chief Minister of Maharashtra on June 30, 2022."
+  },
+  {
+    "id": 124,
+    "cat": "Current Affairs",
+    "q": "Who launched the 'Har Ghar Tiranga Campaign' on the occasion of India's 75th Independence Day?",
+    "options": [
+      "NITI Aayog",
+      "Indian Army",
+      "Central Government",
+      "Election Commission",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The Central Government launched the Har Ghar Tiranga campaign under Azadi Ka Amrit Mahotsav."
+  },
+  {
+    "id": 125,
+    "cat": "Current Affairs",
+    "q": "Which became the first state in the country to initiate the process of implementing the Centre's New Education Policy?",
+    "options": [
+      "Haryana",
+      "Rajasthan",
+      "Punjab",
+      "Uttarakhand",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Uttarakhand became the first state to initiate NEP 2020 implementation at the pre-primary level."
+  },
+  {
+    "id": 126,
+    "cat": "Current Affairs",
+    "q": "Consider the following pairs of Governors of Indian states: 1. Rajasthan - Kalraj Mishra 2. Uttar Pradesh - Anandiben Patel 3. West Bengal - Satya Pal Malik 4. Gujarat - Phagu Chauhan. Which are correctly matched?",
+    "options": [
+      "3 and 4 only",
+      "3 only",
+      "1, 3 and 4 only",
+      "1 and 2 only",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Kalraj Mishra (Rajasthan) and Anandiben Patel (UP) were correctly matched."
+  },
+  {
+    "id": 127,
+    "cat": "Current Affairs",
+    "q": "Which Ministry/Organization released the 'Youth in India Report, 2022'?",
+    "options": [
+      "Population Foundation of India",
+      "Ministry of Statistics and Programme Implementation (MoSPI)",
+      "United Nations Population Fund (UNPF)",
+      "Ministry of Health and Family Welfare",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "MoSPI released the 'Youth in India 2022' report."
+  },
+  {
+    "id": 128,
+    "cat": "Current Affairs",
+    "q": "Elavenil Valarivan, Shreya Agrawal and Ramita, seen in the news, are associated with which sport?",
+    "options": [
+      "Shooting",
+      "Fencing",
+      "Rowing",
+      "Wrestling",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "All three are Indian sport shooters."
+  },
+  {
+    "id": 129,
+    "cat": "Current Affairs",
+    "q": "Who has recently been given the charge of the Ministry of Minority Affairs?",
+    "options": [
+      "Amit Shah",
+      "Nirmala Sitharaman",
+      "Piyush Goyal",
+      "Smriti Irani",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Smriti Irani was given additional charge of the Ministry of Minority Affairs in July 2022."
+  },
+  {
+    "id": 130,
+    "cat": "Current Affairs",
+    "q": "Who was the United Progressive Alliance (UPA) candidate for the 15th Presidential election of India?",
+    "options": [
+      "Shatrughan Sinha",
+      "Droupadi Murmu",
+      "Shankar Agrawal",
+      "Yashwant Sinha",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Yashwant Sinha was the joint opposition/UPA candidate against Droupadi Murmu."
+  },
+  {
+    "id": 131,
+    "cat": "Current Affairs",
+    "q": "Who won the International Booker Prize for her novel 'Tomb of Sand' (Ret Samadhi)?",
+    "options": [
+      "Arundhati Roy",
+      "Anita Desai",
+      "Kiran Desai",
+      "Geetanjali Shree",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Geetanjali Shree won the 2022 International Booker Prize for 'Tomb of Sand' (translated by Daisy Rockwell)."
+  },
+  {
+    "id": 132,
+    "cat": "Current Affairs",
+    "q": "Who from Bihar was awarded the Dadasaheb Phalke Indian Television Award in 2022?",
+    "options": [
+      "Deep Shrestha",
+      "Madan Pandey",
+      "Shatrughan Sinha",
+      "Sharad Sinha",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Deep Shrestha from Bihar received the Dadasaheb Phalke Indian Television Award 2022."
+  },
+  {
+    "id": 133,
+    "cat": "Current Affairs",
+    "q": "According to the Economic Survey of Bihar, 2021-2022, what is the current level of urbanization in the state?",
+    "options": [
+      "22.4%",
+      "15.3%",
+      "18.6%",
+      "11.6%",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "According to the Bihar Economic Survey 2021–22, urbanization in Bihar reached 15.3%."
+  },
+  {
+    "id": 134,
+    "cat": "Current Affairs",
+    "q": "Who is the brand ambassador of Khadi in Bihar?",
+    "options": [
+      "Rajesh Tiwari",
+      "Manoj Tiwari",
+      "Manoj Bajpayee",
+      "Pawan Singh",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Manoj Tiwari was appointed brand ambassador of Khadi in Bihar in 2022."
+  },
+  {
+    "id": 135,
+    "cat": "Current Affairs",
+    "q": "In which district of Bihar will the world's tallest statue of Sita Mata (251 metres) be built?",
+    "options": [
+      "Sitamarhi",
+      "Bodh Gaya",
+      "Patna",
+      "Madhubani",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "The 251-metre statue of Sita Mata is planned in Sitamarhi district, Bihar."
+  },
+  {
+    "id": 136,
+    "cat": "Current Affairs",
+    "q": "Match List-I with List-II: a. Governor of Bihar (4. Shri Phagu Chauhan), b. Chief Justice of Bihar (3. Shri Sanjay Karol), c. Chief Minister of Bihar (1. Shri Nitish Kumar), d. Chief Election Officer of Bihar (2. Shri H. R. Srinivasa)",
+    "options": [
+      "a-1, b-2, c-3, d-4",
+      "a-4, b-3, c-1, d-2",
+      "a-4, b-2, c-1, d-3",
+      "a-3, b-2, c-1, d-4",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Governor=Phagu Chauhan(4), CJ=Sanjay Karol(3), CM=Nitish Kumar(1), CEO=H.R. Srinivasa(2)."
+  },
+  {
+    "id": 137,
+    "cat": "Current Affairs",
+    "q": "'Operation Prahar' in Bihar is related to",
+    "options": [
+      "Literacy campaign",
+      "Prohibition of smoking",
+      "Liquor ban",
+      "COVID-19 vaccination",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Operation Prahar was launched by Bihar Police to strictly enforce the liquor ban."
+  },
+  {
+    "id": 138,
+    "cat": "Current Affairs",
+    "q": "Which medal did Bihar's Ritik Anand win for India in the 24th Summer Deaf Badminton Olympics held in Brazil?",
+    "options": [
+      "Silver medal",
+      "Bronze medal",
+      "Platinum medal",
+      "Gold medal",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Ritik Anand won a gold medal in badminton at the 24th Deaflympics in Brazil."
+  },
+  {
+    "id": 139,
+    "cat": "Current Affairs",
+    "q": "At which place in Bihar was North India's first 'Bird Ringing Station' recently opened?",
+    "options": [
+      "Saran",
+      "East Champaran",
+      "West Champaran",
+      "Bhagalpur",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "North India's first bird ringing station was opened in Bhagalpur, Bihar."
+  },
+  {
+    "id": 140,
+    "cat": "Current Affairs",
+    "q": "Which of the following started the 'Vulture Conservation Plan' in Bihar?",
+    "options": [
+      "Rajgir Wildlife Sanctuary",
+      "Valmiki Tiger Reserve",
+      "Kanwar Lake Bird Sanctuary",
+      "Kaimur Tiger Reserve",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Valmiki Tiger Reserve (VTR) initiated the vulture conservation plan in Bihar."
+  },
+  {
+    "id": 141,
+    "cat": "Current Affairs",
+    "q": "'Sunandini Programme' is related to",
+    "options": [
+      "Auxiliary Nurse Midwives (ANMs)",
+      "Doctors of Primary Health Centres",
+      "Members of Gram Panchayat",
+      "Anganwadi workers",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "The Sunandini Programme in Bihar provides academic and skill training to Anganwadi workers."
+  },
+  {
+    "id": 142,
+    "cat": "Current Affairs",
+    "q": "Former Prime Minister Shinzo Abe of which country was shot dead during an election campaign in July 2022?",
+    "options": [
+      "Japan",
+      "Ukraine",
+      "Sri Lanka",
+      "France",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Former Japanese PM Shinzo Abe was assassinated in Nara, Japan in July 2022."
+  },
+  {
+    "id": 143,
+    "cat": "Current Affairs",
+    "q": "The UN General Assembly adopted an India-sponsored resolution on multilingualism which mentions which language for the first time?",
+    "options": [
+      "Sanskrit",
+      "Bengali",
+      "Hindi",
+      "Urdu",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "The June 2022 UNGA resolution on multilingualism mentioned Hindi for the first time."
+  },
+  {
+    "id": 144,
+    "cat": "Current Affairs",
+    "q": "Who presided over the emergency session of the UN General Assembly to discuss Russia's military operations in Ukraine?",
+    "options": [
+      "Volkan Bozkir",
+      "Antonio Guterres",
+      "Kofi Annan",
+      "Abdulla Shahid",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Abdulla Shahid (Maldives) was President of the 76th UNGA and presided over the emergency session."
+  },
+  {
+    "id": 145,
+    "cat": "Current Affairs",
+    "q": "Under which mission did India evacuate Indians from war-torn Ukraine in February 2022?",
+    "options": [
+      "Operation Maitri",
+      "Operation Vijay",
+      "Operation Ganga",
+      "Operation Rakshak",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "Operation Ganga was launched to evacuate Indian citizens from Ukraine."
+  },
+  {
+    "id": 146,
+    "cat": "Current Affairs",
+    "q": "Recently China claimed rights over areas around 'Sakteng Wildlife Sanctuary', claiming it is a disputed territory. Where is this wildlife sanctuary located?",
+    "options": [
+      "Bhutan",
+      "Nepal",
+      "Bangladesh",
+      "Arunachal Pradesh",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Sakteng Wildlife Sanctuary is located in eastern Bhutan."
+  },
+  {
+    "id": 147,
+    "cat": "Current Affairs",
+    "q": "Which state/union territory of India was chosen to host the G20 Summit in 2023?",
+    "options": [
+      "Gujarat",
+      "Jammu and Kashmir",
+      "Delhi",
+      "Goa",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 2,
+    "exp": "New Delhi hosted the G20 Leaders' Summit in September 2023."
+  },
+  {
+    "id": 148,
+    "cat": "Current Affairs",
+    "q": "With reference to UN Peacekeeping operations, consider the following statements: 1. UN peacekeepers can use force only for their self-defence. 2. A peacekeeping operation can be withdrawn only by a UN Security Council resolution. 3. The United States is the largest budget contributor to UN peacekeeping operations. Which of the above statements is/are correct?",
+    "options": [
+      "2 and 3 only",
+      "3 only",
+      "1, 2 and 3",
+      "1 and 2 only",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 0,
+    "exp": "Peacekeepers may use force for self-defence AND defence of their mandate (so 1 is incorrect); 2 and 3 are correct."
+  },
+  {
+    "id": 149,
+    "cat": "Current Affairs",
+    "q": "Which country recently signed a Free Trade Agreement (FTA) with the United Arab Emirates?",
+    "options": [
+      "Australia",
+      "Italy",
+      "Pakistan",
+      "Israel",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 3,
+    "exp": "Israel signed a landmark Free Trade Agreement with the UAE in May 2022."
+  },
+  {
+    "id": 150,
+    "cat": "Current Affairs",
+    "q": "Which country launched its first satellite 'Arktika-M' to monitor the Arctic climate?",
+    "options": [
+      "China",
+      "Russia",
+      "India",
+      "Japan",
+      "None of the above / More than one of the above"
+    ],
+    "ans": 1,
+    "exp": "Russia launched the Arktika-M satellite to monitor Arctic weather and climate."
+  }
+]
