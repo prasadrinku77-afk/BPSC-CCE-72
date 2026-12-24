@@ -21,7 +21,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
-    /* Top Ticker & Header */
     .ticker { background: #091840; color: #fde68a; font-size: 0.82rem; padding: 0.4rem 1rem; text-align: center; font-weight: 600; }
     header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: #fff; padding: 1.35rem 1rem; text-align: center; box-shadow: 0 4px 14px rgba(15,41,107,0.22); }
     header h1 { font-size: 1.6rem; letter-spacing: 0.4px; }
@@ -36,7 +35,6 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Coaching Hero & Countdown */
     .hero { background: linear-gradient(120deg, #0f296b 0%, #1e3a8a 58%, #312e81 100%); color: #fff; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.1rem; box-shadow: 0 10px 24px rgba(15,41,107,0.18); display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: center; }
     .hero-tag { display: inline-block; background: rgba(245,158,11,0.2); border: 1px solid rgba(251,191,36,0.5); color: #fde68a; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.6rem; }
     .hero h2 { font-size: 1.65rem; line-height: 1.22; margin-bottom: 0.55rem; }
@@ -69,7 +67,6 @@
     .sprint-card { border-left: 4px solid var(--primary); background: #f8fafc; border-radius: 8px; padding: 0.85rem; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .sprint-card.highlight { border-left-color: var(--accent-dark); background: #fffbeb; }
 
-    /* PYQ Schedule */
     .pyq-schedule { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
     .pyq-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 0.95rem 1.1rem; background: #fafafa; }
     .pyq-row.active-exam { border-color: #93c5fd; background: #eff6ff; }
@@ -113,7 +110,6 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .error-box { background: #fee2e2; border-left: 4px solid var(--err); color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; margin-bottom: 0.85rem; }
-    .notice-box { background: #fffbeb; border-left: 4px solid var(--accent-dark); color: #78350f; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.9rem; margin-bottom: 0.85rem; }
     .pyq-item, .review-item { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
     .pyq-item:last-child, .review-item:last-child { border-bottom: none; }
     .ans-box { background: #f0fdf4; border-left: 4px solid var(--ok); padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
@@ -145,7 +141,6 @@
   </nav>
 
   <main>
-    <!-- DYNAMIC COACHING HOME -->
     <section id="home" class="section active">
       <div class="hero">
         <div>
@@ -249,18 +244,13 @@
       </div>
     </section>
 
-    <!-- PREVIOUS YEAR QUESTIONS -->
     <section id="pyq" class="section">
       <div class="card">
         <h2>Previous Year Questions — Prelims Archive</h2>
         <p class="muted" id="pyq-summary">Loading available JSON datasets from repository root...</p>
-        <div class="notice-box" style="margin-top:0.65rem;">
-          <strong>Dataset Status Note:</strong> 64th, 65th, and 66th BPSC Prelims JSON files are currently marked <strong>Pending Upload</strong> (disabled in code until uploaded) so they do not break active quizzes.
-        </div>
         <div class="pyq-schedule" id="pyq-schedule-list"></div>
       </div>
 
-      <!-- Active PYQ Interactive Quiz Panel -->
       <div class="card" id="pyq-quiz-panel">
         <h2 id="active-quiz-title">71st BPSC Prelims Questions — Full Interactive Quiz</h2>
         <div class="sub-tabs" id="quiz-filters">
@@ -311,7 +301,6 @@
         </div>
       </div>
 
-      <!-- Answer Key Reference Panel -->
       <div class="card" id="pyq-key-panel" style="display:none;">
         <h2 id="active-key-title">Answer Key Reference</h2>
         <input type="text" id="pyq-search" class="search-box" placeholder="Search questions or keywords..." oninput="renderPYQs()" />
@@ -329,7 +318,6 @@
       </div>
     </section>
 
-    <!-- NOTES -->
     <section id="notes" class="section">
       <div class="card">
         <h2>Subject-Wise Notes</h2>
@@ -372,7 +360,6 @@
       </div>
     </section>
 
-    <!-- CURRENT AFFAIRS -->
     <section id="current-affairs" class="section">
       <div class="card">
         <h2>Current Affairs (December 2026)</h2>
@@ -389,7 +376,6 @@
       </div>
     </section>
 
-    <!-- VIDEOS -->
     <section id="videos" class="section">
       <div class="card">
         <h2>Video Lectures</h2>
@@ -414,8 +400,7 @@
     const EXAM_DATE_IST = new Date('2027-01-17T12:00:00+05:30').getTime();
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = EXAM_DATE_IST - now;
+      const diff = EXAM_DATE_IST - Date.now();
       const statusEl = document.getElementById('cd-status');
 
       if (diff <= 0) {
@@ -455,19 +440,19 @@
       '60_62nd'
     ];
 
-    // 64th, 65th, and 66th are disabled until their JSON files are uploaded to the repo.
+    // 64th, 65th, and 66th enabled for deployment
     const PYQ_SCHEDULE = {
-      '71st':       { label: '71st BPSC Prelims Questions',        file: './71st_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
-      '70th_reexam':{ label: '70th BPSC Re-Exam Questions',        file: './70th_reexam_bpsc_questions.json',   enabled: true,  loaded: false, error: '', questions: [] },
-      '70th':       { label: '70th BPSC Prelims Questions',        file: './70th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
-      '69th':       { label: '69th BPSC CCE Prelims (Complete)',   file: './69th_bpsc_questions_complete.json', enabled: true,  loaded: false, error: '', questions: [] },
-      '68th':       { label: '68th BPSC Prelims Questions',        file: './68th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
-      '67th':       { label: '67th BPSC Prelims Questions',        file: './67th_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
-      '66th':       { label: '66th BPSC Prelims Questions',        file: './66th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
-      '65th':       { label: '65th BPSC Prelims Questions',        file: './65th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
-      '64th':       { label: '64th BPSC Prelims Questions',        file: './64th_bpsc_questions.json',          enabled: false, loaded: false, error: '', questions: [] },
-      '63rd':       { label: '63rd BPSC Prelims Questions',        file: './63rd_bpsc_questions.json',          enabled: true,  loaded: false, error: '', questions: [] },
-      '60_62nd':    { label: '60th–62nd BPSC Prelims Questions',   file: './60_62nd_bpsc_prelims.json',         enabled: true,  loaded: false, error: '', questions: [] }
+      '71st':        { label: '71st BPSC Prelims Questions',      file: './71st_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '70th_reexam': { label: '70th BPSC Re-Exam Questions',      file: './70th_reexam_bpsc_questions.json',   enabled: true, loaded: false, error: '', questions: [] },
+      '70th':        { label: '70th BPSC Prelims Questions',      file: './70th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '69th':        { label: '69th BPSC CCE Prelims (Complete)', file: './69th_bpsc_questions_complete.json', enabled: true, loaded: false, error: '', questions: [] },
+      '68th':        { label: '68th BPSC Prelims Questions',      file: './68th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '67th':        { label: '67th BPSC Prelims Questions',      file: './67th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '66th':        { label: '66th BPSC Prelims Questions',      file: './66th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '65th':        { label: '65th BPSC Prelims Questions',      file: './65th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '64th':        { label: '64th BPSC Prelims Questions',      file: './64th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '63rd':        { label: '63rd BPSC Prelims Questions',      file: './63rd_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
+      '60_62nd':     { label: '60th–62nd BPSC Prelims Questions', file: './60_62nd_bpsc_prelims.json',         enabled: true, loaded: false, error: '', questions: [] }
     };
 
     let activeExamKey = '71st';
@@ -532,9 +517,9 @@
         const isActive = key === activeExamKey;
 
         let pillClass = 'status-scheduled';
-        let pillText = 'Pending Upload';
+        let pillText = 'Loading';
         let rowClass = 'pyq-row scheduled';
-        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Not deployed yet`;
+        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Fetching...`;
         let disabledAttr = 'disabled';
 
         if (entry.enabled && entry.loaded) {
@@ -806,19 +791,18 @@
       }));
 
       const loadedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && PYQ_SCHEDULE[k].loaded);
-      const pendingKeys = PYQ_ORDER.filter(k => !PYQ_SCHEDULE[k].enabled);
       const failedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && !PYQ_SCHEDULE[k].loaded);
       const totalQuestions = loadedKeys.reduce((sum, k) => sum + PYQ_SCHEDULE[k].questions.length, 0);
 
       document.getElementById('kpi-datasets').textContent = `${loadedKeys.length}/${PYQ_ORDER.length}`;
       document.getElementById('kpi-questions').textContent = `${totalQuestions}+`;
-      summaryEl.textContent = `${loadedKeys.length} datasets live • ${pendingKeys.length} pending upload (64th, 65th, 66th) • ${totalQuestions} total questions.`;
+      summaryEl.textContent = `${loadedKeys.length} of ${PYQ_ORDER.length} datasets live • ${totalQuestions} total questions.`;
 
       if (!PYQ_SCHEDULE[activeExamKey]?.loaded && loadedKeys.length > 0) activeExamKey = loadedKeys[0];
       renderScheduleRows();
 
       errBox.innerHTML = failedKeys.length
-        ? `<div class="error-box"><strong>Could not load enabled files:</strong> ${escapeHtml(failedKeys.map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`).join(', '))}</div>`
+        ? `<div class="error-box"><strong>Could not load files:</strong> ${escapeHtml(failedKeys.map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`).join(', '))}</div>`
         : '';
 
       const activeEntry = PYQ_SCHEDULE[activeExamKey];
