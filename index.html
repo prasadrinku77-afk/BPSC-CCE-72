@@ -1,822 +1,998 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="antialiased">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPSC-CCE-72 | Coaching &amp; Prep Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BPSC Prelims Mock Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --primary: #0f296b;
-      --primary-2: #1d4ed8;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --ok: #16a34a;
-      --err: #dc2626;
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-pb { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    .safe-pt { padding-top: max(0.5rem, env(safe-area-inset-top)); }
 
-    .ticker { background: #091840; color: #fde68a; font-size: 0.82rem; padding: 0.4rem 1rem; text-align: center; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); color: #fff; padding: 1.35rem 1rem; text-align: center; box-shadow: 0 4px 14px rgba(15,41,107,0.22); }
-    header h1 { font-size: 1.6rem; letter-spacing: 0.4px; }
-    header p { font-size: 0.92rem; opacity: 0.92; margin-top: 0.25rem; }
-
-    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; padding: 0.75rem 0.5rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-    nav button { border: none; background: #e2e8f0; color: var(--text); padding: 0.55rem 1.05rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    nav button:hover { background: #cbd5e1; }
-    nav button.active { background: var(--primary); color: #fff; }
-
-    main { max-width: 1020px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .hero { background: linear-gradient(120deg, #0f296b 0%, #1e3a8a 58%, #312e81 100%); color: #fff; border-radius: 16px; padding: 1.75rem; margin-bottom: 1.1rem; box-shadow: 0 10px 24px rgba(15,41,107,0.18); display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; align-items: center; }
-    .hero-tag { display: inline-block; background: rgba(245,158,11,0.2); border: 1px solid rgba(251,191,36,0.5); color: #fde68a; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.6rem; }
-    .hero h2 { font-size: 1.65rem; line-height: 1.22; margin-bottom: 0.55rem; }
-    .hero p { font-size: 0.95rem; opacity: 0.92; }
-    .countdown-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 1.1rem; text-align: center; backdrop-filter: blur(6px); }
-    .countdown-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; color: #fde68a; font-weight: 700; }
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; margin-top: 0.65rem; }
-    .cd-cell { background: rgba(9,24,64,0.65); border-radius: 10px; padding: 0.55rem 0.25rem; }
-    .cd-num { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
-    .cd-unit { font-size: 0.7rem; opacity: 0.8; text-transform: uppercase; }
-
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
-    .kpi { background: #fff; border-radius: 12px; padding: 0.95rem 1rem; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .kpi .val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
-    .kpi .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-
-    .card { background: var(--card); border-radius: 14px; padding: 1.3rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border); }
-    .card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 0.55rem; }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
-
-    .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
-    .home-tile { border: 1px solid var(--border); border-radius: 12px; padding: 1rem; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
-
-    .meter-row { margin-top: 0.65rem; }
-    .meter-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .meter-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--accent)); border-radius: 999px; }
-
-    .sprint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
-    .sprint-card { border-left: 4px solid var(--primary); background: #f8fafc; border-radius: 8px; padding: 0.85rem; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .sprint-card.highlight { border-left-color: var(--accent-dark); background: #fffbeb; }
-
-    .pyq-schedule { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
-    .pyq-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 0.95rem 1.1rem; background: #fafafa; }
-    .pyq-row.active-exam { border-color: #93c5fd; background: #eff6ff; }
-    .pyq-row.scheduled { border-left-color: var(--accent); background: #fffbeb; }
-    .pyq-row.error { border-left-color: var(--err); background: #fef2f2; }
-    .pyq-meta { flex: 1 1 360px; }
-    .pyq-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .status-pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
-    .status-ready { background: #dcfce7; color: #14532d; }
-    .status-scheduled { background: #fef3c7; color: #92400e; }
-    .status-error { background: #fee2e2; color: #991b1b; }
-
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .sub-tabs button { border: 1px solid var(--primary); background: #fff; color: var(--primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .sub-tabs button.active { background: var(--accent); border-color: var(--accent); color: #0f172a; }
-    .note-pane { display: none; }
-    .note-pane.active { display: block; }
-    .badge { display: inline-block; background: #dbeafe; color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 6px; margin-bottom: 0.35rem; }
-    ul.clean-list { padding-left: 1.2rem; }
-    ul.clean-list li { margin-bottom: 0.45rem; }
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px; margin-top: 0.5rem; }
-
-    .quiz-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
-    .score-pill { background: #eff6ff; color: var(--primary); font-weight: 700; font-size: 0.88rem; padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; }
-    .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
-    .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
-    .q-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 1rem 0 0.25rem; }
-    .q-dot { width: 34px; height: 30px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .q-dot.current { border-color: var(--primary); outline: 2px solid #93c5fd; }
-    .q-dot.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
-    .q-dot.wrong { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
-    .quiz-option { display: block; width: 100%; text-align: left; padding: 0.72rem 0.95rem; margin: 0.45rem 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; font-size: 0.95rem; }
-    .quiz-option:hover:not(:disabled) { background: #eef2ff; }
-    .quiz-option:disabled { cursor: default; }
-    .quiz-option.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; font-weight: 600; }
-    .quiz-option.wrong { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
-    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.05rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-secondary { background: #e2e8f0; color: var(--text); border: none; padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .error-box { background: #fee2e2; border-left: 4px solid var(--err); color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; margin-bottom: 0.85rem; }
-    .pyq-item, .review-item { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
-    .pyq-item:last-child, .review-item:last-child { border-bottom: none; }
-    .ans-box { background: #f0fdf4; border-left: 4px solid var(--ok); padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
-    input.search-box { width: 100%; padding: 0.6rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.75rem; font-size: 0.95rem; }
-    footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: var(--muted); }
-
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes slideNext {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slidePrev {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .anim-fade-up { animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-slide-next { animation: slideNext 0.22s ease-out forwards; }
+    .anim-slide-prev { animation: slidePrev 0.22s ease-out forwards; }
+    .anim-sheet-up { animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-[100dvh] transition-colors duration-200">
 
-  <div class="ticker">
-    LIVE ALERT: 72nd BPSC CCE Prelims scheduled for 17 January 2027 (12:00 PM – 2:00 PM) • Daily Revision &amp; Previous Year Question Drills Active
+  <!-- ==================== VIEW 1: CLEAN HOME HUB ==================== -->
+  <div id="view-home" class="min-h-[100dvh] flex flex-col">
+    <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-pt">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            BP
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">BPSC Prelims Mock Hub</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">11 of 11 datasets • 1,650 total questions • Untimed</p>
+          </div>
+        </div>
+        <button id="btn-theme-home" type="button" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- Intro Banner -->
+      <section class="anim-fade-up">
+        <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/15">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-200">Zero Countdown • Focused Mode</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Select a Prelims Paper</h2>
+          <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 leading-relaxed">Each paper opens in a clean, full-screen smartphone interface with swipe navigation, instant explanations, and a slide-up question palette.</p>
+          <div class="grid grid-cols-3 gap-2 mt-4">
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm px-3 py-2 text-center">
+              <div class="text-sm sm:text-base font-extrabold">11</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">Sets</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm px-3 py-2 text-center">
+              <div class="text-sm sm:text-base font-extrabold">1,650</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">Total Qs</div>
+            </div>
+            <div class="rounded-2xl bg-white/15 backdrop-blur-sm px-3 py-2 text-center">
+              <div id="hub-best-score" class="text-sm sm:text-base font-extrabold">—</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-100">Best Score</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exam Cards Grid (No Embedded Quiz or 150-button grid) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Available Papers</h3>
+          <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">11 Sets • Untimed</span>
+        </div>
+        <div id="papers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+    </main>
+
+    <footer class="py-5 text-center text-[11px] text-slate-400 dark:text-slate-500">
+      Progress &amp; best scores are saved locally on your device.
+    </footer>
   </div>
 
-  <header>
-    <h1>BPSC-CCE-72 Coaching &amp; Prep Hub</h1>
-    <p>Previous Year Questions • Subject Notes • Current Affairs • Video Lectures</p>
-  </header>
+  <!-- ==================== VIEW 2: FULL-SCREEN TEST INTERFACE ==================== -->
+  <div id="view-test" class="hidden fixed inset-0 z-30 h-[100dvh] w-full flex flex-col bg-white dark:bg-slate-950">
+    <!-- Sticky Top Bar -->
+    <header class="shrink-0 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 safe-pt">
+      <div class="px-3 py-2 flex items-center justify-between gap-2">
+        <button id="btn-back-hub" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 active:scale-95 transition font-semibold text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          <span class="hidden sm:inline">Hub</span>
+        </button>
 
-  <nav>
-    <button id="nav-home" class="active" onclick="showSection('home', this)">Home</button>
-    <button id="nav-pyq" onclick="showSection('pyq', this)">Previous Year Questions</button>
-    <button id="nav-notes" onclick="showSection('notes', this)">Notes</button>
-    <button id="nav-current-affairs" onclick="showSection('current-affairs', this)">Current Affairs</button>
-    <button id="nav-videos" onclick="showSection('videos', this)">Videos</button>
-  </nav>
+        <div id="test-paper-title" class="text-sm font-extrabold tracking-tight truncate text-center flex-1">71st BPSC</div>
 
-  <main>
-    <section id="home" class="section active">
-      <div class="hero">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-instant-check" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700">
+            Instant Check
+          </button>
+          <button id="btn-open-palette" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+            <span id="test-q-counter">1/1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar (% Answered) -->
+      <div class="w-full h-1 bg-slate-100 dark:bg-slate-800">
+        <div id="test-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Filter Chips -->
+      <div id="category-chips" class="flex items-center gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40"></div>
+    </header>
+
+    <!-- Main Scrollable Question Area (Touch Swipe Target) -->
+    <main id="question-swipe-area" class="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
+      <div id="question-container" class="max-w-2xl mx-auto space-y-5 pb-6">
+        <div class="flex items-center justify-between gap-2">
+          <span id="q-cat-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">Category</span>
+          <span id="q-status-badge" class="text-[11px] font-semibold text-slate-400"></span>
+        </div>
+
+        <h2 id="q-text" class="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-white"></h2>
+
+        <div id="options-list" class="space-y-2.5"></div>
+
+        <!-- Instant Check Feedback Banner -->
+        <div id="instant-feedback" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
+          <div id="instant-feedback-title" class="font-extrabold mb-1"></div>
+          <p id="instant-feedback-exp" class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Thumb-Friendly Bottom Navigation Bar -->
+    <footer class="shrink-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 pt-2.5 safe-pb">
+      <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2">
+        <button id="btn-prev" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition disabled:opacity-40">
+          Previous
+        </button>
+        <button id="btn-mark" type="button" class="py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition">
+          Review
+        </button>
+        <button id="btn-clear" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-95 transition">
+          Clear
+        </button>
+        <button id="btn-next" type="button" class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm active:scale-95 transition">
+          Next
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 3: RESULT & REVIEW PAGE ==================== -->
+  <div id="view-result" class="hidden min-h-[100dvh] flex flex-col bg-slate-50 dark:bg-slate-950">
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 safe-pt">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <button id="btn-result-home" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
+          ← Hub
+        </button>
+        <div class="text-sm font-extrabold">Result &amp; Review</div>
+        <button id="btn-retry-paper" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">
+          Retry
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5 pb-12">
+      <!-- Summary Card with Circular Accuracy Ring -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+        <div class="relative w-28 h-28 shrink-0">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" stroke-width="10" class="stroke-slate-100 dark:stroke-slate-800" fill="none" />
+            <circle id="accuracy-ring" cx="50" cy="50" r="42" stroke-width="10" stroke-linecap="round" class="stroke-emerald-500 transition-all duration-700 ease-out" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="res-accuracy" class="text-2xl font-extrabold">0%</span>
+            <span class="text-[10px] font-semibold text-slate-400 uppercase">Accuracy</span>
+          </div>
+        </div>
+
+        <div class="flex-1 w-full space-y-3 text-center sm:text-left">
+          <div>
+            <h2 id="res-paper-title" class="text-lg font-extrabold">71st BPSC Prelims</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Untimed session summary</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 p-2.5">
+              <div id="res-correct" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">0</div>
+              <div class="text-[10px] font-bold text-emerald-600/80 dark:text-emerald-400 uppercase">Correct</div>
+            </div>
+            <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/50 p-2.5">
+              <div id="res-wrong" class="text-lg font-extrabold text-rose-700 dark:text-rose-300">0</div>
+              <div class="text-[10px] font-bold text-rose-600/80 dark:text-rose-400 uppercase">Wrong</div>
+            </div>
+            <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-2.5">
+              <div id="res-skipped" class="text-lg font-extrabold text-slate-700 dark:text-slate-200">0</div>
+              <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Skipped</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category-Wise Accuracy Breakdown -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h3 class="text-sm font-extrabold">Category-Wise Performance</h3>
+        <div id="category-breakdown" class="space-y-3"></div>
+      </section>
+
+      <!-- Filterable Question Review -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm font-extrabold">Detailed Review</h3>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <button data-review-filter="all" class="review-filter-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white">All</button>
+            <button data-review-filter="correct" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Correct</button>
+            <button data-review-filter="wrong" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Wrong</button>
+            <button data-review-filter="skipped" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Skipped</button>
+            <button data-review-filter="marked" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Marked</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== SLIDE-UP BOTTOM SHEET QUESTION PALETTE ==================== -->
+  <div id="palette-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
+    <div id="palette-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[80dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
+      <div class="flex items-center justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+      </div>
+      <div class="px-5 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
         <div>
-          <span class="hero-tag">72nd CCE Prelims Sprint</span>
-          <h2>Crack BPSC Prelims on 17 January 2027</h2>
-          <p>Structured test-series discipline, instant answer-key breakdowns, and targeted Bihar GS drills built for the final stretch.</p>
-          <div class="btn-row" style="margin-top:1rem;">
-            <button class="btn-primary" style="background:var(--accent); color:#0f172a;" onclick="openPYQQuiz('71st')">Start 71st Mock Drill</button>
-            <button class="btn-secondary" onclick="showSection('pyq', document.getElementById('nav-pyq'))">Previous Year Questions</button>
-          </div>
+          <h3 class="text-sm font-extrabold">Question Palette</h3>
+          <p id="palette-summary" class="text-[11px] text-slate-500 dark:text-slate-400">0 answered • 0 marked</p>
         </div>
-        <div class="countdown-box">
-          <div class="countdown-label">Exam Countdown • 17/01/2027</div>
-          <div class="countdown-grid">
-            <div class="cd-cell"><div class="cd-num" id="cd-days">--</div><div class="cd-unit">Days</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-hrs">--</div><div class="cd-unit">Hrs</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-min">--</div><div class="cd-unit">Min</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-sec">--</div><div class="cd-unit">Sec</div></div>
-          </div>
-          <p style="font-size:0.78rem; opacity:0.85; margin-top:0.55rem;" id="cd-status">Target: Sunday, 12:00 PM IST</p>
-        </div>
+        <button id="btn-close-palette" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition">Close</button>
       </div>
 
-      <div class="kpi-strip">
-        <div class="kpi"><div class="val">150 MCQs</div><div class="lbl">Prelims Paper (2 Hours)</div></div>
-        <div class="kpi"><div class="val">−1/3</div><div class="lbl">Negative Marking Rule</div></div>
-        <div class="kpi"><div class="val" id="kpi-datasets">--</div><div class="lbl">PYQ Sets Online</div></div>
-        <div class="kpi"><div class="val" id="kpi-questions">--</div><div class="lbl">Practice Questions</div></div>
+      <!-- Legend -->
+      <div class="px-5 py-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span>Current</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Answered</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span>Marked</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span>Unanswered</span>
       </div>
 
-      <div class="card">
-        <h2>Batch Tracks &amp; Fast Launch</h2>
-        <div class="home-grid">
-          <div class="home-tile">
-            <div>
-              <span class="badge">Flagship Drill</span>
-              <h3>71st BPSC Full Test</h3>
-              <p class="muted">Simulate exam pressure with question-by-question navigator and review.</p>
-            </div>
-            <div class="btn-row">
-              <button class="btn-primary" onclick="openPYQQuiz('71st')">Launch Quiz</button>
-            </div>
-          </div>
-          <div class="home-tile">
-            <div>
-              <span class="badge">Latest Pattern</span>
-              <h3>70th &amp; Re-Exam Sets</h3>
-              <p class="muted">Practice both 70th Prelims and Re-Exam datasets in one click.</p>
-            </div>
-            <div class="btn-row">
-              <button class="btn-secondary" onclick="openPYQQuiz('70th_reexam')">70th Re-Exam</button>
-              <button class="btn-secondary" onclick="openPYQQuiz('70th')">70th Main</button>
-            </div>
-          </div>
-          <div class="home-tile">
-            <div>
-              <span class="badge">High Yield</span>
-              <h3>Notes &amp; Current Affairs</h3>
-              <p class="muted">Bihar Budget, UNESCO updates, Polity articles, and quick revision sheets.</p>
-            </div>
-            <div class="btn-row">
-              <button class="btn-secondary" onclick="showSection('notes', document.getElementById('nav-notes'))">Notes</button>
-              <button class="btn-secondary" onclick="showSection('current-affairs', document.getElementById('nav-current-affairs'))">Updates</button>
-            </div>
-          </div>
-        </div>
+      <!-- Palette Filter Tabs -->
+      <div class="px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold">
+        <button type="button" data-palette-filter="all" class="palette-filter-btn px-3 py-1 rounded-lg bg-indigo-600 text-white shrink-0">All</button>
+        <button type="button" data-palette-filter="answered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Answered</button>
+        <button type="button" data-palette-filter="unanswered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Unanswered</button>
+        <button type="button" data-palette-filter="marked" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Marked</button>
       </div>
 
-      <div class="card">
-        <h2>Syllabus Readiness &amp; Final Sprint Plan</h2>
-        <div class="meter-row">
-          <div class="meter-head"><span>Modern History &amp; Bihar Movement</span><span>85%</span></div>
-          <div class="meter-track"><div class="meter-fill" style="width:85%"></div></div>
-        </div>
-        <div class="meter-row">
-          <div class="meter-head"><span>Polity, Economy &amp; Bihar Survey</span><span>75%</span></div>
-          <div class="meter-track"><div class="meter-fill" style="width:75%"></div></div>
-        </div>
-        <div class="meter-row">
-          <div class="meter-head"><span>General Science &amp; Current Affairs</span><span>70%</span></div>
-          <div class="meter-track"><div class="meter-fill" style="width:70%"></div></div>
-        </div>
+      <div id="palette-grid" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
 
-        <div class="sprint-grid">
-          <div class="sprint-card">
-            <span class="badge">Phase 1 • Now–Jan 3</span>
-            <h3>PYQ Error Log</h3>
-            <p class="muted">Solve 1 paper every 2 days; tag every E-option and elimination trap.</p>
-          </div>
-          <div class="sprint-card">
-            <span class="badge">Phase 2 • Jan 4–Jan 12</span>
-            <h3>Fact &amp; Bihar Lock</h3>
-            <p class="muted">Revise census ratios, rivers, schemes, acts, and 12-month current affairs.</p>
-          </div>
-          <div class="sprint-card highlight">
-            <span class="badge">Phase 3 • Jan 13–Jan 17</span>
-            <h3>OMR Calm &amp; Taper</h3>
-            <p class="muted">Light flashcards only; sleep early and match 12:00 PM–2:00 PM focus.</p>
-          </div>
-        </div>
+  <!-- ==================== SLIDE-UP BOTTOM SHEET ANSWER KEY ==================== -->
+  <div id="answer-key-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
+    <div id="answer-key-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[84dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
+      <div class="flex items-center justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
       </div>
-    </section>
-
-    <section id="pyq" class="section">
-      <div class="card">
-        <h2>Previous Year Questions — Prelims Archive</h2>
-        <p class="muted" id="pyq-summary">Loading available JSON datasets from repository root...</p>
-        <div class="pyq-schedule" id="pyq-schedule-list"></div>
+      <div class="px-5 py-3 flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="min-w-0">
+          <h3 id="answer-key-title" class="text-sm font-extrabold truncate">Answer Key</h3>
+          <p id="answer-key-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Source JSON • 150 Qs</p>
+        </div>
+        <button id="btn-close-answer-key" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0 active:scale-95 transition">Close</button>
       </div>
+      <div id="answer-key-list" class="p-4 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
 
-      <div class="card" id="pyq-quiz-panel">
-        <h2 id="active-quiz-title">71st BPSC Prelims Questions — Full Interactive Quiz</h2>
-        <div class="sub-tabs" id="quiz-filters">
-          <button class="active" onclick="startQuizCategory('All', this)">All Questions</button>
-          <button onclick="startQuizCategory('Reasoning', this)">Reasoning</button>
-          <button onclick="startQuizCategory('Current Affairs', this)">Current Affairs</button>
-          <button onclick="startQuizCategory('Economy', this)">Economy</button>
-          <button onclick="startQuizCategory('Polity', this)">Polity</button>
-          <button onclick="startQuizCategory('History', this)">History</button>
-          <button onclick="startQuizCategory('Geography', this)">Geography</button>
-          <button onclick="startQuizCategory('Science', this)">Science</button>
-        </div>
-
-        <div id="quiz-error"></div>
-
-        <div id="quiz-container">
-          <div class="quiz-topbar">
-            <p id="quiz-progress" class="muted">Loading questions...</p>
-            <span id="quiz-score-pill" class="score-pill">Score: 0 / 0</span>
-          </div>
-          <div class="progress-bar">
-            <div id="quiz-progress-fill" class="progress-fill"></div>
-          </div>
-
-          <span id="quiz-cat-badge" class="badge">Loading</span>
-          <h3 id="quiz-question" style="margin: 0.35rem 0 0.75rem;"></h3>
-          <div id="quiz-options"></div>
-          <p id="quiz-feedback" style="margin-top: 0.65rem; font-weight: 600;"></p>
-          <p id="quiz-exp" class="muted" style="margin-top: 0.3rem;"></p>
-
-          <div class="btn-row">
-            <button id="prev-btn" class="btn-primary" onclick="prevQuestion()">Previous</button>
-            <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Next Question</button>
-            <button class="btn-secondary" onclick="showQuizResult()">Finish &amp; Review</button>
-          </div>
-
-          <div id="quiz-navigator" class="q-nav" aria-label="Question navigator"></div>
-        </div>
-
-        <div id="quiz-result" style="display:none;">
-          <h3>Quiz Completed!</h3>
-          <p id="score-text" style="margin: 0.5rem 0; font-weight: 600;"></p>
-          <div class="btn-row">
-            <button class="btn-primary" onclick="restartQuiz()">Restart Quiz</button>
-            <button class="btn-secondary" onclick="backToQuizQuestions()">Back to Questions</button>
-          </div>
-          <div id="quiz-review-list" style="margin-top: 1rem;"></div>
-        </div>
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 anim-fade-up">
+      <div>
+        <h3 id="modal-title" class="text-base font-extrabold">Submit Practice Test?</h3>
+        <p id="modal-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed"></p>
       </div>
-
-      <div class="card" id="pyq-key-panel" style="display:none;">
-        <h2 id="active-key-title">Answer Key Reference</h2>
-        <input type="text" id="pyq-search" class="search-box" placeholder="Search questions or keywords..." oninput="renderPYQs()" />
-        <div class="sub-tabs" id="pyq-filters">
-          <button class="active" onclick="filterPYQ('All', this)">All</button>
-          <button onclick="filterPYQ('Reasoning', this)">Reasoning</button>
-          <button onclick="filterPYQ('Current Affairs', this)">Current Affairs</button>
-          <button onclick="filterPYQ('Economy', this)">Economy</button>
-          <button onclick="filterPYQ('Polity', this)">Polity</button>
-          <button onclick="filterPYQ('History', this)">History</button>
-          <button onclick="filterPYQ('Geography', this)">Geography</button>
-          <button onclick="filterPYQ('Science', this)">Science</button>
-        </div>
-        <div id="pyq-list"><p class="muted">No questions loaded.</p></div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="modal-cancel" type="button" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">Cancel</button>
+        <button id="modal-confirm" type="button" class="py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">Submit</button>
       </div>
-    </section>
-
-    <section id="notes" class="section">
-      <div class="card">
-        <h2>Subject-Wise Notes</h2>
-        <div class="sub-tabs">
-          <button class="active" onclick="showNote('history', this)">History</button>
-          <button onclick="showNote('polity', this)">Polity</button>
-          <button onclick="showNote('geography', this)">Geography</button>
-          <button onclick="showNote('economics', this)">Economics</button>
-        </div>
-        <div id="note-history" class="note-pane active">
-          <h3>History Notes</h3>
-          <ul class="clean-list">
-            <li><strong>Ancient India:</strong> Indus Valley Civilization, Maurya Empire (Ashoka's Edicts), Gupta Period.</li>
-            <li><strong>Medieval India:</strong> Delhi Sultanate, Mughal Administration, Sher Shah Suri (Bihar link).</li>
-            <li><strong>Modern India:</strong> 1857 Revolt, INC Sessions in Bihar (Bankipore 1912, Gaya 1922), Quit India Movement.</li>
-          </ul>
-        </div>
-        <div id="note-polity" class="note-pane">
-          <h3>Polity Notes</h3>
-          <ul class="clean-list">
-            <li><strong>Constitutional Framework:</strong> Preamble, Fundamental Rights (Articles 12-35), DPSP (Articles 36-51).</li>
-            <li><strong>Union &amp; State:</strong> President, Parliament, Governor, Chief Minister &amp; State Legislature.</li>
-            <li><strong>Local Government:</strong> 73rd &amp; 74th Constitutional Amendments (Panchayati Raj).</li>
-          </ul>
-        </div>
-        <div id="note-geography" class="note-pane">
-          <h3>Geography Notes</h3>
-          <ul class="clean-list">
-            <li><strong>Indian Geography:</strong> Himalayas, Peninsular Plateau, Monsoon system, River basins.</li>
-            <li><strong>Bihar Geography:</strong> Rivers of North &amp; South Bihar (Kosi, Gandak, Son), Soils, Valmiki Nagar.</li>
-          </ul>
-        </div>
-        <div id="note-economics" class="note-pane">
-          <h3>Economics Notes</h3>
-          <ul class="clean-list">
-            <li><strong>Core Concepts:</strong> GDP, GNP, Inflation, Monetary Policy (RBI Repo/Reverse Repo), Fiscal Policy.</li>
-            <li><strong>Bihar Economy:</strong> Bihar Budget highlights, Economic Survey, Agriculture &amp; Saat Nischay scheme.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="current-affairs" class="section">
-      <div class="card">
-        <h2>Current Affairs (December 2026)</h2>
-        <p class="muted">Bihar Special &amp; National updates for BPSC-CCE-72.</p>
-      </div>
-      <div class="card">
-        <span class="badge">Bihar Special</span>
-        <ul class="clean-list">
-          <li><strong>Barabar &amp; Nagarjuni Caves (UNESCO Tentative List):</strong> Mauryan rock-cut caves in Jehanabad added to India's UNESCO Tentative List.</li>
-          <li><strong>Two Nuclear Power Plants Proposed:</strong> Proposed in Banka and Siwan (₹1.40 lakh crore investment, 5,600 MW combined capacity).</li>
-          <li><strong>President's Colour to Bihar Police:</strong> Awarded on 12 December 2026 in Patna; Bihar Police became the 21st police force to receive it.</li>
-          <li><strong>Bihar Anti-Paper Leak (Amendment) Bill, 2026:</strong> Jail term increased to 5-10 years and maximum fine raised to ₹10 crore.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="videos" class="section">
-      <div class="card">
-        <h2>Video Lectures</h2>
-        <p class="muted">Replace <code>VIDEO_ID</code> in the embed URLs with your YouTube video IDs.</p>
-      </div>
-      <div class="video-grid">
-        <div class="card video-card">
-          <h3>History Crash Course</h3>
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe>
-        </div>
-        <div class="card video-card">
-          <h3>Bihar Special &amp; Polity</h3>
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>BPSC-CCE-72 Coaching Hub • Prelims Target: 17 January 2027</footer>
+    </div>
+  </div>
 
   <script>
-    const EXAM_DATE_IST = new Date('2027-01-17T12:00:00+05:30').getTime();
-
-    function updateCountdown() {
-      const diff = EXAM_DATE_IST - Date.now();
-      const statusEl = document.getElementById('cd-status');
-
-      if (diff <= 0) {
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hrs').textContent = '00';
-        document.getElementById('cd-min').textContent = '00';
-        document.getElementById('cd-sec').textContent = '00';
-        if (statusEl) statusEl.textContent = 'Exam Day Live • Good Luck!';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const min = Math.floor((diff / (1000 * 60)) % 60);
-      const sec = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hrs').textContent = String(hrs).padStart(2, '0');
-      document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
-      document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const PYQ_ORDER = [
-      '71st',
-      '70th_reexam',
-      '70th',
-      '69th',
-      '68th',
-      '67th',
-      '66th',
-      '65th',
-      '64th',
-      '63rd',
-      '60_62nd'
+    // Exam Configuration (All 11 BPSC Prelims Datasets)
+    const PAPER_CONFIG = [
+      { id: '71st', badge: '71', title: '71st BPSC Prelims Questions', shortTitle: '71st BPSC', subtitle: 'Combined Competitive Exam', file: '71st_bpsc_questions.json', accent: 'from-indigo-600 to-violet-600', countLabel: '150 Qs • Untimed' },
+      { id: '70th-re', badge: '70R', title: '70th BPSC Re-Exam Questions', shortTitle: '70th Re-Exam', subtitle: 'Re-Examination Paper', file: '70th_reexam_bpsc_questions.json', accent: 'from-fuchsia-600 to-pink-600', countLabel: '150 Qs • Untimed' },
+      { id: '70th', badge: '70', title: '70th BPSC Prelims Questions', shortTitle: '70th BPSC', subtitle: 'General Studies Paper', file: '70th_bpsc_questions.json', accent: 'from-purple-600 to-indigo-600', countLabel: '150 Qs • Untimed' },
+      { id: '69th', badge: '69', title: '69th BPSC CCE Prelims (Complete)', shortTitle: '69th BPSC', subtitle: 'Complete CCE Prelims Set', file: '69th_bpsc_questions_complete.json', accent: 'from-blue-600 to-cyan-600', countLabel: '150 Qs • Untimed' },
+      { id: '68th', badge: '68', title: '68th BPSC Prelims Questions', shortTitle: '68th BPSC', subtitle: 'General Studies Paper', file: '68th_bpsc_questions.json', accent: 'from-teal-600 to-emerald-600', countLabel: '150 Qs • Untimed' },
+      { id: '67th', badge: '67', title: '67th BPSC Prelims Questions', shortTitle: '67th BPSC', subtitle: 'General Studies Paper', file: '67th_bpsc_questions.json', accent: 'from-green-600 to-lime-600', countLabel: '150 Qs • Untimed' },
+      { id: '66th', badge: '66', title: '66th BPSC Prelims Questions', shortTitle: '66th BPSC', subtitle: 'General Studies Paper', file: '66th_bpsc_questions.json', accent: 'from-emerald-600 to-teal-600', countLabel: '150 Qs • Untimed' },
+      { id: '65th', badge: '65', title: '65th BPSC Prelims Questions', shortTitle: '65th BPSC', subtitle: 'General Studies Paper', file: '65th_bpsc_questions.json', accent: 'from-amber-500 to-orange-600', countLabel: '150 Qs • Untimed' },
+      { id: '64th', badge: '64', title: '64th BPSC Prelims Questions', shortTitle: '64th BPSC', subtitle: 'General Studies Paper', file: '64th_bpsc_questions.json', accent: 'from-sky-600 to-indigo-600', countLabel: '150 Qs • Untimed' },
+      { id: '63rd', badge: '63', title: '63rd BPSC Prelims Questions', shortTitle: '63rd BPSC', subtitle: 'General Studies Paper', file: '63rd_bpsc_questions.json', accent: 'from-rose-600 to-orange-600', countLabel: '150 Qs • Untimed' },
+      { id: '60-62nd', badge: '60-62', title: '60th-62nd BPSC Prelims Questions', shortTitle: '60th–62nd BPSC', subtitle: 'Combined Prelims Paper', file: '60_62nd_bpsc_prelims.json', accent: 'from-slate-700 to-indigo-700', countLabel: '150 Qs • Untimed' }
     ];
 
-    // 64th, 65th, and 66th enabled for deployment
-    const PYQ_SCHEDULE = {
-      '71st':        { label: '71st BPSC Prelims Questions',      file: './71st_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '70th_reexam': { label: '70th BPSC Re-Exam Questions',      file: './70th_reexam_bpsc_questions.json',   enabled: true, loaded: false, error: '', questions: [] },
-      '70th':        { label: '70th BPSC Prelims Questions',      file: './70th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '69th':        { label: '69th BPSC CCE Prelims (Complete)', file: './69th_bpsc_questions_complete.json', enabled: true, loaded: false, error: '', questions: [] },
-      '68th':        { label: '68th BPSC Prelims Questions',      file: './68th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '67th':        { label: '67th BPSC Prelims Questions',      file: './67th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '66th':        { label: '66th BPSC Prelims Questions',      file: './66th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '65th':        { label: '65th BPSC Prelims Questions',      file: './65th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '64th':        { label: '64th BPSC Prelims Questions',      file: './64th_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '63rd':        { label: '63rd BPSC Prelims Questions',      file: './63rd_bpsc_questions.json',          enabled: true, loaded: false, error: '', questions: [] },
-      '60_62nd':     { label: '60th–62nd BPSC Prelims Questions', file: './60_62nd_bpsc_prelims.json',         enabled: true, loaded: false, error: '', questions: [] }
+    const CATEGORY_CHIPS = ['All', 'History', 'Geography', 'Polity', 'Economy', 'Science', 'Current Affairs', 'Reasoning & Math'];
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    // Compact built-in fallback questions for all 11 sets so preview works immediately
+    const SAMPLE_QUESTIONS = {
+      '71st': [
+        { id: 1, cat: 'Reasoning & Math', q: 'Out of four words given below, three are alike in some manner and fourth word is different. Find the different one.', options: ['MICROSCOPE', 'TELESCOPE', 'STETHOSCOPE', 'PERISCOPE'], ans: 2, exp: 'Microscope, Telescope, and Periscope are optical instruments used for viewing, whereas a Stethoscope is an acoustic medical device used for listening.' },
+        { id: 2, cat: 'History', q: 'Who led the Revolt of 1857 in Bihar?', options: ['Nana Sahib', 'Tatya Tope', 'Kunwar Singh', 'Maulvi Ahmadullah'], ans: 2, exp: 'Babu Kunwar Singh of Jagdishpur (Arrah) led the 1857 uprising in Bihar.' },
+        { id: 3, cat: 'Polity', q: 'Which Article of the Constitution of India deals with the Election Commission?', options: ['Article 324', 'Article 148', 'Article 342', 'Article 325'], ans: 0, exp: 'Article 324 vests superintendence, direction, and control of elections in the Election Commission of India.' },
+        { id: 4, cat: 'Science', q: 'When light passes from one medium to another, which property remains unchanged?', options: ['Velocity', 'Wavelength', 'Frequency', 'Refractive index'], ans: 2, exp: 'Frequency depends only on the light source and stays constant across media boundaries.' },
+        { id: 5, cat: 'Geography', q: 'In which district of Bihar is Valmiki National Park located?', options: ['Nalanda', 'Bhagalpur', 'West Champaran', 'East Champaran'], ans: 2, exp: 'Valmiki National Park, Bihar’s only national park, is situated in West Champaran district.' }
+      ],
+      '70th-re': [
+        { id: 1, cat: 'History', q: 'Which session of the Indian National Congress was presided over by Mahatma Gandhi?', options: ['Belgaum (1924)', 'Lahore (1929)', 'Karachi (1931)', 'Haripura (1938)'], ans: 0, exp: 'Mahatma Gandhi presided over the 1924 Belgaum session of the Indian National Congress.' },
+        { id: 2, cat: 'Polity', q: 'Which Schedule of the Indian Constitution deals with Anti-Defection law?', options: ['8th Schedule', '9th Schedule', '10th Schedule', '11th Schedule'], ans: 2, exp: 'The Tenth Schedule was added by the 52nd Constitutional Amendment Act, 1985.' }
+      ],
+      '70th': [
+        { id: 1, cat: 'Current Affairs', q: 'Which Bihar district is famous for Makhana GI tag cultivation?', options: ['Madhubani', 'Darbhanga', 'Purnia', 'None of the above/More than one of the above'], ans: 4, exp: 'Mithila Makhana GI covers multiple districts in Mithilanchal including Darbhanga and Madhubani.' },
+        { id: 2, cat: 'Economy', q: 'Which institution publishes the Economic Survey of India?', options: ['RBI', 'Ministry of Finance', 'NITI Aayog', 'MOSPI'], ans: 1, exp: 'The Department of Economic Affairs, Ministry of Finance prepares and tables the Economic Survey.' }
+      ],
+      '69th': [
+        { id: 1, cat: 'Geography', q: 'Which river forms the northern boundary of Bihar’s Rohtas plateau in part?', options: ['Son', 'Ganga', 'Kosi', 'Gandak'], ans: 1, exp: 'The Ganga flows along the northern plain while the Son drains the southwestern flank.' },
+        { id: 2, cat: 'Science', q: 'Which organelle is known as the powerhouse of the cell?', options: ['Ribosome', 'Mitochondria', 'Golgi body', 'Lysosome'], ans: 1, exp: 'Mitochondria generate most of the cell’s ATP supply.' }
+      ],
+      '68th': [
+        { id: 1, cat: 'History', q: 'Who founded the Atmiya Sabha in 1815?', options: ['Raja Ram Mohan Roy', 'Debendranath Tagore', 'Ishwar Chandra Vidyasagar', 'Swami Vivekananda'], ans: 0, exp: 'Raja Ram Mohan Roy established Atmiya Sabha in Calcutta in 1815.' },
+        { id: 2, cat: 'Polity', q: 'Maximum strength of the Lok Sabha prescribed by the Constitution is:', options: ['545', '550', '552', '543'], ans: 2, exp: 'Article 81 sets the maximum constitutional strength of the Lok Sabha at 552 (550 after abolishing Anglo-Indian nomination).' }
+      ],
+      '67th': [
+        { id: 1, cat: 'History', q: 'Who was the first Governor-General of independent India?', options: ['Lord Mountbatten', 'C. Rajagopalachari', 'Rajendra Prasad', 'Jawaharlal Nehru'], ans: 0, exp: 'Lord Mountbatten served as the first Governor-General of independent India; C. Rajagopalachari was the first Indian Governor-General.' },
+        { id: 2, cat: 'Geography', q: 'Kanwar Lake (Kabartal) wetland is situated in which district of Bihar?', options: ['Begusarai', 'Bhagalpur', 'Katihar', 'Supaul'], ans: 0, exp: 'Kanwar Lake Bird Sanctuary is located in Begusarai district.' }
+      ],
+      '66th': [
+        { id: 1, cat: 'History', q: 'Pietra dura (Parchin kari) is related to which of the following?', options: ['Carving floral designs by inlaying semi-precious stones into walls', 'Building slanting walls in minarets', 'Using arches in structures', 'Using marble in buildings', 'None of the above/More than one of the above'], ans: 0, exp: 'Pietra dura involves inlaying semi-precious stones into marble/walls to form floral and geometric patterns.' },
+        { id: 2, cat: 'History', q: 'By whom was the dual government system introduced in Bengal?', options: ['Warren Hastings', 'William Bentinck', 'Robert Clive', 'Lord Curzon', 'None of the above/More than one of the above'], ans: 2, exp: 'Robert Clive introduced dual government in Bengal in 1765 following the Treaty of Allahabad.' },
+        { id: 3, cat: 'Science', q: 'Milk is a poor source of which nutrient?', options: ['Calcium', 'Protein', 'Vitamin C', 'Carbohydrate', 'None of the above/More than one of the above'], ans: 2, exp: 'Milk contains negligible Vitamin C.' }
+      ],
+      '65th': [
+        { id: 1, cat: 'Polity', q: 'Which of the following was constituted under the Panchayati Raj system?', options: ['Khap Panchayat', 'Caste Panchayat', 'Gram Panchayat', 'Jan Panchayat', 'None of the above/More than one of the above'], ans: 2, exp: 'Gram Panchayat is a statutory local self-government body under the Panchayati Raj system.' },
+        { id: 2, cat: 'History', q: 'Who was the first Satyagrahi of the Individual Satyagraha Movement?', options: ['Sarojini Naidu', 'C. Rajagopalachari', 'Vinoba Bhave', 'Subhash Chandra Bose', 'None of the above/More than one of the above'], ans: 2, exp: 'Acharya Vinoba Bhave was chosen as the first Individual Satyagrahi in October 1940.' },
+        { id: 3, cat: 'Geography', q: 'Which district of Bihar recorded the highest sex ratio in Census 2011?', options: ['Siwan', 'Gopalganj', 'Saran', 'Kishanganj', 'None of the above/More than one of the above'], ans: 1, exp: 'Gopalganj recorded Bihar’s highest sex ratio (1,021) in the 2011 Census.' }
+      ],
+      '64th': [
+        { id: 1, cat: 'History', q: 'Who formed the Bihar Provincial Kisan Sabha?', options: ['Swami Sahajanand Saraswati', 'Ram Sundar Singh', 'Ganga Sharan Sinha', 'Ramanand Mishra', 'None of the above/More than one of the above'], ans: 0, exp: 'Swami Sahajanand Saraswati founded the Bihar Provincial Kisan Sabha in 1929.' },
+        { id: 2, cat: 'Economy', q: 'Who determines the minimum support price (MSP) recommendations in India?', options: ['CACP', 'Agriculture Ministry', 'Finance Commission', 'NABARD', 'None of the above/More than one of the above'], ans: 0, exp: 'The Commission for Agricultural Costs and Prices (CACP) recommends MSPs.' },
+        { id: 3, cat: 'Science', q: 'What is the molecular formula of glucose?', options: ['C6H22O11', 'C6H10O5', 'C6H12O6', 'C6H6O6', 'None of the above/More than one of the above'], ans: 2, exp: 'Glucose has the molecular formula C6H12O6.' }
+      ],
+      '63rd': [
+        { id: 1, cat: 'History', q: 'Who was the founder of the Servants of India Society?', options: ['Gopal Krishna Gokhale', 'Bal Gangadhar Tilak', 'M. G. Ranade', 'Dadabhai Naoroji'], ans: 0, exp: 'Gopal Krishna Gokhale founded the Servants of India Society in 1905.' },
+        { id: 2, cat: 'Geography', q: 'Which state is the largest producer of uranium in India?', options: ['Jharkhand', 'Andhra Pradesh', 'Rajasthan', 'Karnataka'], ans: 1, exp: 'Andhra Pradesh (Tummalapalle belt) holds major reserves/production share in recent assessments.' }
+      ],
+      '60-62nd': [
+        { id: 1, cat: 'Polity', q: 'Which Constitutional Amendment lowered the voting age from 21 to 18 years?', options: ['42nd Amendment', '44th Amendment', '61st Amendment', '73rd Amendment'], ans: 2, exp: 'The 61st Constitutional Amendment Act, 1988 reduced the voting age to 18.' },
+        { id: 2, cat: 'Science', q: 'Which gas is primarily responsible for the greenhouse effect?', options: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Argon'], ans: 2, exp: 'Carbon dioxide is a principal anthropogenic greenhouse gas.' }
+      ]
     };
 
-    let activeExamKey = '71st';
-    let currentPYQCategory = 'All';
-    let currentQuizCategory = 'All';
+    // App State
+    const state = {
+      activePaper: null,
+      allQuestions: [],
+      activeCategory: 'All',
+      filteredIndices: [], // Indices into allQuestions
+      currentPos: 0,       // Position inside filteredIndices
+      answers: {},         // { [globalIdx]: selectedOptIdx }
+      reviewFlags: new Set(),
+      instantCheck: false,
+      lastDirection: 'next',
+      paletteFilter: 'all',
+      reviewFilter: 'all',
+      bestScores: JSON.parse(localStorage.getItem('bpsc_best_scores') || '{}'),
+      paperStatus: {}
+    };
 
-    let quizList = [];
-    let currentQuizIndex = 0;
-    let userAnswers = {};
+    // DOM References
+    const $ = id => document.getElementById(id);
+    const viewHome = $('view-home');
+    const viewTest = $('view-test');
+    const viewResult = $('view-result');
+    const papersGrid = $('papers-grid');
+    const categoryChipsEl = $('category-chips');
+    const qContainer = $('question-container');
+    const optionsList = $('options-list');
+    const instantFeedback = $('instant-feedback');
+    const paletteOverlay = $('palette-overlay');
+    const paletteGrid = $('palette-grid');
+    const answerKeyOverlay = $('answer-key-overlay');
+    const answerKeyList = $('answer-key-list');
+    const modalOverlay = $('modal-overlay');
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    let modalConfirmCallback = null;
 
-    function normalizeAnswerIndex(item) {
-      const raw = item.ans ?? item.answer;
-      if (typeof raw === 'number') return raw;
-      if (typeof raw === 'string') {
-        const upper = raw.trim().toUpperCase();
-        if (['A', 'B', 'C', 'D', 'E'].includes(upper)) return upper.charCodeAt(0) - 65;
-        const parsed = Number(upper);
-        if (!Number.isNaN(parsed)) return parsed;
-        if (Array.isArray(item.options)) {
-          return item.options.findIndex(o => String(o).trim().toLowerCase() === raw.trim().toLowerCase());
-        }
+    // Theme Handling
+    function initTheme() {
+      const saved = localStorage.getItem('bpsc_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
       }
-      return -1;
+    }
+    $('btn-theme-home').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('bpsc_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // View Switcher
+    function showView(name) {
+      viewHome.classList.toggle('hidden', name !== 'home');
+      viewTest.classList.toggle('hidden', name !== 'test');
+      viewResult.classList.toggle('hidden', name !== 'result');
+      if (name === 'home') renderHomeCards();
+      window.scrollTo(0, 0);
     }
 
-    function matchesCategory(item, category) {
-      if (category === 'All') return true;
-      const cat = (item.cat || item.category || '').toString().toLowerCase();
-      if (category === 'Reasoning') return cat.includes('reasoning') || cat.includes('math');
-      return cat === category.toLowerCase();
-    }
+    // Render Home Hub Exam Cards
+    function renderHomeCards() {
+      papersGrid.innerHTML = '';
+      const scores = Object.values(state.bestScores).filter(v => typeof v === 'number');
+      $('hub-best-score').textContent = scores.length ? `${Math.max(...scores)}%` : '—';
 
-    function showSection(sectionId, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(sectionId);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
+      PAPER_CONFIG.forEach(paper => {
+        const best = state.bestScores[paper.id];
+        const status = state.paperStatus[paper.id];
+        const badgeText = status === 'loaded' ? `${paper.countLabel} • JSON` : paper.countLabel;
+        const bestBadge = best !== undefined
+          ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Best: ${best}%</span>`
+          : `<span class="text-[11px] font-medium text-slate-400">Not attempted</span>`;
 
-    function showNote(noteId, btn) {
-      document.querySelectorAll('.note-pane').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById('note-' + noteId);
-      if (target) target.classList.add('active');
-      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function renderScheduleRows() {
-      const listEl = document.getElementById('pyq-schedule-list');
-      listEl.innerHTML = PYQ_ORDER.map(key => {
-        const entry = PYQ_SCHEDULE[key];
-        const fileName = entry.file.replace('./', '');
-        const isActive = key === activeExamKey;
-
-        let pillClass = 'status-scheduled';
-        let pillText = 'Loading';
-        let rowClass = 'pyq-row scheduled';
-        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Fetching...`;
-        let disabledAttr = 'disabled';
-
-        if (entry.enabled && entry.loaded) {
-          pillClass = 'status-ready';
-          pillText = `Ready (${entry.questions.length} Qs)`;
-          rowClass = `pyq-row${isActive ? ' active-exam' : ''}`;
-          metaText = `Source: <code>${escapeHtml(fileName)}</code> • ${entry.questions.length} Questions Loaded`;
-          disabledAttr = '';
-        } else if (entry.enabled && entry.error) {
-          pillClass = 'status-error';
-          pillText = 'Unavailable';
-          rowClass = 'pyq-row error';
-          metaText = `Source: <code>${escapeHtml(fileName)}</code> • ${escapeHtml(entry.error)}`;
-        }
-
-        return `
-          <div class="${rowClass}" id="row-${key}">
-            <div class="pyq-meta">
-              <h3>${escapeHtml(entry.label)} <span class="status-pill ${pillClass}">${pillText}</span></h3>
-              <p class="muted">${metaText}</p>
+        const card = document.createElement('div');
+        card.className = 'group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-9 h-11 px-2.5 rounded-2xl bg-gradient-to-br ${paper.accent} text-white flex items-center justify-center font-extrabold text-xs shadow-sm">
+                ${paper.badge}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shrink-0">
+                ${badgeText}
+              </span>
             </div>
-            <div class="pyq-actions">
-              <button class="btn-primary" onclick="openPYQQuiz('${key}')" ${disabledAttr}>Interactive Quiz</button>
-              <button class="btn-secondary" onclick="toggleKeyView('${key}')" ${disabledAttr}>Answer Key</button>
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition leading-snug">${paper.title}</h4>
+              <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 truncate" title="${paper.file}">${paper.file}</p>
+            </div>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              ${bestBadge}
+              <span class="text-[10px] font-semibold text-slate-400">${paper.subtitle}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="start" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition flex items-center justify-center gap-1">
+                <span>Start Mock</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+              </button>
+              <button type="button" data-action="key" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
+                Answer Key
+              </button>
             </div>
           </div>
         `;
-      }).join('');
-    }
-
-    function openPYQQuiz(examKey) {
-      const entry = PYQ_SCHEDULE[examKey];
-      if (!entry || !entry.enabled || !entry.loaded) return;
-      activeExamKey = examKey;
-      renderScheduleRows();
-      showSection('pyq', document.getElementById('nav-pyq'));
-      document.getElementById('active-quiz-title').textContent = `${entry.label} — Full Interactive Quiz`;
-      document.getElementById('pyq-quiz-panel').style.display = 'block';
-      startQuizCategory('All', document.querySelector('#quiz-filters button'));
-      renderPYQs();
-    }
-
-    function toggleKeyView(examKey) {
-      const entry = PYQ_SCHEDULE[examKey];
-      if (!entry || !entry.enabled || !entry.loaded) return;
-      const wasSame = activeExamKey === examKey;
-      activeExamKey = examKey;
-      renderScheduleRows();
-      showSection('pyq', document.getElementById('nav-pyq'));
-      const keyPanel = document.getElementById('pyq-key-panel');
-      keyPanel.style.display = !wasSame ? 'block' : (keyPanel.style.display === 'none' ? 'block' : 'none');
-      document.getElementById('active-key-title').textContent = `${entry.label} — Answer Key Reference`;
-      renderPYQs();
-    }
-
-    function filterPYQ(category, btn) {
-      currentPYQCategory = category;
-      document.querySelectorAll('#pyq-filters button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderPYQs();
-    }
-
-    function renderPYQs() {
-      const container = document.getElementById('pyq-list');
-      const questions = PYQ_SCHEDULE[activeExamKey]?.questions || [];
-      const query = (document.getElementById('pyq-search').value || '').trim().toLowerCase();
-
-      if (!questions.length) {
-        container.innerHTML = '<p class="muted">No questions loaded for this exam.</p>';
-        return;
-      }
-
-      const filtered = questions.filter(item => {
-        const qText = (item.q || item.question || '').toString().toLowerCase();
-        const expText = (item.exp || item.explanation || '').toString().toLowerCase();
-        const optsText = Array.isArray(item.options) ? item.options.join(' ').toLowerCase() : '';
-        return matchesCategory(item, currentPYQCategory) && (!query || qText.includes(query) || expText.includes(query) || optsText.includes(query));
+        card.querySelector('[data-action="start"]').addEventListener('click', () => startPaper(paper));
+        card.querySelector('[data-action="key"]').addEventListener('click', () => openAnswerKey(paper));
+        papersGrid.appendChild(card);
       });
+    }
 
-      if (!filtered.length) {
-        container.innerHTML = '<p class="muted">No matching questions found.</p>';
-        return;
-      }
+    // Slide-Up Answer Key Sheet
+    async function openAnswerKey(paper) {
+      $('answer-key-title').textContent = `${paper.shortTitle} — Answer Key`;
+      $('answer-key-subtitle').textContent = `Source: ${paper.file}`;
+      answerKeyList.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400">Loading answer key...</div>`;
+      answerKeyOverlay.classList.remove('hidden');
 
-      container.innerHTML = filtered.map((item, idx) => {
-        const id = item.id ?? (idx + 1);
-        const cat = item.cat || item.category || 'General';
-        const q = item.q || item.question || '';
-        const options = Array.isArray(item.options) ? item.options : [];
-        const ansIdx = normalizeAnswerIndex(item);
-        const exp = item.exp || item.explanation || '';
-        const optHtml = options.map((opt, i) => `<li>${String.fromCharCode(65 + i)}) ${escapeHtml(opt)}</li>`).join('');
-        const ansLabel = (ansIdx >= 0 && options[ansIdx] !== undefined)
-          ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx])}`
-          : escapeHtml(item.ans ?? item.answer ?? 'N/A');
+      const questions = await loadPaperData(paper);
+      answerKeyList.innerHTML = '';
 
-        return `
-          <div class="pyq-item">
-            <span class="badge">${escapeHtml(cat)}</span>
-            <h3>Q${escapeHtml(id)}. ${escapeHtml(q)}</h3>
-            <ul class="clean-list" style="margin-top:0.35rem;">${optHtml}</ul>
-            <div class="ans-box"><strong>Answer:</strong> ${ansLabel}${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}</div>
+      questions.forEach((q, idx) => {
+        const ansLetter = LETTERS[q.ans] || 'A';
+        const ansText = q.options && q.options[q.ans] ? q.options[q.ans] : '';
+        const item = document.createElement('div');
+        item.className = 'rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5';
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">Q${q.id || idx + 1} • ${normalizeCat(q.cat)}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Ans: ${ansLetter}</span>
           </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">${q.q}</p>
+          <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">${ansLetter}) ${ansText}</p>
+          ${q.exp ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${q.exp}</p>` : ''}
         `;
-      }).join('');
-    }
-
-    function startQuizCategory(category, btn) {
-      currentQuizCategory = category;
-      if (btn) {
-        document.querySelectorAll('#quiz-filters button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
-      const sourceQuestions = PYQ_SCHEDULE[activeExamKey]?.questions || [];
-      quizList = sourceQuestions.filter(item => matchesCategory(item, category));
-      currentQuizIndex = 0;
-      userAnswers = {};
-      document.getElementById('quiz-container').style.display = 'block';
-      document.getElementById('quiz-result').style.display = 'none';
-      renderQuizQuestion();
-    }
-
-    function getCurrentScore() {
-      let score = 0, attempted = 0;
-      quizList.forEach((item, idx) => {
-        if (userAnswers[idx] !== undefined) {
-          attempted++;
-          if (userAnswers[idx] === normalizeAnswerIndex(item)) score++;
-        }
+        answerKeyList.appendChild(item);
       });
-      return { score, attempted };
     }
 
-    function renderNavigator() {
-      document.getElementById('quiz-navigator').innerHTML = quizList.map((item, idx) => {
-        const chosen = userAnswers[idx];
-        const ansIdx = normalizeAnswerIndex(item);
-        let cls = 'q-dot';
-        if (idx === currentQuizIndex) cls += ' current';
-        if (chosen !== undefined) cls += chosen === ansIdx ? ' correct' : ' wrong';
-        return `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
-      }).join('');
+    function closeAnswerKey() {
+      answerKeyOverlay.classList.add('hidden');
+    }
+    $('btn-close-answer-key').addEventListener('click', closeAnswerKey);
+    $('answer-key-backdrop').addEventListener('click', closeAnswerKey);
+
+    function normalizeCat(cat) {
+      if (!cat) return 'General Studies';
+      const c = String(cat).toLowerCase();
+      if (c.includes('math') || c.includes('reason')) return 'Reasoning & Math';
+      if (c.includes('current')) return 'Current Affairs';
+      if (c.includes('hist')) return 'History';
+      if (c.includes('geo')) return 'Geography';
+      if (c.includes('polit') || c.includes('const')) return 'Polity';
+      if (c.includes('econ')) return 'Economy';
+      if (c.includes('sci') || c.includes('bio') || c.includes('phys') || c.includes('chem')) return 'Science';
+      return cat;
     }
 
-    function jumpToQuestion(idx) { currentQuizIndex = idx; renderQuizQuestion(); }
-
-    function renderQuizQuestion() {
-      const progressEl = document.getElementById('quiz-progress');
-      const scorePill = document.getElementById('quiz-score-pill');
-      const progressFill = document.getElementById('quiz-progress-fill');
-      const badgeEl = document.getElementById('quiz-cat-badge');
-      const questionEl = document.getElementById('quiz-question');
-      const optionsEl = document.getElementById('quiz-options');
-      const feedbackEl = document.getElementById('quiz-feedback');
-      const expEl = document.getElementById('quiz-exp');
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-
-      if (!quizList.length) {
-        progressEl.textContent = '0 questions';
-        scorePill.textContent = 'Score: 0 / 0';
-        progressFill.style.width = '0%';
-        badgeEl.textContent = currentQuizCategory;
-        questionEl.textContent = 'No questions found for this category.';
-        optionsEl.innerHTML = '';
-        feedbackEl.textContent = '';
-        expEl.textContent = '';
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        document.getElementById('quiz-navigator').innerHTML = '';
-        return;
+    async function loadPaperData(paper) {
+      try {
+        const res = await fetch(paper.file, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            state.paperStatus[paper.id] = 'loaded';
+            return data;
+          }
+        }
+      } catch (_) {
+        // Fallback to embedded sample questions in sandboxed/offline preview
       }
-
-      const item = quizList[currentQuizIndex];
-      const q = item.q || item.question || '';
-      const cat = item.cat || item.category || 'General';
-      const options = Array.isArray(item.options) ? item.options : [];
-      const ansIdx = normalizeAnswerIndex(item);
-      const exp = item.exp || item.explanation || '';
-      const chosen = userAnswers[currentQuizIndex];
-      const { score, attempted } = getCurrentScore();
-
-      progressEl.textContent = `Question ${currentQuizIndex + 1} of ${quizList.length} (Attempted: ${attempted})`;
-      scorePill.textContent = `Score: ${score} / ${quizList.length}`;
-      progressFill.style.width = `${((currentQuizIndex + 1) / quizList.length) * 100}%`;
-      badgeEl.textContent = cat;
-      questionEl.textContent = `Q${item.id ?? (currentQuizIndex + 1)}. ${q}`;
-      optionsEl.innerHTML = '';
-      feedbackEl.textContent = '';
-      expEl.textContent = '';
-
-      options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-option';
-        btn.textContent = `${String.fromCharCode(65 + i)}) ${opt}`;
-        if (chosen !== undefined) {
-          btn.disabled = true;
-          if (i === ansIdx) btn.classList.add('correct');
-          else if (i === chosen && chosen !== ansIdx) btn.classList.add('wrong');
-        } else {
-          btn.onclick = () => selectOption(i);
-        }
-        optionsEl.appendChild(btn);
-      });
-
-      if (chosen !== undefined) {
-        if (chosen === ansIdx) {
-          feedbackEl.textContent = 'Correct!';
-          feedbackEl.style.color = 'var(--ok)';
-        } else {
-          feedbackEl.textContent = `Incorrect. Correct answer: ${ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}` : 'N/A'}`;
-          feedbackEl.style.color = 'var(--err)';
-        }
-        expEl.textContent = exp ? `Explanation: ${exp}` : '';
-      }
-
-      prevBtn.disabled = currentQuizIndex === 0;
-      nextBtn.disabled = false;
-      nextBtn.textContent = currentQuizIndex === quizList.length - 1 ? 'Finish Quiz' : 'Next Question';
-      renderNavigator();
+      state.paperStatus[paper.id] = 'sample';
+      return SAMPLE_QUESTIONS[paper.id] || SAMPLE_QUESTIONS['71st'];
     }
 
-    function selectOption(i) { if (userAnswers[currentQuizIndex] === undefined) { userAnswers[currentQuizIndex] = i; renderQuizQuestion(); } }
-    function prevQuestion() { if (currentQuizIndex > 0) { currentQuizIndex--; renderQuizQuestion(); } }
-    function nextQuestion() { if (currentQuizIndex < quizList.length - 1) { currentQuizIndex++; renderQuizQuestion(); } else { showQuizResult(); } }
+    async function startPaper(paper) {
+      if (!paper) return;
+      state.activePaper = paper;
+      state.answers = {};
+      state.reviewFlags = new Set();
+      state.instantCheck = false;
+      state.lastDirection = 'next';
+      updateInstantCheckUI();
 
-    function showQuizResult() {
-      if (!quizList.length) return;
-      const { score, attempted } = getCurrentScore();
-      const pct = Math.round((score / quizList.length) * 100);
-      document.getElementById('quiz-container').style.display = 'none';
-      document.getElementById('quiz-result').style.display = 'block';
-      document.getElementById('score-text').textContent = `Score: ${score} / ${quizList.length} (${pct}%) • Attempted: ${attempted} / ${quizList.length}`;
-      document.getElementById('quiz-review-list').innerHTML = quizList.map((item, idx) => {
-        const q = item.q || item.question || '';
-        const options = Array.isArray(item.options) ? item.options : [];
-        const ansIdx = normalizeAnswerIndex(item);
-        const chosen = userAnswers[idx];
-        const exp = item.exp || item.explanation || '';
-        const chosenText = chosen === undefined ? 'Not Attempted' : `${String.fromCharCode(65 + chosen)}) ${escapeHtml(options[chosen] ?? '')}`;
-        const correctText = ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx] ?? '')}` : 'N/A';
-        return `<div class="review-item"><strong>Q${idx + 1}. ${escapeHtml(q)}</strong><div class="muted">Your answer: ${chosenText}</div><div class="ans-box"><strong>Correct:</strong> ${correctText}${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}</div></div>`;
-      }).join('');
+      $('test-paper-title').textContent = paper.shortTitle;
+      $('q-text').textContent = 'Loading questions...';
+      optionsList.innerHTML = '';
+      instantFeedback.classList.add('hidden');
+      showView('test');
+
+      state.allQuestions = await loadPaperData(paper);
+      applyCategoryFilter('All', true);
     }
 
-    function backToQuizQuestions() { document.getElementById('quiz-result').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block'; renderQuizQuestion(); }
-    function restartQuiz() { currentQuizIndex = 0; userAnswers = {}; document.getElementById('quiz-result').style.display = 'none'; document.getElementById('quiz-container').style.display = 'block'; renderQuizQuestion(); }
-
-    async function loadScheduledPYQs() {
-      const errBox = document.getElementById('quiz-error');
-      const summaryEl = document.getElementById('pyq-summary');
-      renderScheduleRows();
-
-      await Promise.allSettled(PYQ_ORDER.map(async key => {
-        const entry = PYQ_SCHEDULE[key];
-        if (!entry.enabled) return;
-        try {
-          const response = await fetch(entry.file, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const data = await response.json();
-          const list = Array.isArray(data) ? data : (data.questions || []);
-          entry.questions = list;
-          entry.loaded = list.length > 0;
-          entry.error = list.length ? '' : 'Empty JSON array';
-        } catch (err) {
-          entry.loaded = false;
-          entry.error = err.message || 'Fetch failed';
-        }
-      }));
-
-      const loadedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && PYQ_SCHEDULE[k].loaded);
-      const failedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && !PYQ_SCHEDULE[k].loaded);
-      const totalQuestions = loadedKeys.reduce((sum, k) => sum + PYQ_SCHEDULE[k].questions.length, 0);
-
-      document.getElementById('kpi-datasets').textContent = `${loadedKeys.length}/${PYQ_ORDER.length}`;
-      document.getElementById('kpi-questions').textContent = `${totalQuestions}+`;
-      summaryEl.textContent = `${loadedKeys.length} of ${PYQ_ORDER.length} datasets live • ${totalQuestions} total questions.`;
-
-      if (!PYQ_SCHEDULE[activeExamKey]?.loaded && loadedKeys.length > 0) activeExamKey = loadedKeys[0];
-      renderScheduleRows();
-
-      errBox.innerHTML = failedKeys.length
-        ? `<div class="error-box"><strong>Could not load files:</strong> ${escapeHtml(failedKeys.map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`).join(', '))}</div>`
-        : '';
-
-      const activeEntry = PYQ_SCHEDULE[activeExamKey];
-      if (activeEntry && activeEntry.loaded) {
-        document.getElementById('active-quiz-title').textContent = `${activeEntry.label} — Full Interactive Quiz`;
-        document.getElementById('active-key-title').textContent = `${activeEntry.label} — Answer Key Reference`;
-        startQuizCategory('All', document.querySelector('#quiz-filters button'));
-        renderPYQs();
+    function applyCategoryFilter(cat, rerenderChips = true) {
+      state.activeCategory = cat;
+      if (cat === 'All') {
+        state.filteredIndices = state.allQuestions.map((_, i) => i);
       } else {
-        document.getElementById('quiz-progress').textContent = 'Quiz unavailable until JSON loads.';
+        state.filteredIndices = state.allQuestions
+          .map((q, i) => ({ cat: normalizeCat(q.cat), i }))
+          .filter(item => item.cat === cat)
+          .map(item => item.i);
       }
+      if (state.filteredIndices.length === 0) {
+        state.filteredIndices = state.allQuestions.map((_, i) => i);
+        state.activeCategory = 'All';
+      }
+      state.currentPos = 0;
+      if (rerenderChips) renderCategoryChips();
+      renderQuestion();
     }
 
-    loadScheduledPYQs();
+    function renderCategoryChips() {
+      categoryChipsEl.innerHTML = '';
+      CATEGORY_CHIPS.forEach(cat => {
+        const count = cat === 'All'
+          ? state.allQuestions.length
+          : state.allQuestions.filter(q => normalizeCat(q.cat) === cat).length;
+        if (cat !== 'All' && count === 0) return;
+
+        const isActive = state.activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 border transition active:scale-95 ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+        }`;
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener('click', () => applyCategoryFilter(cat));
+        categoryChipsEl.appendChild(btn);
+      });
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      const globalIdx = state.filteredIndices[state.currentPos];
+      const q = state.allQuestions[globalIdx];
+      const totalAll = state.allQuestions.length;
+      const totalFiltered = state.filteredIndices.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const userAns = state.answers[globalIdx];
+      const isMarked = state.reviewFlags.has(globalIdx);
+
+      // Update header & progress bar
+      $('test-q-counter').textContent = `${globalIdx + 1}/${totalAll}`;
+      $('test-progress-bar').style.width = `${(answeredCount / totalAll) * 100}%`;
+
+      // Animate container
+      qContainer.classList.remove('anim-slide-next', 'anim-slide-prev');
+      void qContainer.offsetWidth;
+      qContainer.classList.add(state.lastDirection === 'prev' ? 'anim-slide-prev' : 'anim-slide-next');
+
+      $('q-cat-badge').textContent = normalizeCat(q.cat);
+      $('q-status-badge').textContent = isMarked ? 'Marked for review' : (userAns !== undefined ? 'Answered' : `Q${globalIdx + 1} of ${totalAll}`);
+      $('q-text').textContent = `Q${q.id || globalIdx + 1}. ${q.q}`;
+
+      // Render Options (supports 4 or 5 options cleanly)
+      optionsList.innerHTML = '';
+      q.options.forEach((opt, optIdx) => {
+        const isSelected = userAns === optIdx;
+        const showCheck = state.instantCheck && userAns !== undefined;
+        const isCorrect = optIdx === q.ans;
+
+        let cardStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100';
+        let letterStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+        if (showCheck) {
+          if (isCorrect) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100';
+            letterStyle = 'bg-emerald-500 text-white';
+          } else if (isSelected && !isCorrect) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
+            letterStyle = 'bg-rose-500 text-white';
+          }
+        } else if (isSelected) {
+          cardStyle = 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500 text-indigo-900 dark:text-indigo-100 ring-1 ring-indigo-500';
+          letterStyle = 'bg-indigo-600 text-white';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 active:scale-[0.985] transition-all ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${letterStyle}">${LETTERS[optIdx] || optIdx + 1}</span>
+          <span class="text-sm sm:text-[15px] font-medium leading-snug pt-0.5">${opt}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.answers[globalIdx] = optIdx;
+          renderQuestion();
+        });
+        optionsList.appendChild(btn);
+      });
+
+      // Instant Check Feedback Banner
+      if (state.instantCheck && userAns !== undefined) {
+        const isCorrect = userAns === q.ans;
+        instantFeedback.classList.remove('hidden');
+        instantFeedback.className = `rounded-2xl p-4 border text-sm leading-relaxed ${
+          isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
+            : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800'
+        }`;
+        $('instant-feedback-title').className = `font-extrabold mb-1 ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`;
+        $('instant-feedback-title').textContent = isCorrect ? 'Correct!' : `Incorrect • Answer: ${LETTERS[q.ans]}`;
+        $('instant-feedback-exp').textContent = q.exp || 'No explanation provided.';
+      } else {
+        instantFeedback.classList.add('hidden');
+      }
+
+      // Bottom bar states
+      $('btn-prev').disabled = state.currentPos === 0;
+      $('btn-next').textContent = state.currentPos === totalFiltered - 1 ? 'Submit' : 'Next';
+      $('btn-mark').textContent = isMarked ? 'Unmark' : 'Review';
+      $('btn-mark').className = isMarked
+        ? 'py-3 px-2 rounded-xl bg-amber-400 text-amber-950 border border-amber-400 font-bold text-xs active:scale-95 transition'
+        : 'py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition';
+    }
+
+    // Instant Check Toggle
+    function updateInstantCheckUI() {
+      const btn = $('btn-instant-check');
+      btn.className = state.instantCheck
+        ? 'px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-emerald-600 text-white border-emerald-600'
+        : 'px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+    }
+    $('btn-instant-check').addEventListener('click', () => {
+      state.instantCheck = !state.instantCheck;
+      updateInstantCheckUI();
+      renderQuestion();
+    });
+
+    // Bottom Navigation Actions
+    function goPrev() {
+      if (state.currentPos > 0) {
+        state.lastDirection = 'prev';
+        state.currentPos--;
+        renderQuestion();
+      }
+    }
+    function goNext() {
+      if (state.currentPos < state.filteredIndices.length - 1) {
+        state.lastDirection = 'next';
+        state.currentPos++;
+        renderQuestion();
+      } else {
+        openSubmitConfirm();
+      }
+    }
+    $('btn-prev').addEventListener('click', goPrev);
+    $('btn-next').addEventListener('click', goNext);
+    $('btn-mark').addEventListener('click', () => {
+      const globalIdx = state.filteredIndices[state.currentPos];
+      if (state.reviewFlags.has(globalIdx)) state.reviewFlags.delete(globalIdx);
+      else state.reviewFlags.add(globalIdx);
+      renderQuestion();
+    });
+    $('btn-clear').addEventListener('click', () => {
+      const globalIdx = state.filteredIndices[state.currentPos];
+      delete state.answers[globalIdx];
+      renderQuestion();
+    });
+    $('btn-back-hub').addEventListener('click', () => showView('home'));
+
+    // Touch Swipe Left/Right Navigation
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeArea = $('question-swipe-area');
+    swipeArea.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    swipeArea.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    // Bottom Sheet Question Palette
+    function updatePaletteFilterBtns() {
+      document.querySelectorAll('.palette-filter-btn').forEach(btn => {
+        const active = btn.dataset.paletteFilter === state.paletteFilter;
+        btn.className = active
+          ? 'palette-filter-btn px-3 py-1 rounded-lg bg-indigo-600 text-white shrink-0'
+          : 'palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0';
+      });
+    }
+    function renderPalette() {
+      const answeredCount = Object.keys(state.answers).length;
+      const markedCount = state.reviewFlags.size;
+      const currentGlobalIdx = state.filteredIndices[state.currentPos];
+      $('palette-summary').textContent = `${answeredCount} answered • ${markedCount} marked`;
+      paletteGrid.innerHTML = '';
+
+      state.allQuestions.forEach((_, idx) => {
+        const isAnswered = state.answers[idx] !== undefined;
+        const isMarked = state.reviewFlags.has(idx);
+        if (state.paletteFilter === 'answered' && !isAnswered) return;
+        if (state.paletteFilter === 'unanswered' && isAnswered) return;
+        if (state.paletteFilter === 'marked' && !isMarked) return;
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (idx === currentGlobalIdx) cls = 'bg-indigo-600 text-white ring-2 ring-indigo-300 dark:ring-indigo-500';
+        else if (isMarked) cls = 'bg-amber-400 text-amber-950';
+        else if (isAnswered) cls = 'bg-emerald-500 text-white';
+
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `aspect-square rounded-xl text-sm font-bold flex items-center justify-center active:scale-90 transition ${cls}`;
+        b.textContent = idx + 1;
+        b.addEventListener('click', () => {
+          state.activeCategory = 'All';
+          state.filteredIndices = state.allQuestions.map((_, i) => i);
+          state.lastDirection = idx >= currentGlobalIdx ? 'next' : 'prev';
+          state.currentPos = idx;
+          renderCategoryChips();
+          closePalette();
+          renderQuestion();
+        });
+        paletteGrid.appendChild(b);
+      });
+    }
+    function openPalette() {
+      state.paletteFilter = 'all';
+      updatePaletteFilterBtns();
+      renderPalette();
+      paletteOverlay.classList.remove('hidden');
+    }
+    function closePalette() {
+      paletteOverlay.classList.add('hidden');
+    }
+    $('btn-open-palette').addEventListener('click', openPalette);
+    $('btn-close-palette').addEventListener('click', closePalette);
+    $('palette-backdrop').addEventListener('click', closePalette);
+    document.querySelectorAll('.palette-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.paletteFilter = btn.dataset.paletteFilter;
+        updatePaletteFilterBtns();
+        renderPalette();
+      });
+    });
+
+    // Submit Confirmation Modal
+    function openSubmitConfirm() {
+      const total = state.allQuestions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      const marked = state.reviewFlags.size;
+
+      $('modal-title').textContent = 'Submit Practice Test?';
+      $('modal-message').textContent = `Answered: ${answered} • Unanswered: ${unanswered} • Marked for Review: ${marked}. Ready to view your score and explanations?`;
+      modalConfirmCallback = showResults;
+      modalOverlay.classList.remove('hidden');
+    }
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      modalConfirmCallback = null;
+    }
+    $('modal-cancel').addEventListener('click', closeModal);
+    $('modal-backdrop').addEventListener('click', closeModal);
+    $('modal-confirm').addEventListener('click', () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (cb) cb();
+    });
+
+    // Results & Review Page
+    function showResults() {
+      let correct = 0, wrong = 0, skipped = 0;
+      const catStats = {};
+
+      state.allQuestions.forEach((q, idx) => {
+        const cat = normalizeCat(q.cat);
+        if (!catStats[cat]) catStats[cat] = { total: 0, correct: 0 };
+        catStats[cat].total++;
+
+        const ans = state.answers[idx];
+        if (ans === undefined) skipped++;
+        else if (ans === q.ans) { correct++; catStats[cat].correct++; }
+        else wrong++;
+      });
+
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      // Save Best Score
+      const prevBest = state.bestScores[state.activePaper.id];
+      if (prevBest === undefined || accuracy > prevBest) {
+        state.bestScores[state.activePaper.id] = accuracy;
+        localStorage.setItem('bpsc_best_scores', JSON.stringify(state.bestScores));
+      }
+
+      $('res-paper-title').textContent = state.activePaper.title;
+      $('res-accuracy').textContent = `${accuracy}%`;
+      $('res-correct').textContent = correct;
+      $('res-wrong').textContent = wrong;
+      $('res-skipped').textContent = skipped;
+
+      const circumference = 263.89;
+      $('accuracy-ring').style.strokeDashoffset = circumference - (accuracy / 100) * circumference;
+
+      // Category breakdown bars
+      const breakdownEl = $('category-breakdown');
+      breakdownEl.innerHTML = '';
+      Object.entries(catStats).forEach(([cat, s]) => {
+        const pct = Math.round((s.correct / s.total) * 100);
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        row.innerHTML = `
+          <div class="flex justify-between text-xs font-semibold">
+            <span>${cat}</span>
+            <span class="text-slate-500 dark:text-slate-400">${s.correct}/${s.total} (${pct}%)</span>
+          </div>
+          <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-indigo-600 transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      state.reviewFilter = 'all';
+      updateReviewFilterBtns();
+      renderReviewList();
+      showView('result');
+    }
+
+    function updateReviewFilterBtns() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.dataset.reviewFilter === state.reviewFilter;
+        btn.className = active
+          ? 'review-filter-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white'
+          : 'review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      });
+    }
+
+    function renderReviewList() {
+      const listEl = $('review-list');
+      listEl.innerHTML = '';
+
+      const items = state.allQuestions.map((q, idx) => ({ q, idx, userAns: state.answers[idx] })).filter(item => {
+        if (state.reviewFilter === 'correct') return item.userAns !== undefined && item.userAns === item.q.ans;
+        if (state.reviewFilter === 'wrong') return item.userAns !== undefined && item.userAns !== item.q.ans;
+        if (state.reviewFilter === 'skipped') return item.userAns === undefined;
+        if (state.reviewFilter === 'marked') return state.reviewFlags.has(item.idx);
+        return true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">No questions match this filter.</div>`;
+        return;
+      }
+
+      items.forEach(({ q, idx, userAns }) => {
+        const isSkipped = userAns === undefined;
+        const isCorrect = !isSkipped && userAns === q.ans;
+        const badge = isSkipped
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Skipped</span>'
+          : isCorrect
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Correct</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Wrong</span>';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Q${q.id || idx + 1} • ${normalizeCat(q.cat)}</span>
+            ${badge}
+          </div>
+          <p class="text-sm font-semibold leading-snug">${q.q}</p>
+          <div class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
+            <div><span class="font-bold text-emerald-600 dark:text-emerald-400">Correct:</span> ${LETTERS[q.ans]}) ${q.options[q.ans]}</div>
+            ${!isSkipped && !isCorrect ? `<div><span class="font-bold text-rose-600 dark:text-rose-400">Your Answer:</span> ${LETTERS[userAns]}) ${q.options[userAns]}</div>` : ''}
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl leading-relaxed">${q.exp || ''}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.reviewFilter;
+        updateReviewFilterBtns();
+        renderReviewList();
+      });
+    });
+
+    $('btn-result-home').addEventListener('click', () => showView('home'));
+    $('btn-retry-paper').addEventListener('click', () => startPaper(state.activePaper));
+
+    // Init
+    initTheme();
+    renderHomeCards();
   </script>
 </body>
 </html>
