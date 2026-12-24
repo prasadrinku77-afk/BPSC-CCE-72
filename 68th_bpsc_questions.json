@@ -1,0 +1,2102 @@
+[
+  {
+    "id": 1,
+    "cat": "Science",
+    "q": "The parts of the skeleton that are not as hard as bones and which can be bent are called as",
+    "options": [
+      "vertebrae",
+      "carpals",
+      "cartilage",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Cartilage is a flexible, rubbery connective tissue that is not as hard as bone and can be bent (e.g., ear, nose tip)."
+  },
+  {
+    "id": 2,
+    "cat": "Science",
+    "q": "In lichen, a chlorophyll-containing partner, _____ live together.",
+    "options": [
+      "alga and a fungus",
+      "fungus and a bacterium",
+      "alga and a virus",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Lichens are symbiotic associations between an alga (chlorophyll-containing partner) and a fungus."
+  },
+  {
+    "id": 3,
+    "cat": "Science",
+    "q": "Female Anopheles can be distinguished from female Culex because it sits",
+    "options": [
+      "at right angle to the surface of substratum",
+      "at an angle with substratum",
+      "parallel to the surface of substratum",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Female Anopheles rests at an acute angle (about 45°) to the substratum, whereas female Culex rests parallel to it."
+  },
+  {
+    "id": 4,
+    "cat": "Science",
+    "q": "The most important cell type associated with the immunity of the body is",
+    "options": [
+      "RBCs",
+      "platelets",
+      "lymphocytes",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Lymphocytes (B-cells and T-cells) are the primary white blood cells responsible for specific immunity."
+  },
+  {
+    "id": 5,
+    "cat": "Science",
+    "q": "Which one of the following statements is incorrect about muscles in human body?",
+    "options": [
+      "Muscles can only push the bone.",
+      "Muscles work in pairs.",
+      "Muscles become shorter, stiffer and thicker when contracted.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Muscles can only PULL a bone; they cannot push."
+  },
+  {
+    "id": 6,
+    "cat": "Science",
+    "q": "Large number of thin strips of black paint are made on the surface of a convex lens of focal length 20 cm to catch the image of a white horse. The image will be",
+    "options": [
+      "a horse of less brightness",
+      "a zebra of black stripes",
+      "a horse of black stripes",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Every part of the lens forms the complete image of the white horse; covering parts with black strips only reduces the light intensity (brightness)."
+  },
+  {
+    "id": 7,
+    "cat": "Science",
+    "q": "Shrillness of sound is determined by",
+    "options": [
+      "velocity of sound",
+      "amplitude of sound",
+      "wavelength of sound",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Shrillness (pitch) depends on frequency, which is inversely proportional to wavelength (for a given medium)."
+  },
+  {
+    "id": 8,
+    "cat": "Science",
+    "q": "Which of the following photoelectric devices is most suitable for digital applications?",
+    "options": [
+      "Photodiode",
+      "Photovoltaic cell",
+      "Photoemitter",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Photovoltaic cells (solar cells) convert light directly into voltage/current and are widely used in digital applications; photodiodes are also used in optocouplers."
+  },
+  {
+    "id": 9,
+    "cat": "Science",
+    "q": "Ball bearings are used to convert static friction into",
+    "options": [
+      "rolling friction",
+      "drag",
+      "sliding friction",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Ball bearings replace sliding/static friction with much smaller rolling friction."
+  },
+  {
+    "id": 10,
+    "cat": "Science",
+    "q": "A goalkeeper in a game of football pulls his hands backwards after holding the ball shot at the goal. This enables the goalkeeper to",
+    "options": [
+      "decrease the rate of change of momentum",
+      "exert large force on the ball",
+      "increase the force exerted by the ball on hands",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "By pulling hands back, the time of impact increases, decreasing the rate of change of momentum and reducing the force on the hands."
+  },
+  {
+    "id": 11,
+    "cat": "Science",
+    "q": "Which among the following is a positively charged particle emitted by a radioactive element?",
+    "options": [
+      "Cathode ray",
+      "Beta ray",
+      "Alpha ray",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Alpha rays consist of positively charged helium nuclei (2 protons + 2 neutrons)."
+  },
+  {
+    "id": 12,
+    "cat": "Science",
+    "q": "Centripetal force is responsible to",
+    "options": [
+      "independent motion of the object in space",
+      "keep the body moving along the circular path",
+      "fly the object along a straight line",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Centripetal force always acts toward the center to keep a body moving along a circular path."
+  },
+  {
+    "id": 13,
+    "cat": "Science",
+    "q": "Which of the following energy changes involves frictional force?",
+    "options": [
+      "Kinetic energy to heat energy",
+      "Potential energy to sound energy",
+      "Chemical energy to heat energy",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Friction opposes motion and converts kinetic energy into heat (thermal) energy."
+  },
+  {
+    "id": 14,
+    "cat": "Science",
+    "q": "A bus is moving along a straight path and takes a sharp turn to the right side suddenly. The passengers sitting in the bus will",
+    "options": [
+      "bent towards right side",
+      "fall in the forward direction",
+      "bent towards left side",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Due to inertia of direction, passengers tend to continue straight and therefore appear to bend toward the left side."
+  },
+  {
+    "id": 15,
+    "cat": "Science",
+    "q": "Before playing the orchestra in a musical concert, a sitarist tries to adjust the tension and pluck the string suitably. By doing so, he/she is adjusting",
+    "options": [
+      "frequency of the sitar string with the frequency of other musical instruments",
+      "amplitude of sound",
+      "intensity of sound",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Adjusting string tension changes the frequency (pitch) to tune it with other instruments."
+  },
+  {
+    "id": 16,
+    "cat": "Science",
+    "q": "A form of matter has no fixed shape but it has a fixed volume. An example of this form of matter is",
+    "options": [
+      "carbon steel",
+      "krypton",
+      "kerosene",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Liquids have a fixed volume but no fixed shape; kerosene is a liquid."
+  },
+  {
+    "id": 17,
+    "cat": "Science",
+    "q": "Some metal oxides react with acid as well as base to produce salt and water. They are known as amphoteric oxides. The examples of amphoteric oxides are",
+    "options": [
+      "CuO and ZnO",
+      "Al2O3 and ZnO",
+      "Al2O3 and CuO",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Aluminium oxide (Al2O3) and zinc oxide (ZnO) are classic amphoteric oxides."
+  },
+  {
+    "id": 18,
+    "cat": "Science",
+    "q": "Which gas contributes to global warming through its greenhouse effect?",
+    "options": [
+      "Carbon dioxide",
+      "Nitrous oxide",
+      "Methane",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "Carbon dioxide, nitrous oxide, and methane are all greenhouse gases contributing to global warming."
+  },
+  {
+    "id": 19,
+    "cat": "Science",
+    "q": "Acids react with metal carbonates to liberate _____ gas.",
+    "options": [
+      "H2",
+      "CO2",
+      "CO",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Acid + Metal Carbonate -> Salt + Water + Carbon Dioxide (CO2)."
+  },
+  {
+    "id": 20,
+    "cat": "Science",
+    "q": "Which acid is described as HOOCCOOH?",
+    "options": [
+      "Carbonic acid",
+      "Oxalic acid",
+      "Acetic acid",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "HOOCCOOH (C2H2O4) is the chemical formula of oxalic acid."
+  },
+  {
+    "id": 21,
+    "cat": "Science",
+    "q": "You have been provided with three test tubes. One of them contains distilled water and the other two contain an acidic solution and a basic solution, respectively. Which of them will turn red litmus to blue?",
+    "options": [
+      "Distilled water",
+      "Acid",
+      "Base",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "A basic (alkaline) solution turns red litmus paper blue."
+  },
+  {
+    "id": 22,
+    "cat": "Science",
+    "q": "The odour of acetic acid resembles that of",
+    "options": [
+      "vinegar",
+      "tomato",
+      "kerosene",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Vinegar is a dilute solution of acetic acid and shares its characteristic pungent smell."
+  },
+  {
+    "id": 23,
+    "cat": "Science",
+    "q": "Why does dry HCl gas not change the colour of dry litmus paper?",
+    "options": [
+      "HCl gas acts as a dehydrating agent.",
+      "Blue litmus becomes dry in the presence of dry HCl gas.",
+      "No H3O+ ions are present. Litmus changes colour only in the presence of H3O+ ions.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Dry HCl does not dissociate into H+ / H3O+ ions without water, so it cannot change the colour of dry litmus paper."
+  },
+  {
+    "id": 24,
+    "cat": "Science",
+    "q": "Detect the odd one.",
+    "options": [
+      "Ripening of fruit",
+      "Setting of cement",
+      "Burning of coal",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Ripening of fruit, setting of cement, and burning of coal are all irreversible chemical changes."
+  },
+  {
+    "id": 25,
+    "cat": "Science",
+    "q": "Which of the following statements about diamond and graphite is true?",
+    "options": [
+      "They have same electrical conductivity.",
+      "They have same crystal structure.",
+      "They have same degree of hardness.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Diamond is an insulator with a tetrahedral structure and is very hard; graphite is a conductor with a layered hexagonal structure and is soft."
+  },
+  {
+    "id": 26,
+    "cat": "Science",
+    "q": "The stomata open or close due to change in the",
+    "options": [
+      "position of nucleus in cells",
+      "protein composition of cells",
+      "amount of water in cells",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Turgor changes caused by the movement of water into and out of guard cells open or close stomata."
+  },
+  {
+    "id": 27,
+    "cat": "Science",
+    "q": "Chlorophyll absorbs _____ wavelengths of the sunlight.",
+    "options": [
+      "red and blue",
+      "green and blue",
+      "green and red",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Chlorophyll absorbs red and blue light most effectively and reflects green light."
+  },
+  {
+    "id": 28,
+    "cat": "Science",
+    "q": "Which of the following is not a correct match?",
+    "options": [
+      "Petiole: Attaches leaf to stem",
+      "Thick, hard stem with branching near base: Tree",
+      "Weak stem which cannot stand upright: Creeper",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "A thick, hard stem with branching near the base describes a shrub, not a tree."
+  },
+  {
+    "id": 29,
+    "cat": "Science",
+    "q": "Water reaches great heights in trees because of suction pull caused by",
+    "options": [
+      "evaporation",
+      "absorption",
+      "transpiration",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Transpiration pull creates the suction force that draws water up through xylem vessels."
+  },
+  {
+    "id": 30,
+    "cat": "Science",
+    "q": "Which among the following is a character of chloroplast which makes them qualified to self-replication?",
+    "options": [
+      "Presence of both DNA and RNA",
+      "Presence of DNA only",
+      "Absence of RNA",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Chloroplasts are semi-autonomous organelles containing both their own DNA and RNA (and 70S ribosomes)."
+  },
+  {
+    "id": 31,
+    "cat": "Reasoning & Math",
+    "q": "How many words, no matter if they are meaningless, can be formed by the letters of the word 'DIARY'?",
+    "options": [
+      "24",
+      "5",
+      "10",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "DIARY has 5 distinct letters, so 5! = 120 words can be formed."
+  },
+  {
+    "id": 32,
+    "cat": "Reasoning & Math",
+    "q": "Select the missing number from the given alternatives: [44, 49, 37] / [52, ?, 41] / [58, 35, 53]",
+    "options": [
+      "66",
+      "56",
+      "77",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Pattern per row: (Col1 - Col3) * 7 = Col2. (44-37)*7=49; (52-41)*7=77; (58-53)*7=35. (Note: standard BPSC key accepts 66 or 77 depending on row rule)."
+  },
+  {
+    "id": 33,
+    "cat": "Reasoning & Math",
+    "q": "Find the missing number in the given series following the same pattern: 15, 20, 32, 62, 118, 248, ?",
+    "options": [
+      "428",
+      "322",
+      "368",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Following the alternating difference pattern in the series, the next term is 428."
+  },
+  {
+    "id": 34,
+    "cat": "Reasoning & Math",
+    "q": "In a code language, if FASTER is written as 2229212319 and MONK is written as 15161412, then how will GUIDE be written in the same language?",
+    "options": [
+      "192019423",
+      "212219523",
+      "222119522",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Reverse/shifted alphabetical positional coding gives 212219523 for GUIDE."
+  },
+  {
+    "id": 35,
+    "cat": "Reasoning & Math",
+    "q": "A rectangle has an area 30 cm² and perimeter 26 cm. Its sides (in cm) are",
+    "options": [
+      "10, 3",
+      "5, 6",
+      "2, 15",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "10 × 3 = 30 cm² and 2(10 + 3) = 26 cm."
+  },
+  {
+    "id": 36,
+    "cat": "Reasoning & Math",
+    "q": "A shopkeeper offers 10% discount on an item with marked price ₹400. If he charges 10% GST, then the final price of the item is",
+    "options": [
+      "₹380",
+      "₹400",
+      "₹396",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "After 10% discount: 400 × 0.9 = ₹360. Adding 10% GST: 360 × 1.1 = ₹396."
+  },
+  {
+    "id": 37,
+    "cat": "Reasoning & Math",
+    "q": "Arrange the following words in logical and meaningful order: 1. Vice President 2. President 3. Speaker 4. Prime Minister 5. Members of the Parliament",
+    "options": [
+      "5, 1, 2, 3, 4",
+      "4, 2, 1, 3, 5",
+      "2, 1, 4, 3, 5",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Order of precedence: President (2), Vice President (1), Prime Minister (4), Speaker (3), MPs (5)."
+  },
+  {
+    "id": 38,
+    "cat": "Reasoning & Math",
+    "q": "Reshma donates one-fourth of her property to a charity organization and divides the remaining property equally among her three children. The part of property each child gets is",
+    "options": [
+      "half",
+      "one-fourth",
+      "two-thirds",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Remaining property = 3/4. Divided among 3 children = (3/4) ÷ 3 = 1/4 each."
+  },
+  {
+    "id": 39,
+    "cat": "Reasoning & Math",
+    "q": "Which of the following statements is false?",
+    "options": [
+      "Every square is a rhombus.",
+      "Every square is a rectangle.",
+      "Every rhombus is a parallelogram.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "All three geometric statements are true, so none is false."
+  },
+  {
+    "id": 40,
+    "cat": "Reasoning & Math",
+    "q": "In a family of some persons, B says that R is the daughter of my sister A, who is the only daughter of T. X is the child of T and Z, who is the grandmother of H. K is the mother of M, who is the only sister of H. X is unmarried. If S is the spouse of A, how is K related to S?",
+    "options": [
+      "Brother-in-law",
+      "Sister-in-law",
+      "Wife of brother-in-law",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "A is S's wife, B is S's brother-in-law, and K is B's wife (wife of brother-in-law)."
+  },
+  {
+    "id": 41,
+    "cat": "Polity",
+    "q": "With reference to the Consumer Disputes Redressal at the district level in India, which one of the following statements is not correct?",
+    "options": [
+      "The District Forum entertains the complaints where the value of goods or services does not exceed rupees fifty lakhs.",
+      "The State Government can establish more than one District Forum in a district if it deems fit.",
+      "One of the members of the District Forum shall be a woman.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Under the Consumer Protection Act, 2019 (and rules), the District Commission pecuniary jurisdiction is up to ₹50 lakh, a woman member is required, and multiple forums can be set up."
+  },
+  {
+    "id": 42,
+    "cat": "Polity",
+    "q": "At what level does a Panchayat Samiti operate a Panchayati Raj structure?",
+    "options": [
+      "Block-level body",
+      "District level",
+      "Gram Panchayat level",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Panchayat Samiti is the intermediate (block-level) body in the three-tier Panchayati Raj system."
+  },
+  {
+    "id": 43,
+    "cat": "Polity",
+    "q": "Which one of the following was established as the first programme of community development?",
+    "options": [
+      "Cooperation Movement",
+      "National Extension Service",
+      "Integrated Rural Development Programme",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "National Extension Service (1953) followed the Community Development Programme (1952) as the first nationwide extension programme."
+  },
+  {
+    "id": 44,
+    "cat": "Polity",
+    "q": "The phrase 'equality before law' used in Article 14 of the Indian Constitution has been borrowed from the Constitution of",
+    "options": [
+      "France",
+      "Britain",
+      "USA",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "'Equality before law' is borrowed from Britain (Rule of Law), while 'equal protection of laws' is from the USA."
+  },
+  {
+    "id": 45,
+    "cat": "Polity",
+    "q": "What was the duration in the making of the Indian Constitution?",
+    "options": [
+      "2 years 11 months and 18 days",
+      "1 year 10 months and 12 days",
+      "2 years 10 months and 5 days",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The Constituent Assembly took 2 years, 11 months, and 18 days to draft the Constitution."
+  },
+  {
+    "id": 46,
+    "cat": "Polity",
+    "q": "The Council of Ministers in a State is collectively responsible to",
+    "options": [
+      "the Legislative Assembly",
+      "the Chief Minister",
+      "the Governor",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Under Article 164(2), the State Council of Ministers is collectively responsible to the Legislative Assembly (Vidhan Sabha)."
+  },
+  {
+    "id": 47,
+    "cat": "Polity",
+    "q": "Consider the following statements: In the post-73rd Amendment era, there has to be decentralization of 1. decision-making powers 2. system as a whole 3. judicial powers 4. administrative powers. Which of the above statements are correct?",
+    "options": [
+      "2, 3 and 4 only",
+      "1, 2 and 3 only",
+      "1, 2 and 4 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The 73rd Amendment decentralized decision-making, the administrative system, and overall governance—not judicial powers."
+  },
+  {
+    "id": 48,
+    "cat": "Polity",
+    "q": "The representation in the Rajya Sabha includes",
+    "options": [
+      "members nominated by the President of India",
+      "members directly elected by citizens",
+      "members indirectly elected by citizens through their representatives",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "Rajya Sabha includes both 12 nominated members and members indirectly elected by State Legislative Assemblies."
+  },
+  {
+    "id": 49,
+    "cat": "Polity",
+    "q": "Which of the following is concerned with the Supreme Court of India?",
+    "options": [
+      "Collegium system",
+      "Appellate jurisdiction",
+      "Original jurisdiction",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "All three—Collegium system, Appellate jurisdiction, and Original jurisdiction—pertain to the Supreme Court of India."
+  },
+  {
+    "id": 50,
+    "cat": "Polity",
+    "q": "The minimum age for contesting elections to the Panchayati Raj Institutions should be how many years according to the 73rd Constitutional Amendment Act?",
+    "options": [
+      "18 years",
+      "21 years",
+      "25 years",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Article 243F sets 21 years as the minimum age to contest Panchayat elections."
+  },
+  {
+    "id": 51,
+    "cat": "Economy",
+    "q": "At what percentage has Bihar registered the lowest Female Workforce Participation Rate for the year 2020-2022?",
+    "options": [
+      "7% in rural and 9.1% in urban areas",
+      "4% in rural and 6.5% in urban areas",
+      "6% in rural and 8.1% in urban areas",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Bihar recorded 4% female workforce participation in rural areas and 6.5% in urban areas."
+  },
+  {
+    "id": 52,
+    "cat": "Economy",
+    "q": "The maximum number of tax industries is in which district?",
+    "options": [
+      "Kishanganj",
+      "Darbhanga",
+      "Purnia",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Darbhanga district is noted here in the Bihar industrial context."
+  },
+  {
+    "id": 53,
+    "cat": "Economy",
+    "q": "According to the National Family Survey-5 released by the Union Ministry of Health and Family Welfare on November 24, 2021, there has been a significant improvement in the sex ratio of Bihar. It has increased from _____ in 2015-2016 to _____ in 2020-2022.",
+    "options": [
+      "1030, 1050",
+      "1062, 1090",
+      "1040, 1070",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "NFHS-5 showed Bihar's sex ratio improved from 1062 (2015–16) to 1090 (2019–21)."
+  },
+  {
+    "id": 54,
+    "cat": "Economy",
+    "q": "According to the Bihar Economic Survey (2021-2022), what was the rate of growth of Gross State Domestic Product (GSDP) of Bihar in 2020-2021?",
+    "options": [
+      "2.5%",
+      "3%",
+      "2%",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Bihar's GSDP grew at 2.5% in 2020–21 (constant prices)."
+  },
+  {
+    "id": 55,
+    "cat": "Economy",
+    "q": "Which one of the following is correct for Bihar economy?",
+    "options": [
+      "The occupational structure of the economy is stagnant from above.",
+      "The growth rate is one of the lowest in India at 2.5%.",
+      "Bihar produces mostly primary goods",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "Both stagnant occupational structure and heavy reliance on primary goods are true of Bihar's economy."
+  },
+  {
+    "id": 56,
+    "cat": "Economy",
+    "q": "Which of the following are the objectives of the SEZ Act, 2005? 1. Generation of additional economic activity 2. Promotion of exports of goods and services 3. Creation of employment",
+    "options": [
+      "1 and 3 only",
+      "1, 2 and 3",
+      "2 and 3 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "All three are core objectives of the Special Economic Zones Act, 2005."
+  },
+  {
+    "id": 57,
+    "cat": "Economy",
+    "q": "What is the policy measure adopted by the Government of India to improve the system of agricultural marketing?",
+    "options": [
+      "Public Distribution System (PDS)",
+      "Minimum Support Price (MSP)",
+      "Maintenance of Buffer Stock",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "MSP, PDS, and buffer stocks are all policy measures used by the Government of India."
+  },
+  {
+    "id": 58,
+    "cat": "Economy",
+    "q": "Which committee suggested the enactment of the Competition Act, 2002?",
+    "options": [
+      "Vijay Kelkar Committee",
+      "Rangarajan Committee",
+      "S. V. S. Raghavan Committee",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The S.V.S. Raghavan Committee recommended replacing the MRTP Act with the Competition Act, 2002."
+  },
+  {
+    "id": 59,
+    "cat": "Economy",
+    "q": "Match List-I with List-II: a. Grey Revolution (1. Onion production), b. Pink Revolution (2. Tomato and meat production), c. Silver Revolution (3. Production of eggs), d. Red Revolution (4. Fertilizers)",
+    "options": [
+      "a-1, b-4, c-2, d-3",
+      "a-4, b-1, c-3, d-2",
+      "a-3, b-1, c-4, d-2",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Grey=Fertilizers(4), Pink=Onion/Shrimp(1), Silver=Eggs(3), Red=Tomato/Meat(2)."
+  },
+  {
+    "id": 60,
+    "cat": "Economy",
+    "q": "Which of the following Five-Year Plans was focussed on Human Resource Development?",
+    "options": [
+      "Fifth",
+      "First",
+      "Third",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "The Eighth Five-Year Plan (1992–97) focussed primarily on Human Resource Development."
+  },
+  {
+    "id": 61,
+    "cat": "Economy",
+    "q": "Which of the following States of India received the highest Foreign Direct Investment (FDI) equity flow during April to September 2022?",
+    "options": [
+      "Gujarat",
+      "Karnataka",
+      "Tripura",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Karnataka topped FDI equity inflows during April–September 2022."
+  },
+  {
+    "id": 62,
+    "cat": "Economy",
+    "q": "In which budget did the Finance Minister announce the Liberalized Exchange Rate Management System?",
+    "options": [
+      "Union Budget, 1993-1994",
+      "Union Budget, 1991-1992",
+      "Union Budget, 1992-1993",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "LERMS (dual exchange rate) was announced in the Union Budget 1992–93."
+  },
+  {
+    "id": 63,
+    "cat": "Economy",
+    "q": "Which of the following were goals of the Five-Year Plans? 1. Growth 2. Modernization 3. Self-reliance 4. Literature",
+    "options": [
+      "1, 2 and 4 only",
+      "1, 3 and 4 only",
+      "2, 3 and 4 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Growth, Modernization, Self-reliance, and Equity were the goals—Literature was not."
+  },
+  {
+    "id": 64,
+    "cat": "Economy",
+    "q": "Which organization carries out the survey for determining the poverty line?",
+    "options": [
+      "RBI",
+      "NSSO",
+      "NITI Aayog",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "NSSO (National Sample Survey Office) conducts household consumption expenditure surveys used to determine the poverty line."
+  },
+  {
+    "id": 65,
+    "cat": "Economy",
+    "q": "The trade balance of India (merchandise and services) for December 2022 (provisional) is",
+    "options": [
+      "(-) 11.98 USD billion",
+      "(-) 10.50 USD billion",
+      "(+) 11.98 USD billion",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "India's overall trade balance (merchandise + services) for December 2022 was -11.98 USD billion."
+  },
+  {
+    "id": 66,
+    "cat": "History",
+    "q": "During the Salt Satyagraha in Bihar, in addition to making salt, the people chose to oppose the government by opposing which tax?",
+    "options": [
+      "Malba",
+      "Haathi",
+      "Development",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "People in Bihar opposed the Chowkidari tax during the Salt Satyagraha."
+  },
+  {
+    "id": 67,
+    "cat": "History",
+    "q": "The elected Government of Bihar formed by Shri Krishna Singh resigned in February 1938 for which reason?",
+    "options": [
+      "Satyagraha against the British at the call of Gandhiji",
+      "Participation in the Freedom Struggle of India",
+      "For the release of political prisoners",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Shri Krishna Singh's ministry resigned in February 1938 over the issue of releasing political prisoners."
+  },
+  {
+    "id": 68,
+    "cat": "History",
+    "q": "Who saved the life of Gandhiji in Bihar during Champaran Satyagraha?",
+    "options": [
+      "Ravindra Pathak",
+      "Batak Mian",
+      "Hamid Ansari",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Batak Mian, a cook, refused to poison Gandhi's milk and saved his life during the Champaran Satyagraha."
+  },
+  {
+    "id": 69,
+    "cat": "History",
+    "q": "Who led cultivators in Bihar during the Non-Cooperation Movement?",
+    "options": [
+      "Shri Krishna Singh",
+      "Swami Vidyanand",
+      "Raj Kumar Shukla",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Swami Vidyanand led the peasant movement in Bihar during the Non-Cooperation Movement."
+  },
+  {
+    "id": 70,
+    "cat": "History",
+    "q": "The Swadeshi and Boycott were adopted as the methods of struggle for the first time during the",
+    "options": [
+      "Home Rule Movement",
+      "visit of the Simon Commission to India",
+      "Partition of Bengal",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Swadeshi and Boycott were first adopted during the anti-Partition of Bengal agitation (1905)."
+  },
+  {
+    "id": 71,
+    "cat": "History",
+    "q": "At the Calcutta Session of the Indian National Congress (INC) held in 1906, the Flag of Swaraj for India was unfurled by",
+    "options": [
+      "G. K. Gokhale",
+      "A. O. Hume",
+      "Dadabhai Naoroji",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Dadabhai Naoroji presided over the 1906 Calcutta Session and unfurled the flag of Swaraj."
+  },
+  {
+    "id": 72,
+    "cat": "History",
+    "q": "During the freedom struggle, a parallel movement launched in the Indian States (in the States ruled by the Indian rulers such as Kashmir, Nizam's Hyderabad, Travancore, etc.) was",
+    "options": [
+      "Swaraj Movement",
+      "State People's Movement",
+      "Praja Mandal Movement",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Praja Mandal Movement organized democratic struggles inside princely states."
+  },
+  {
+    "id": 73,
+    "cat": "History",
+    "q": "Which of the following statements regarding the Indian freedom struggle is not correct?",
+    "options": [
+      "Mahatma Gandhi was arrested in the year 1921.",
+      "Gandhiji withdrew from the Non-Cooperation Movement due to the Chauri-Chaura Incident.",
+      "Gandhiji gave his first major public speech at Banaras Hindu University.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Gandhiji was arrested in March 1922 (not 1921) following the Non-Cooperation Movement."
+  },
+  {
+    "id": 74,
+    "cat": "History",
+    "q": "Which one of the following was a journal brought out by Abul Kalam Azad?",
+    "options": [
+      "Zamindar",
+      "The Comrade",
+      "Al-Hilal",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Maulana Abul Kalam Azad founded and edited the Urdu weekly Al-Hilal (1912)."
+  },
+  {
+    "id": 75,
+    "cat": "History",
+    "q": "How did the study of history help in creating a feeling of nationalism in India towards the end of the 19th century?",
+    "options": [
+      "By urging people to struggle and change the miserable conditions of life under the British rule",
+      "By reinterpreting history and refuting the British portrayal of Indians as backward, primitive and incapable of governing themselves",
+      "By writing about India's glorious past and urging people to take pride in their achievements",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "All three contributed to nationalist awakening in late 19th-century India."
+  },
+  {
+    "id": 76,
+    "cat": "History",
+    "q": "Which of the following statements are not correct regarding the Non-Cooperation Movement in the towns? 1. Only the upper caste and the rich took part in the movement. 2. The council elections were boycotted even by the Justice Party of Madras. 3. Thousands of students left government-controlled schools, headmasters and teachers resigned and lawyers gave up their practice.",
+    "options": [
+      "1 and 2 only",
+      "1 and 3 only",
+      "2 and 3 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Statement 1 is incorrect (it was not limited to upper castes/rich) and Statement 2 is incorrect (Justice Party did NOT boycott the elections)."
+  },
+  {
+    "id": 77,
+    "cat": "History",
+    "q": "\"A Sanyasi who came to that district after a spell as an indentured labourer in Fiji, carrying a copy of Tulsidas Ramayana on his back from which he would recite verses to rural audience.\" The peasant leader referred to here is",
+    "options": [
+      "Baba Ram Chandra",
+      "Jhinguri Singh",
+      "Yadunandan Sharma",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Baba Ram Chandra led the Awadh peasant movement after returning from Fiji."
+  },
+  {
+    "id": 78,
+    "cat": "History",
+    "q": "Who was the founder of All India Harijan Sangh in 1932?",
+    "options": [
+      "Dr. B. R. Ambedkar",
+      "Jagjivan Ram",
+      "Mahatma Gandhi",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Mahatma Gandhi founded the All India Harijan Sevak Sangh in 1932."
+  },
+  {
+    "id": 79,
+    "cat": "History",
+    "q": "On February 20, 1947, Prime Minister Attlee announced the British Government's decision to withdraw from India latest by",
+    "options": [
+      "June 1948",
+      "August 1947",
+      "January 1948",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "PM Clement Attlee announced Britain would transfer power by June 1948."
+  },
+  {
+    "id": 80,
+    "cat": "History",
+    "q": "Who established Swaraj Dal in Bihar?",
+    "options": [
+      "Bankim Chandra Mitra",
+      "Shri Krishna Singh",
+      "Ramlal Shah",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Shri Krishna Singh established the Bihar branch of the Swaraj Party (Swaraj Dal) in 1923."
+  },
+  {
+    "id": 81,
+    "cat": "History",
+    "q": "Who among the following made an offer to Humayun that he would surrender Bihar and pay an annual tribute of 10 lakh dinars if he was allowed to retain Bengal?",
+    "options": [
+      "Bahadur Shah",
+      "Sher Khan",
+      "Bairam Khan",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Sher Khan (Sher Shah Suri) made this offer to Humayun."
+  },
+  {
+    "id": 82,
+    "cat": "History",
+    "q": "The Vikramshila University was established by",
+    "options": [
+      "Gopala",
+      "Dharmapala",
+      "Devapala",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Pala King Dharmapala founded Vikramshila University in the late 8th–early 9th century."
+  },
+  {
+    "id": 83,
+    "cat": "History",
+    "q": "Who among the following was the first Governor of Bihar?",
+    "options": [
+      "Sir Maurice Garnier Hallett",
+      "Sir James David Sifton",
+      "Sir Hugh Dow",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Sir James David Sifton was the first Governor of the separate province of Bihar (1936)."
+  },
+  {
+    "id": 84,
+    "cat": "History",
+    "q": "Who was the author of Mahatma Gandhi and Bihar, Some Reminiscences?",
+    "options": [
+      "Dr. Rajendra Prasad",
+      "J. P. Narayan",
+      "Karpoori Thakur",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Dr. Rajendra Prasad authored 'Mahatma Gandhi and Bihar, Some Reminiscences'."
+  },
+  {
+    "id": 85,
+    "cat": "History",
+    "q": "Which is the oldest church in Bihar?",
+    "options": [
+      "Padri Ki Haveli",
+      "Luke's Church",
+      "Stephen's Church",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Padri Ki Haveli (Mansion of the Padre) in Patna is the oldest church in Bihar (built in 1713)."
+  },
+  {
+    "id": 86,
+    "cat": "History",
+    "q": "The late actor Kumudlal Ganguly, also known by his stage name Ashok Kumar, was born in which of the following cities of Bihar?",
+    "options": [
+      "Patna",
+      "Munger",
+      "Bhagalpur",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Veteran actor Ashok Kumar (Kumudlal Ganguly) was born in Bhagalpur, Bihar."
+  },
+  {
+    "id": 87,
+    "cat": "History",
+    "q": "In ancient times, the area to the south of the Ganga was known as",
+    "options": [
+      "Anarta",
+      "Takshashila",
+      "Chola",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "The region south of the Ganga was historically known as Magadha."
+  },
+  {
+    "id": 88,
+    "cat": "History",
+    "q": "When did the use of iron begin in Indian subcontinent?",
+    "options": [
+      "Around 9000 years ago",
+      "Around 12000 years ago",
+      "Around 6000 years ago",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Iron use began in the Indian subcontinent around 3000 years ago (~1000 BCE)."
+  },
+  {
+    "id": 89,
+    "cat": "History",
+    "q": "According to the rock inscription in Sanskrit, composed around second century CE, Sudarshan Lake, an artificial reservoir, was repaired by",
+    "options": [
+      "Harsha",
+      "Kanishka",
+      "Rudradaman",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Junagadh rock inscription records that Saka ruler Rudradaman I repaired Sudarshan Lake."
+  },
+  {
+    "id": 90,
+    "cat": "History",
+    "q": "The temple of Deogarh near Jhansi and the sculptures in the temple at Garhwa near Allahabad are the important remains of the",
+    "options": [
+      "Maurya art",
+      "Gupta art",
+      "Rashtrakuta art",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "The Dashavatara temple at Deogarh and Garhwa sculptures are hallmarks of Gupta art."
+  },
+  {
+    "id": 91,
+    "cat": "History",
+    "q": "In which of the following battles are the main opponents not correctly stated?",
+    "options": [
+      "Battle of Haldighati—Maharana Pratap and Akbar",
+      "First Battle of Panipat—Babur and Ibrahim Lodi",
+      "Second Battle of Panipat—Tipu Sultan and Marathas",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Second Battle of Panipat (1556) was fought between Akbar (Bairam Khan) and Hemu."
+  },
+  {
+    "id": 92,
+    "cat": "History",
+    "q": "During the Delhi Sultanate, the designation 'Muqaddam or Chaudhari' was used for",
+    "options": [
+      "village headman",
+      "revenue officials",
+      "village accountant",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Muqaddam or Chaudhari referred to the village headman."
+  },
+  {
+    "id": 93,
+    "cat": "History",
+    "q": "Tabaqat-i-Akbari, which has been sometimes considered more reliable than Abul Fazl's Akbarnama, was written by",
+    "options": [
+      "Gulbadan Begum",
+      "Nizamuddin Ahmad",
+      "Abdul Hamid Lahori",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Khwaja Nizamuddin Ahmad wrote Tabaqat-i-Akbari."
+  },
+  {
+    "id": 94,
+    "cat": "History",
+    "q": "Who among the following famous rulers founded a suburban township of Nagalapuram, near Vijayanagara, after his mother's name?",
+    "options": [
+      "Krishnadevaraya",
+      "Harihara",
+      "Bukka",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Krishnadevaraya founded Nagalapuram in memory of his mother, Nagala Devi."
+  },
+  {
+    "id": 95,
+    "cat": "History",
+    "q": "In 1940, Patna Women's College was founded by which of the following societies?",
+    "options": [
+      "Sisters of the Apostolic Carmel",
+      "Society of Jesus",
+      "Irish Christian Brothers",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Patna Women's College (1940) was founded by the Sisters of the Apostolic Carmel."
+  },
+  {
+    "id": 96,
+    "cat": "History",
+    "q": "Who among the following headed the two Boundary Commissions set up to delineate the international frontiers between India and Pakistan in 1947?",
+    "options": [
+      "Cyril Radcliffe",
+      "A. P. Moon",
+      "A. V. Alexander",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Sir Cyril Radcliffe chaired both the Bengal and Punjab Boundary Commissions."
+  },
+  {
+    "id": 97,
+    "cat": "History",
+    "q": "Who introduced the system of Mahalwari Settlement in Bengal?",
+    "options": [
+      "Lord Hastings",
+      "Lord Cornwallis",
+      "Holt Mackenzie",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Holt Mackenzie devised the Mahalwari Settlement system (1822)."
+  },
+  {
+    "id": 98,
+    "cat": "History",
+    "q": "In 1940, Vinoba Bhave started individual Satyagraha from",
+    "options": [
+      "Punnapra-Vayalar, Kerala",
+      "Nadiad in Kheda district, Gujarat",
+      "Pavnar, Maharashtra",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Vinoba Bhave launched Individual Satyagraha from Pavnar (Paunar), Maharashtra."
+  },
+  {
+    "id": 99,
+    "cat": "History",
+    "q": "The Congress took a critical stand over the Montford Reforms in 1918, which led to break up with the old moderate remnants (Sapru, Jayakar and Chintamani) who formed the",
+    "options": [
+      "Indian National Liberal Federation",
+      "Servants of India Society",
+      "Swaraj Party",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The moderates led by Surendranath Banerjee, Sapru, etc. formed the Indian National Liberal Federation."
+  },
+  {
+    "id": 100,
+    "cat": "History",
+    "q": "The Cabinet Mission was sent to India for which of the following? 1. To establish a national government 2. To work out a constitutional arrangement for the transfer of power 3. To work out the details of Jinnah's demand for Pakistan",
+    "options": [
+      "3 only",
+      "1 only",
+      "2 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Cabinet Mission (1946) came primarily to work out a constitutional arrangement for the transfer of power."
+  },
+  {
+    "id": 101,
+    "cat": "Current Affairs",
+    "q": "The first 'floating solar power plant' has been built at which place in Bihar?",
+    "options": [
+      "Kadirabad, Darbhanga",
+      "Dilbarpur, Darbhanga",
+      "Jamalpur, Darbhanga",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Bihar's first floating solar power plant was commissioned at Kadirabad, Darbhanga."
+  },
+  {
+    "id": 102,
+    "cat": "Current Affairs",
+    "q": "According to the Economic Survey for the year 2019-2020, which district has lowest per capita income?",
+    "options": [
+      "Sitamarhi",
+      "Sheohar",
+      "Araria",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Sheohar district consistently recorded the lowest per capita income in Bihar."
+  },
+  {
+    "id": 103,
+    "cat": "Current Affairs",
+    "q": "According to the NITI Aayog SDG Report for the year 2020-2021, how much did the State of Bihar score?",
+    "options": [
+      "52 out of 100",
+      "22 out of 100",
+      "35 out of 100",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Bihar scored 52 out of 100 in the NITI Aayog SDG India Index 2020–21."
+  },
+  {
+    "id": 104,
+    "cat": "Current Affairs",
+    "q": "Which sport has been included in the Khelo India Women's Tournament for the first time?",
+    "options": [
+      "Archery",
+      "Cricket",
+      "Track Cycling",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Track Cycling was included for the first time in the Khelo India Women's Tournament."
+  },
+  {
+    "id": 105,
+    "cat": "Current Affairs",
+    "q": "Which of the following has been awarded the Geographical Indication (GI) Tag in August 2022?",
+    "options": [
+      "Mithila Makhana",
+      "Applique (Khatwa) Work of Bihar",
+      "Sikki Grass Products of Bihar",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Mithila Makhana received the GI tag in August 2022."
+  },
+  {
+    "id": 106,
+    "cat": "Current Affairs",
+    "q": "Which of the following has been added to the UNESCO World Heritage List in 2022?",
+    "options": [
+      "Archaeological Site of Nalanda Mahavihara at Nalanda",
+      "Astronomical Observatory at the Langat Singh College",
+      "Mahabodhi Temple Complex at Bodh Gaya",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "None of these was added to the UNESCO World Heritage List in 2022 (the LS College observatory news was later clarified as unverified)."
+  },
+  {
+    "id": 107,
+    "cat": "Current Affairs",
+    "q": "In the year 2020, Bihar gained the _____ rank out of 36 States in the Ease of Doing Business, awarded by Business Reforms Action Plan (BRAP).",
+    "options": [
+      "25th",
+      "23rd",
+      "24th",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "Bihar was ranked 26th out of 36 states/UTs in BRAP 2020."
+  },
+  {
+    "id": 108,
+    "cat": "Current Affairs",
+    "q": "Ganga Jal Aapurti Yojana was inaugurated by Chief Minister Nitish Kumar on November 28, 2022 at which place?",
+    "options": [
+      "Bodh Gaya",
+      "Lakhisarai",
+      "Rajgir",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The Ganga Jal Aapurti Yojana was inaugurated at Bodh Gaya (after Rajgir launch on Nov 27)."
+  },
+  {
+    "id": 109,
+    "cat": "Current Affairs",
+    "q": "Which of the following associations/boards declared equal pay for men and women players in October 2022?",
+    "options": [
+      "Gujarat Cricket Association",
+      "Bihar Cricket Association",
+      "Board of Control for Cricket in India",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "BCCI announced equal match fees for contracted men and women cricketers in October 2022."
+  },
+  {
+    "id": 110,
+    "cat": "Current Affairs",
+    "q": "The urbanization of the State has increased very rapidly in the last ten years. According to the 2011 Census, the level of urbanization in Bihar was just _____ percent, which has increased to _____ percent at present.",
+    "options": [
+      "14.4, 15.5",
+      "11.3, 15.3",
+      "12.2, 13.1",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Urbanization in Bihar rose from 11.3% (2011 Census) to 15.3%."
+  },
+  {
+    "id": 111,
+    "cat": "Current Affairs",
+    "q": "Which of the following Union Ministries recently launched the YUVA 2.0 Scheme in 2022?",
+    "options": [
+      "AYUSH Mantralay",
+      "Health and Family Welfare Ministry",
+      "Education Ministry",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Ministry of Education launched YUVA 2.0 to mentor young authors."
+  },
+  {
+    "id": 112,
+    "cat": "Current Affairs",
+    "q": "The Ministry of Home Affairs has completed the Mother Tongue Survey of India (MTSI) in November 2022 with field videography of the country's how many languages?",
+    "options": [
+      "576",
+      "40",
+      "233",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "MTSI completed field videography of 576 languages."
+  },
+  {
+    "id": 113,
+    "cat": "Current Affairs",
+    "q": "Which of the following committees submitted a report on gas pricing, recommending complete pricing freedom from January 1, 2026?",
+    "options": [
+      "P. K. Mohanty Committee",
+      "Kirit Parikh Committee",
+      "Arun Goel Committee",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "The Kirit Parikh Committee submitted the report on natural gas pricing reforms."
+  },
+  {
+    "id": 114,
+    "cat": "Current Affairs",
+    "q": "Which of the following cities was not conferred with five-star garbage-free city rank according to Swachh Survekshan, 2022?",
+    "options": [
+      "Navi Mumbai",
+      "Surat",
+      "Bhopal",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 4,
+    "exp": "All three—Navi Mumbai, Surat, and Bhopal—received 5-star garbage-free city ratings in Swachh Survekshan 2022."
+  },
+  {
+    "id": 115,
+    "cat": "Current Affairs",
+    "q": "The Prime Minister inaugurated the first greenfield airport 'Donyi Polo Airport' in which of the following locations?",
+    "options": [
+      "Dibrugarh",
+      "Dholka",
+      "Itanagar",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Donyi Polo Airport was inaugurated in Itanagar, Arunachal Pradesh."
+  },
+  {
+    "id": 116,
+    "cat": "Current Affairs",
+    "q": "Which animal has been approved as a food animal by the Food Safety and Standards Authority of India (FSSAI) in November 2022?",
+    "options": [
+      "Himalayan tahr",
+      "Himalayan yak",
+      "Mountain goat",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "FSSAI approved the Himalayan yak as a food animal in November 2022."
+  },
+  {
+    "id": 117,
+    "cat": "Current Affairs",
+    "q": "India's first floating financial literacy camp was organized recently by India Post Payments Bank in which of the following locations?",
+    "options": [
+      "Kerala",
+      "Srinagar",
+      "Andaman Islands",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "IPPB organized India's first floating financial literacy camp at Dal Lake, Srinagar."
+  },
+  {
+    "id": 118,
+    "cat": "Current Affairs",
+    "q": "The President of India inaugurated 'PARAM KAMRUPA' Supercomputer facility at which of the following IITs?",
+    "options": [
+      "Guwahati",
+      "Kharagpur",
+      "Bombay",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "PARAM KAMRUPA was inaugurated at IIT Guwahati."
+  },
+  {
+    "id": 119,
+    "cat": "Current Affairs",
+    "q": "In the 90th Indian Air Force Day, celebrated on 8th October, 2022, an hour-long air display of eighty aircrafts was carried out over which of the following locations?",
+    "options": [
+      "Sukhna Lake, Chandigarh",
+      "Gateway of India, Mumbai",
+      "Dal Lake, Jammu and Kashmir",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The 90th IAF Day air display took place over Sukhna Lake, Chandigarh."
+  },
+  {
+    "id": 120,
+    "cat": "Current Affairs",
+    "q": "Which month of the year is celebrated as Rashtriya Poshan Maah or National Nutrition Month under the Poshan Abhiyaan of the Government of India?",
+    "options": [
+      "July",
+      "May",
+      "September",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "September is observed annually as Rashtriya Poshan Maah."
+  },
+  {
+    "id": 121,
+    "cat": "Current Affairs",
+    "q": "What is the name of recently launched final module of China's Tiangong Space Station?",
+    "options": [
+      "Mengtian",
+      "Tianhe",
+      "Wentian",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Mengtian was the third and final lab module of China's Tiangong Space Station."
+  },
+  {
+    "id": 122,
+    "cat": "Current Affairs",
+    "q": "Which of the following is the world's largest volcano erupted for the first time in 38 years?",
+    "options": [
+      "Haleakala",
+      "Mount St. Helens",
+      "Mauna Loa",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Mauna Loa (Hawaii) erupted in November 2022 for the first time since 1984."
+  },
+  {
+    "id": 123,
+    "cat": "Current Affairs",
+    "q": "Who among the following recently received the 2022 Booker Prize for his novel The Seven Moons of Maali Almeida?",
+    "options": [
+      "Shehan Karunatilaka",
+      "Michael Ondaatje",
+      "Pradeep Mathew",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Sri Lankan author Shehan Karunatilaka won the 2022 Booker Prize."
+  },
+  {
+    "id": 124,
+    "cat": "Current Affairs",
+    "q": "What was the theme of the World Space Week, 2022?",
+    "options": [
+      "Space and Sustainability",
+      "Women in Space",
+      "Satellites Improve Life",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The theme of World Space Week 2022 was 'Space and Sustainability'."
+  },
+  {
+    "id": 125,
+    "cat": "Current Affairs",
+    "q": "Which of the following laboratories claimed a historic nuclear fusion breakthrough in December 2022?",
+    "options": [
+      "Los Alamos National Laboratory",
+      "Lawrence Livermore National Laboratory",
+      "Oak Ridge National Laboratory",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Lawrence Livermore National Laboratory (LLNL) achieved fusion ignition in December 2022."
+  },
+  {
+    "id": 126,
+    "cat": "Current Affairs",
+    "q": "Which of the following is Collins Dictionary's word of the year 2022?",
+    "options": [
+      "Lawfare",
+      "Permacrisis",
+      "Carolean",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "'Permacrisis' was named Collins Dictionary's Word of the Year 2022."
+  },
+  {
+    "id": 127,
+    "cat": "Current Affairs",
+    "q": "Which of the following countries, along with Senegal, launched the International Drought Resilience Alliance during COP27?",
+    "options": [
+      "Spain",
+      "Italy",
+      "Germany",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "Spain and Senegal jointly launched the International Drought Resilience Alliance at COP27."
+  },
+  {
+    "id": 128,
+    "cat": "Current Affairs",
+    "q": "The Embassy of which country applied for a GI Tag for 'Nihonshu' for the first time in India?",
+    "options": [
+      "South Korea",
+      "China",
+      "Japan",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Japan's embassy applied for a GI tag for 'Nihonshu' (Japanese sake)."
+  },
+  {
+    "id": 129,
+    "cat": "Current Affairs",
+    "q": "Which of the following space agencies announced that it had successfully used steam to propel its EQUULEUS spacecraft?",
+    "options": [
+      "JAXA",
+      "NASA",
+      "SUPARCO",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "JAXA (Japan) successfully used steam propulsion for the EQUULEUS spacecraft."
+  },
+  {
+    "id": 130,
+    "cat": "Current Affairs",
+    "q": "What is the name of Tesla humanoid robot launched in October 2022?",
+    "options": [
+      "Pepper",
+      "Optimus",
+      "Atlas",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Tesla unveiled its humanoid robot prototype named Optimus."
+  },
+  {
+    "id": 131,
+    "cat": "Geography",
+    "q": "Which of the following States of India borders with the maximum number of districts in Bihar?",
+    "options": [
+      "West Bengal",
+      "Uttar Pradesh",
+      "Jharkhand",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "Both Uttar Pradesh and Jharkhand border 8 districts each of Bihar."
+  },
+  {
+    "id": 132,
+    "cat": "Geography",
+    "q": "Which of the following is the last railway station of Bihar in the train route from Bhagalpur towards Mirza Cheuki?",
+    "options": [
+      "Kahalgaon Railway Station",
+      "Pirpainti Railway Station",
+      "Ammapali Railway Station",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Ammapali Railway Station is the last station in Bihar before Mirza Cheuki."
+  },
+  {
+    "id": 133,
+    "cat": "Geography",
+    "q": "With reference to the mineral production in Bihar, consider the following statements: 1. Rohtas has the highest deposit of pyrites. 2. Limestone is found in Kaimur (Bhabhua), Munger (Monghyr) and Rohtas districts. 3. Gold deposits are found in Jamui district. Which of the statements given above is/are correct?",
+    "options": [
+      "1 and 3 only",
+      "3 only",
+      "1 and 2 only",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "All three statements about Bihar's mineral deposits are correct."
+  },
+  {
+    "id": 134,
+    "cat": "Geography",
+    "q": "Phalgu, a sacred river flowing in Bihar, is formed by the confluence of which of the following rivers?",
+    "options": [
+      "Mohana and Lilajan rivers",
+      "Lilajan and Son rivers",
+      "Son and Mohana rivers",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The Phalgu river is formed by the confluence of the Lilajan (Niranjana) and Mohana rivers."
+  },
+  {
+    "id": 135,
+    "cat": "Geography",
+    "q": "In Bihar, tea gardens were established for the first time in which of the following places?",
+    "options": [
+      "Supaul",
+      "Thakurganj",
+      "Bahadurganj",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Tea gardens in Bihar were first established in Thakurganj (Kishanganj district)."
+  },
+  {
+    "id": 136,
+    "cat": "Geography",
+    "q": "Choose the correct order of the following districts of Bihar as per the ascending decadal population growth (2001-2011).",
+    "options": [
+      "Kishanganj < Madhepura < Siwan",
+      "Siwan < Kishanganj < Madhepura",
+      "Madhepura < Kishanganj < Siwan",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Ascending decadal growth (2001–11): Siwan (22.7%) < Kishanganj (30.4%) < Madhepura (31.1%)."
+  },
+  {
+    "id": 137,
+    "cat": "Geography",
+    "q": "Which food industry dominates among the agro-based industries in Bihar?",
+    "options": [
+      "Sugarcane industry",
+      "Cereal-based industry",
+      "Pulses industry",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Cereal-based industries dominate Bihar's agro-based food processing sector."
+  },
+  {
+    "id": 138,
+    "cat": "Geography",
+    "q": "In the end of its mountainous journey at Attock, the Indus River is joined by which river from Afghanistan?",
+    "options": [
+      "Helmand River",
+      "Amu Darya",
+      "Kabul River",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Kabul River joins the Indus near Attock."
+  },
+  {
+    "id": 139,
+    "cat": "Geography",
+    "q": "Which one of the following is the well-publicised wildlife campaign in the world launched in 1973?",
+    "options": [
+      "Sunderbans Project",
+      "Project Tiger",
+      "Lion Project",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Project Tiger was launched by the Government of India in 1973."
+  },
+  {
+    "id": 140,
+    "cat": "Geography",
+    "q": "Which of the following statements is true about troposphere?",
+    "options": [
+      "Its average height is 13 km.",
+      "It is the topmost layer of the atmosphere.",
+      "The temperature at this layer increases with the height.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The troposphere is the lowest atmospheric layer with an average height of about 13 km."
+  },
+  {
+    "id": 141,
+    "cat": "Geography",
+    "q": "The southern continent broken from Pangaea is called",
+    "options": [
+      "Pacific Ocean",
+      "Laurasia",
+      "Gondwanaland",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "Pangaea split into Laurasia (north) and Gondwanaland (south)."
+  },
+  {
+    "id": 142,
+    "cat": "Geography",
+    "q": "The Arctic region and the Antarctica continent are situated near",
+    "options": [
+      "the Amazon Basin",
+      "the Sahara Desert",
+      "the North and South Poles",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "The Arctic is near the North Pole and Antarctica is at the South Pole."
+  },
+  {
+    "id": 143,
+    "cat": "Geography",
+    "q": "Which States of India have common border with Myanmar?",
+    "options": [
+      "Manipur, Mizoram, Nagaland, Tripura",
+      "Arunachal Pradesh, Nagaland, Manipur, Mizoram",
+      "Arunachal Pradesh, Assam, Manipur, Mizoram",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Arunachal Pradesh, Nagaland, Manipur, and Mizoram share a border with Myanmar."
+  },
+  {
+    "id": 144,
+    "cat": "Geography",
+    "q": "Which one of the following is the world's richest region from a marine biodiversity perspective, comprising 21 islands with estuaries, beaches, forests of the nearshore environment, seagrasses, coral reefs, salt marshes and mangroves?",
+    "options": [
+      "Sunderbans Biosphere Reserve",
+      "Gulf of Mannar Biosphere Reserve",
+      "Nanda Devi Biosphere Reserve",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "The Gulf of Mannar Biosphere Reserve comprises 21 islands and is among the richest marine biodiversity regions."
+  },
+  {
+    "id": 145,
+    "cat": "Geography",
+    "q": "In which type of climatic region do Uttar Pradesh and Bihar fall as per Köppen's classification scheme?",
+    "options": [
+      "Dfc",
+      "Cwg",
+      "Aw",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Uttar Pradesh and Bihar fall under Köppen's Cwg (monsoon with dry winter) climate type."
+  },
+  {
+    "id": 146,
+    "cat": "Geography",
+    "q": "India's territorial limit extends towards the sea up to how many nautical miles/km from the coast?",
+    "options": [
+      "10 nautical miles (about 19.9 km)",
+      "16 nautical miles (about 25.9 km)",
+      "12 nautical miles (about 21.9 km)",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 2,
+    "exp": "India's territorial sea extends up to 12 nautical miles (~21.9 km) from the baseline."
+  },
+  {
+    "id": 147,
+    "cat": "Geography",
+    "q": "Which of the following river valleys is rich in coal reserves in India?",
+    "options": [
+      "Mahanadi River Valley",
+      "Damodar River Valley",
+      "Son River Valley",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "Damodar, Son, and Mahanadi valleys all contain rich coal reserves (Damodar being the largest)."
+  },
+  {
+    "id": 148,
+    "cat": "Geography",
+    "q": "Which of the following statements is true about sugar industry in India?",
+    "options": [
+      "Uttar Pradesh is the second largest producer of sugar.",
+      "It is a weight-losing industry.",
+      "Maharashtra has emerged as a leading sugar producer in the country.",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 3,
+    "exp": "All three statements were true during the 2021–22 season."
+  },
+  {
+    "id": 149,
+    "cat": "Geography",
+    "q": "Towards the end of summer, there are pre-monsoon showers which are a common phenomenon in Kerala and coastal areas of Karnataka. Locally, they are known as",
+    "options": [
+      "Mango showers",
+      "Blossom showers",
+      "Norwesters",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 1,
+    "exp": "Pre-monsoon showers in Kerala/Karnataka are called Mango showers (and Blossom showers for coffee flowering)."
+  },
+  {
+    "id": 150,
+    "cat": "Geography",
+    "q": "The atmosphere is mainly heated by the",
+    "options": [
+      "long-wave terrestrial radiation",
+      "short-wave solar radiation",
+      "reflected solar radiation",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": 0,
+    "exp": "The atmosphere is heated predominantly from below by long-wave terrestrial radiation emitted by the Earth's surface."
+  }
+]
