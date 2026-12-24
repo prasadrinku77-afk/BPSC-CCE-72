@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPSC-CCE-72 | Prep Hub</title>
+  <title>BPSC-CCE-72 | Interactive Quiz Hub</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -21,7 +21,7 @@
     nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; padding: 0.75rem 0.5rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     nav button { border: none; background: #e5e7eb; color: var(--text); padding: 0.55rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
     nav button.active { background: var(--primary); color: #fff; }
-    main { max-width: 900px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
+    main { max-width: 920px; margin: 1.25rem auto; padding: 0 1rem 3rem; }
     .section { display: none; }
     .section.active { display: block; }
     .card { background: var(--card); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
@@ -37,17 +37,27 @@
     ul.clean-list li { margin-bottom: 0.5rem; }
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px; margin-top: 0.5rem; }
-    .quiz-option { display: block; width: 100%; text-align: left; padding: 0.7rem 0.9rem; margin: 0.45rem 0; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; font-size: 0.95rem; }
+    .quiz-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .score-pill { background: #eff6ff; color: var(--primary); font-weight: 700; font-size: 0.88rem; padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid #bfdbfe; }
+    .progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+    .q-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 1rem 0 0.25rem; }
+    .q-dot { width: 34px; height: 30px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .q-dot.current { border-color: var(--primary); outline: 2px solid #93c5fd; }
+    .q-dot.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .q-dot.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-option { display: block; width: 100%; text-align: left; padding: 0.72rem 0.95rem; margin: 0.45rem 0; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; font-size: 0.95rem; }
     .quiz-option:hover:not(:disabled) { background: #eef2ff; }
     .quiz-option:disabled { cursor: default; }
     .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
     .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 0.75rem; margin-right: 0.5rem; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 0.75rem; margin-right: 0.5rem; }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .error-box { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.92rem; }
-    .pyq-item { border-bottom: 1px solid #e5e7eb; padding: 0.9rem 0; }
-    .pyq-item:last-child { border-bottom: none; }
+    .pyq-item, .review-item { border-bottom: 1px solid #e5e7eb; padding: 0.9rem 0; }
+    .pyq-item:last-child, .review-item:last-child { border-bottom: none; }
     .ans-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 0.5rem 0.75rem; margin-top: 0.4rem; border-radius: 4px; font-size: 0.9rem; }
     input.search-box { width: 100%; padding: 0.6rem 0.9rem; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 0.75rem; font-size: 0.95rem; }
     footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: var(--muted); }
@@ -56,26 +66,77 @@
 <body>
 
   <header>
-    <h1>BPSC-CCE-72 Preparation Hub</h1>
-    <p>150 PYQs (71st BPSC) • Subject Notes • Current Affairs • Videos • Interactive Quiz</p>
+    <h1>BPSC-CCE-72 Interactive Quiz Hub</h1>
+    <p>Full 71st BPSC Quiz Mode • Subject Notes • Current Affairs • Videos • PYQ Reference</p>
   </header>
 
   <nav>
-    <button class="active" onclick="showSection('pyq', this)">PYQs (150)</button>
+    <button class="active" onclick="showSection('quiz', this)">Quiz (All)</button>
+    <button onclick="showSection('pyq', this)">PYQ Reference</button>
     <button onclick="showSection('notes', this)">Notes</button>
     <button onclick="showSection('current-affairs', this)">Current Affairs</button>
     <button onclick="showSection('videos', this)">Videos</button>
-    <button onclick="showSection('quiz', this)">Quiz</button>
   </nav>
 
   <main>
-    <!-- 1. PYQs -->
-    <section id="pyq" class="section active">
+    <!-- 1. QUIZ (DEFAULT ACTIVE) -->
+    <section id="quiz" class="section active">
       <div class="card">
-        <h2>71st BPSC Prelims 2025 — All 150 Questions</h2>
+        <h2>71st BPSC Full Interactive Quiz</h2>
+        <div class="sub-tabs" id="quiz-filters">
+          <button class="active" onclick="startQuizCategory('All', this)">All Questions</button>
+          <button onclick="startQuizCategory('Reasoning', this)">Reasoning</button>
+          <button onclick="startQuizCategory('Current Affairs', this)">Current Affairs</button>
+          <button onclick="startQuizCategory('Economy', this)">Economy</button>
+          <button onclick="startQuizCategory('Polity', this)">Polity</button>
+          <button onclick="startQuizCategory('History', this)">History</button>
+          <button onclick="startQuizCategory('Geography', this)">Geography</button>
+          <button onclick="startQuizCategory('Science', this)">Science</button>
+        </div>
+
+        <div id="quiz-error"></div>
+
+        <div id="quiz-container">
+          <div class="quiz-topbar">
+            <p id="quiz-progress" class="muted">Loading questions...</p>
+            <span id="quiz-score-pill" class="score-pill">Score: 0 / 0</span>
+          </div>
+          <div class="progress-bar">
+            <div id="quiz-progress-fill" class="progress-fill"></div>
+          </div>
+
+          <span id="quiz-cat-badge" class="badge">Loading</span>
+          <h3 id="quiz-question" style="margin: 0.35rem 0 0.75rem;"></h3>
+          <div id="quiz-options"></div>
+          <p id="quiz-feedback" style="margin-top: 0.65rem; font-weight: 600;"></p>
+          <p id="quiz-exp" class="muted" style="margin-top: 0.3rem;"></p>
+
+          <div>
+            <button id="prev-btn" class="btn-primary" onclick="prevQuestion()">Previous</button>
+            <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Next Question</button>
+            <button class="btn-secondary" onclick="showQuizResult()">Finish & Review</button>
+          </div>
+
+          <div id="quiz-navigator" class="q-nav" aria-label="Question navigator"></div>
+        </div>
+
+        <div id="quiz-result" style="display:none;">
+          <h3>Quiz Completed!</h3>
+          <p id="score-text" style="margin: 0.5rem 0; font-weight: 600;"></p>
+          <button class="btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+          <button class="btn-secondary" onclick="backToQuizQuestions()">Back to Questions</button>
+          <div id="quiz-review-list" style="margin-top: 1rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PYQ REFERENCE -->
+    <section id="pyq" class="section">
+      <div class="card">
+        <h2>71st BPSC Prelims 2025 — Answer Key Reference</h2>
         <input type="text" id="pyq-search" class="search-box" placeholder="Search questions or keywords..." oninput="renderPYQs()" />
         <div class="sub-tabs" id="pyq-filters">
-          <button class="active" onclick="filterPYQ('All', this)">All (150)</button>
+          <button class="active" onclick="filterPYQ('All', this)">All</button>
           <button onclick="filterPYQ('Reasoning', this)">Reasoning</button>
           <button onclick="filterPYQ('Current Affairs', this)">Current Affairs</button>
           <button onclick="filterPYQ('Economy', this)">Economy</button>
@@ -88,7 +149,7 @@
       </div>
     </section>
 
-    <!-- 2. NOTES -->
+    <!-- 3. NOTES -->
     <section id="notes" class="section">
       <div class="card">
         <h2>Subject-Wise Notes</h2>
@@ -131,7 +192,7 @@
       </div>
     </section>
 
-    <!-- 3. CURRENT AFFAIRS -->
+    <!-- 4. CURRENT AFFAIRS -->
     <section id="current-affairs" class="section">
       <div class="card">
         <h2>Current Affairs (December 2026)</h2>
@@ -148,11 +209,11 @@
       </div>
     </section>
 
-    <!-- 4. VIDEOS -->
+    <!-- 5. VIDEOS -->
     <section id="videos" class="section">
       <div class="card">
         <h2>Video Lectures</h2>
-        <p class="muted">Code mein <code>VIDEO_ID</code> ki jagah apne YouTube video ka ID daal dein.</p>
+        <p class="muted">Replace <code>VIDEO_ID</code> in the embed URLs with your YouTube video IDs.</p>
       </div>
       <div class="video-grid">
         <div class="card video-card">
@@ -165,37 +226,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 5. QUIZ -->
-    <section id="quiz" class="section">
-      <div class="card">
-        <h2>71st BPSC Interactive Quiz (All 150 Questions)</h2>
-        <div class="sub-tabs" id="quiz-filters">
-          <button class="active" onclick="startQuizCategory('All', this)">All (150)</button>
-          <button onclick="startQuizCategory('Reasoning', this)">Reasoning</button>
-          <button onclick="startQuizCategory('Current Affairs', this)">Current Affairs</button>
-          <button onclick="startQuizCategory('Economy', this)">Economy</button>
-          <button onclick="startQuizCategory('Polity', this)">Polity</button>
-          <button onclick="startQuizCategory('History', this)">History</button>
-          <button onclick="startQuizCategory('Geography', this)">Geography</button>
-          <button onclick="startQuizCategory('Science', this)">Science</button>
-        </div>
-        <div id="quiz-container">
-          <p id="quiz-progress" class="muted">Loading questions...</p>
-          <h3 id="quiz-question" style="margin: 0.5rem 0 0.75rem;"></h3>
-          <div id="quiz-options"></div>
-          <p id="quiz-feedback" style="margin-top: 0.6rem; font-weight: 600;"></p>
-          <p id="quiz-exp" class="muted" style="margin-top: 0.3rem;"></p>
-          <button id="prev-btn" class="btn-primary" onclick="prevQuestion()">Previous</button>
-          <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Next Question</button>
-        </div>
-        <div id="quiz-result" style="display:none;">
-          <h3>Quiz Completed!</h3>
-          <p id="score-text" style="margin: 0.5rem 0;"></p>
-          <button class="btn-primary" onclick="restartQuiz()">Restart Quiz</button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>BPSC-CCE-72 Study Portal</footer>
@@ -203,12 +233,37 @@
   <script>
     let allQuestions = [];
     let currentPYQCategory = 'All';
+    let currentQuizCategory = 'All';
 
     let quizList = [];
     let currentQuizIndex = 0;
     let userAnswers = {};
 
-    // Navigation between main sections
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeAnswerIndex(item) {
+      const raw = item.ans ?? item.answer;
+      if (typeof raw === 'number') return raw;
+      if (typeof raw === 'string') {
+        const upper = raw.trim().toUpperCase();
+        if (['A', 'B', 'C', 'D', 'E'].includes(upper)) {
+          return upper.charCodeAt(0) - 65;
+        }
+        const parsed = Number(upper);
+        if (!Number.isNaN(parsed)) return parsed;
+        if (Array.isArray(item.options)) {
+          return item.options.findIndex(o => String(o).trim().toLowerCase() === raw.trim().toLowerCase());
+        }
+      }
+      return -1;
+    }
+
     function showSection(sectionId, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(sectionId);
@@ -217,12 +272,9 @@
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
 
-      if (sectionId === 'quiz' && allQuestions.length > 0 && quizList.length === 0) {
-        startQuizCategory('All', document.querySelector('#quiz-filters button'));
-      }
+      if (sectionId === 'pyq') renderPYQs();
     }
 
-    // Subject Notes sub-tabs
     function showNote(noteId, btn) {
       document.querySelectorAll('.note-pane').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('note-' + noteId);
@@ -232,7 +284,6 @@
       btn.classList.add('active');
     }
 
-    // Filter PYQs by category
     function filterPYQ(category, btn) {
       currentPYQCategory = category;
       document.querySelectorAll('#pyq-filters button').forEach(b => b.classList.remove('active'));
@@ -240,23 +291,11 @@
       renderPYQs();
     }
 
-    // Helper to safely escape HTML text
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Render PYQ list
     function renderPYQs() {
       const container = document.getElementById('pyq-list');
       const query = (document.getElementById('pyq-search').value || '').trim().toLowerCase();
 
-      if (allQuestions.length === 0) {
-        return;
-      }
+      if (allQuestions.length === 0) return;
 
       const filtered = allQuestions.filter(item => {
         const cat = (item.cat || item.category || '').toString();
@@ -279,17 +318,13 @@
         const cat = item.cat || item.category || 'General';
         const q = item.q || item.question || '';
         const options = Array.isArray(item.options) ? item.options : [];
-        const ansIdx = item.ans ?? item.answer ?? -1;
+        const ansIdx = normalizeAnswerIndex(item);
         const exp = item.exp || item.explanation || '';
 
-        const optHtml = options.map((opt, i) => {
-          const label = String.fromCharCode(65 + i);
-          return `<li>${label}) ${escapeHtml(opt)}</li>`;
-        }).join('');
-
-        const ansLabel = (typeof ansIdx === 'number' && options[ansIdx] !== undefined)
+        const optHtml = options.map((opt, i) => `<li>${String.fromCharCode(65 + i)}) ${escapeHtml(opt)}</li>`).join('');
+        const ansLabel = (ansIdx >= 0 && options[ansIdx] !== undefined)
           ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx])}`
-          : escapeHtml(ansIdx);
+          : escapeHtml(item.ans ?? item.answer ?? 'N/A');
 
         return `
           <div class="pyq-item">
@@ -305,8 +340,8 @@
       }).join('');
     }
 
-    // Start Quiz by Category
     function startQuizCategory(category, btn) {
+      currentQuizCategory = category;
       if (btn) {
         document.querySelectorAll('#quiz-filters button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
@@ -324,9 +359,40 @@
       renderQuizQuestion();
     }
 
-    // Render current quiz question
+    function getCurrentScore() {
+      let score = 0;
+      let attempted = 0;
+      quizList.forEach((item, idx) => {
+        if (userAnswers[idx] !== undefined) {
+          attempted++;
+          if (userAnswers[idx] === normalizeAnswerIndex(item)) score++;
+        }
+      });
+      return { score, attempted };
+    }
+
+    function renderNavigator() {
+      const navEl = document.getElementById('quiz-navigator');
+      navEl.innerHTML = quizList.map((item, idx) => {
+        const chosen = userAnswers[idx];
+        const ansIdx = normalizeAnswerIndex(item);
+        let cls = 'q-dot';
+        if (idx === currentQuizIndex) cls += ' current';
+        if (chosen !== undefined) cls += chosen === ansIdx ? ' correct' : ' wrong';
+        return `<button class="${cls}" onclick="jumpToQuestion(${idx})" title="Question ${idx + 1}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function jumpToQuestion(idx) {
+      currentQuizIndex = idx;
+      renderQuizQuestion();
+    }
+
     function renderQuizQuestion() {
       const progressEl = document.getElementById('quiz-progress');
+      const scorePill = document.getElementById('quiz-score-pill');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const badgeEl = document.getElementById('quiz-cat-badge');
       const questionEl = document.getElementById('quiz-question');
       const optionsEl = document.getElementById('quiz-options');
       const feedbackEl = document.getElementById('quiz-feedback');
@@ -335,25 +401,34 @@
       const nextBtn = document.getElementById('next-btn');
 
       if (quizList.length === 0) {
-        progressEl.textContent = '';
-        questionEl.textContent = 'No questions available in this category.';
+        progressEl.textContent = '0 questions';
+        scorePill.textContent = 'Score: 0 / 0';
+        progressFill.style.width = '0%';
+        badgeEl.textContent = currentQuizCategory;
+        questionEl.textContent = 'No questions found for this category.';
         optionsEl.innerHTML = '';
         feedbackEl.textContent = '';
         expEl.textContent = '';
         prevBtn.disabled = true;
         nextBtn.disabled = true;
+        document.getElementById('quiz-navigator').innerHTML = '';
         return;
       }
 
       const item = quizList[currentQuizIndex];
       const q = item.q || item.question || '';
+      const cat = item.cat || item.category || 'General';
       const options = Array.isArray(item.options) ? item.options : [];
-      const ansIdx = item.ans ?? item.answer;
+      const ansIdx = normalizeAnswerIndex(item);
       const exp = item.exp || item.explanation || '';
       const chosen = userAnswers[currentQuizIndex];
+      const { score, attempted } = getCurrentScore();
 
-      progressEl.textContent = `Question ${currentQuizIndex + 1} of ${quizList.length} • ${item.cat || item.category || 'General'}`;
-      questionEl.textContent = q;
+      progressEl.textContent = `Question ${currentQuizIndex + 1} of ${quizList.length} (Attempted: ${attempted})`;
+      scorePill.textContent = `Score: ${score} / ${quizList.length}`;
+      progressFill.style.width = `${((currentQuizIndex + 1) / quizList.length) * 100}%`;
+      badgeEl.textContent = cat;
+      questionEl.textContent = `Q${item.id ?? (currentQuizIndex + 1)}. ${q}`;
       optionsEl.innerHTML = '';
       feedbackEl.textContent = '';
       expEl.textContent = '';
@@ -379,15 +454,17 @@
           feedbackEl.textContent = 'Correct!';
           feedbackEl.style.color = '#16a34a';
         } else {
-          feedbackEl.textContent = `Incorrect. Correct answer: ${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}`;
+          const correctLabel = ansIdx >= 0 ? `${String.fromCharCode(65 + ansIdx)}) ${options[ansIdx] || ''}` : 'N/A';
+          feedbackEl.textContent = `Incorrect. Correct answer: ${correctLabel}`;
           feedbackEl.style.color = '#dc2626';
         }
-        expEl.textContent = exp;
+        expEl.textContent = exp ? `Explanation: ${exp}` : '';
       }
 
       prevBtn.disabled = currentQuizIndex === 0;
       nextBtn.disabled = false;
       nextBtn.textContent = currentQuizIndex === quizList.length - 1 ? 'Finish Quiz' : 'Next Question';
+      renderNavigator();
     }
 
     function selectOption(selectedIdx) {
@@ -413,50 +490,81 @@
     }
 
     function showQuizResult() {
-      let score = 0;
-      quizList.forEach((item, idx) => {
-        const ansIdx = item.ans ?? item.answer;
-        if (userAnswers[idx] === ansIdx) score++;
-      });
+      if (quizList.length === 0) return;
+      const { score, attempted } = getCurrentScore();
+      const pct = Math.round((score / quizList.length) * 100);
 
       document.getElementById('quiz-container').style.display = 'none';
       document.getElementById('quiz-result').style.display = 'block';
-      document.getElementById('score-text').textContent = `You scored ${score} out of ${quizList.length} (${Math.round((score / quizList.length) * 100)}%).`;
+      document.getElementById('score-text').textContent =
+        `Score: ${score} / ${quizList.length} (${pct}%) • Attempted: ${attempted} / ${quizList.length}`;
+
+      const reviewEl = document.getElementById('quiz-review-list');
+      reviewEl.innerHTML = quizList.map((item, idx) => {
+        const q = item.q || item.question || '';
+        const options = Array.isArray(item.options) ? item.options : [];
+        const ansIdx = normalizeAnswerIndex(item);
+        const chosen = userAnswers[idx];
+        const exp = item.exp || item.explanation || '';
+
+        const chosenText = chosen === undefined
+          ? 'Not Attempted'
+          : `${String.fromCharCode(65 + chosen)}) ${escapeHtml(options[chosen] ?? '')}`;
+        const correctText = ansIdx >= 0
+          ? `${String.fromCharCode(65 + ansIdx)}) ${escapeHtml(options[ansIdx] ?? '')}`
+          : 'N/A';
+
+        return `
+          <div class="review-item">
+            <strong>Q${idx + 1}. ${escapeHtml(q)}</strong>
+            <div class="muted" style="margin-top:0.25rem;">Your answer: ${chosenText}</div>
+            <div class="ans-box">
+              <strong>Correct:</strong> ${correctText}
+              ${exp ? `<br><span class="muted">${escapeHtml(exp)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function backToQuizQuestions() {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      renderQuizQuestion();
     }
 
     function restartQuiz() {
       currentQuizIndex = 0;
       userAnswers = {};
-      document.getElementById('quiz-container').style.display = 'block';
       document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
       renderQuizQuestion();
     }
 
-    // Load 71st_bpsc_questions.json on page load
     async function loadQuestions() {
-      const pyqContainer = document.getElementById('pyq-list');
+      const errBox = document.getElementById('quiz-error');
       try {
         const response = await fetch('./71st_bpsc_questions.json');
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status} — Could not find 71st_bpsc_questions.json`);
+          throw new Error(`HTTP ${response.status} — Could not fetch 71st_bpsc_questions.json`);
         }
         const data = await response.json();
         allQuestions = Array.isArray(data) ? data : (data.questions || []);
 
         if (allQuestions.length === 0) {
-          throw new Error('JSON file loaded, but no questions array was found.');
+          throw new Error('JSON loaded, but no questions were found.');
         }
 
-        renderPYQs();
+        errBox.innerHTML = '';
         startQuizCategory('All', document.querySelector('#quiz-filters button'));
       } catch (err) {
-        pyqContainer.innerHTML = `
-          <div class="error-box">
-            <strong>Failed to load questions:</strong> ${escapeHtml(err.message)}<br>
-            Make sure <code>71st_bpsc_questions.json</code> is in the same folder as <code>index.html</code> and contains valid JSON.
+        errBox.innerHTML = `
+          <div class="error-box" style="margin-bottom:0.85rem;">
+            <strong>Could not load quiz questions:</strong> ${escapeHtml(err.message)}<br>
+            Ensure <code>71st_bpsc_questions.json</code> is valid JSON in the root of your repository.
           </div>
         `;
-        document.getElementById('quiz-progress').textContent = 'Questions failed to load.';
+        document.getElementById('quiz-progress').textContent = 'Quiz unavailable';
       }
     }
 
