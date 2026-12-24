@@ -30,14 +30,17 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
     .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
     .home-tile { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; background: #f9fafb; }
-    .pyq-schedule { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
+    .pyq-schedule { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
     .pyq-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 0.95rem 1.1rem; background: #fafafa; }
+    .pyq-row.active-exam { border-color: #93c5fd; background: #eff6ff; }
     .pyq-row.scheduled { border-left-color: var(--accent); background: #fffbeb; }
+    .pyq-row.error { border-left-color: #dc2626; background: #fef2f2; }
     .pyq-meta { flex: 1 1 360px; }
     .pyq-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .status-pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
     .status-ready { background: #dcfce7; color: #14532d; }
     .status-scheduled { background: #fef3c7; color: #92400e; }
+    .status-error { background: #fee2e2; color: #991b1b; }
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .sub-tabs button { border: 1px solid var(--primary); background: #fff; color: var(--primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .sub-tabs button.active { background: var(--accent); border-color: var(--accent); color: #111827; }
@@ -95,8 +98,8 @@
     <section id="home" class="section active">
       <div class="card">
         <h2>Welcome to BPSC-CCE-72 Hub</h2>
-        <p class="muted">Jump straight into scheduled prelims PYQ quizzes, review answer keys, or revise notes and current affairs.</p>
-        <div class="home-grid">
+        <p class="muted">Jump straight into any deployed BPSC prelims PYQ quiz, review answer keys, or revise notes and current affairs.</p>
+        <div class="home-grid" id="home-quick-grid">
           <div class="home-tile">
             <span class="badge">PYQ Reference</span>
             <h3>71st BPSC Prelims Quiz</h3>
@@ -106,16 +109,16 @@
             </div>
           </div>
           <div class="home-tile">
-            <span class="badge">Scheduled</span>
-            <h3>70th BPSC Prelims</h3>
-            <p class="muted">Row slot reserved in PYQ Reference for adding <code>70th_bpsc_questions.json</code>.</p>
+            <span class="badge">PYQ Archive</span>
+            <h3>All Prelims Sets (60–71)</h3>
+            <p class="muted">Browse every deployed JSON dataset including 70th Re-Exam and 69th Complete.</p>
             <div class="btn-row">
-              <button class="btn-secondary" onclick="showSection('pyq', document.getElementById('nav-pyq'))">View Schedule</button>
+              <button class="btn-secondary" onclick="showSection('pyq', document.getElementById('nav-pyq'))">View All Sets</button>
             </div>
           </div>
           <div class="home-tile">
             <span class="badge">Revision</span>
-            <h3>Notes & Current Affairs</h3>
+            <h3>Notes &amp; Current Affairs</h3>
             <p class="muted">Quick subject notes and Bihar/National updates.</p>
             <div class="btn-row">
               <button class="btn-secondary" onclick="showSection('notes', document.getElementById('nav-notes'))">Notes</button>
@@ -126,43 +129,12 @@
       </div>
     </section>
 
-    <!-- PYQ REFERENCE (SCHEDULED ROWS + 71ST INTERACTIVE QUIZ + 70TH SLOT) -->
+    <!-- PYQ REFERENCE -->
     <section id="pyq" class="section">
       <div class="card">
-        <h2>PYQ Reference — Scheduled Prelims Sets</h2>
-        <p class="muted">Row-wise schedule so additional BPSC prelims papers can be plugged in without changing the layout.</p>
-
-        <div class="pyq-schedule">
-          <!-- Row 1: 71st BPSC -->
-          <div class="pyq-row" id="row-71st">
-            <div class="pyq-meta">
-              <h3>
-                71st BPSC Prelims Questions
-                <span class="status-pill status-ready" id="status-71st">Ready</span>
-              </h3>
-              <p class="muted" id="meta-71st">Source: <code>71st_bpsc_questions.json</code> • Full Interactive Quiz</p>
-            </div>
-            <div class="pyq-actions">
-              <button class="btn-primary" onclick="openPYQQuiz('71st')">Interactive Quiz</button>
-              <button class="btn-secondary" onclick="toggleKeyView('71st')">Answer Key</button>
-            </div>
-          </div>
-
-          <!-- Row 2: 70th BPSC (Scheduled for future addition) -->
-          <div class="pyq-row scheduled" id="row-70th">
-            <div class="pyq-meta">
-              <h3>
-                70th BPSC Prelims Questions
-                <span class="status-pill status-scheduled" id="status-70th">Scheduled</span>
-              </h3>
-              <p class="muted" id="meta-70th">Source: <code>70th_bpsc_questions.json</code> • Pending upload (add file &amp; enable in <code>PYQ_SCHEDULE</code>)</p>
-            </div>
-            <div class="pyq-actions">
-              <button class="btn-primary" id="btn-quiz-70th" onclick="openPYQQuiz('70th')" disabled>Interactive Quiz</button>
-              <button class="btn-secondary" id="btn-key-70th" onclick="toggleKeyView('70th')" disabled>Answer Key</button>
-            </div>
-          </div>
-        </div>
+        <h2>PYQ Reference — Deployed Prelims Sets</h2>
+        <p class="muted" id="pyq-summary">Loading JSON datasets from repository root...</p>
+        <div class="pyq-schedule" id="pyq-schedule-list"></div>
       </div>
 
       <!-- Active PYQ Interactive Quiz Panel -->
@@ -216,7 +188,7 @@
         </div>
       </div>
 
-      <!-- Optional Key Reference Panel -->
+      <!-- Answer Key Reference Panel -->
       <div class="card" id="pyq-key-panel" style="display:none;">
         <h2 id="active-key-title">Answer Key Reference</h2>
         <input type="text" id="pyq-search" class="search-box" placeholder="Search questions or keywords..." oninput="renderPYQs()" />
@@ -313,21 +285,111 @@
     </section>
   </main>
 
-  <footer>BPSC-CCE-72 Study Portal</footer>
+  <footer>BPSC-CCE-72 Study Portal • Deployed on Vercel</footer>
 
   <script>
-    // Scheduled PYQ rows — set enabled: true once 70th_bpsc_questions.json is uploaded
+    // All JSON datasets present in prasadrinku77-afk/BPSC-CCE-72
+    const PYQ_ORDER = [
+      '71st',
+      '70th_reexam',
+      '70th',
+      '69th',
+      '68th',
+      '67th',
+      '66th',
+      '65th',
+      '64th',
+      '63rd',
+      '60_62nd'
+    ];
+
     const PYQ_SCHEDULE = {
       '71st': {
         label: '71st BPSC Prelims Questions',
         file: './71st_bpsc_questions.json',
         enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '70th_reexam': {
+        label: '70th BPSC Re-Exam Questions',
+        file: './70th_reexam_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
         questions: []
       },
       '70th': {
         label: '70th BPSC Prelims Questions',
         file: './70th_bpsc_questions.json',
         enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '69th': {
+        label: '69th BPSC CCE Prelims (Complete)',
+        file: './69th_bpsc_questions_complete.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '68th': {
+        label: '68th BPSC Prelims Questions',
+        file: './68th_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '67th': {
+        label: '67th BPSC Prelims Questions',
+        file: './67th_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '66th': {
+        label: '66th BPSC Prelims Questions',
+        file: './66th_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '65th': {
+        label: '65th BPSC Prelims Questions',
+        file: './65th_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '64th': {
+        label: '64th BPSC Prelims Questions',
+        file: './64th_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '63rd': {
+        label: '63rd BPSC Prelims Questions',
+        file: './63rd_bpsc_questions.json',
+        enabled: true,
+        loaded: false,
+        error: '',
+        questions: []
+      },
+      '60_62nd': {
+        label: '60th–62nd BPSC Prelims Questions',
+        file: './60_62nd_bpsc_prelims.json',
+        enabled: true,
+        loaded: false,
+        error: '',
         questions: []
       }
     };
@@ -363,6 +425,15 @@
       return -1;
     }
 
+    function matchesCategory(item, category) {
+      if (category === 'All') return true;
+      const cat = (item.cat || item.category || '').toString().toLowerCase();
+      if (category === 'Reasoning') {
+        return cat.includes('reasoning') || cat.includes('math');
+      }
+      return cat === category.toLowerCase();
+    }
+
     function showSection(sectionId, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(sectionId);
@@ -381,12 +452,60 @@
       btn.classList.add('active');
     }
 
+    function renderScheduleRows() {
+      const listEl = document.getElementById('pyq-schedule-list');
+      listEl.innerHTML = PYQ_ORDER.map(key => {
+        const entry = PYQ_SCHEDULE[key];
+        const fileName = entry.file.replace('./', '');
+        const isActive = key === activeExamKey;
+
+        let pillClass = 'status-scheduled';
+        let pillText = 'Scheduled';
+        let rowClass = 'pyq-row scheduled';
+        let metaText = `Source: <code>${escapeHtml(fileName)}</code> • Pending`;
+        let disabledAttr = 'disabled';
+
+        if (!entry.enabled) {
+          rowClass = 'pyq-row scheduled';
+        } else if (entry.loaded) {
+          pillClass = 'status-ready';
+          pillText = `Ready (${entry.questions.length} Qs)`;
+          rowClass = `pyq-row${isActive ? ' active-exam' : ''}`;
+          metaText = `Source: <code>${escapeHtml(fileName)}</code> • ${entry.questions.length} Questions Loaded`;
+          disabledAttr = '';
+        } else if (entry.error) {
+          pillClass = 'status-error';
+          pillText = 'Unavailable';
+          rowClass = 'pyq-row error';
+          metaText = `Source: <code>${escapeHtml(fileName)}</code> • ${escapeHtml(entry.error)}`;
+        }
+
+        return `
+          <div class="${rowClass}" id="row-${key}">
+            <div class="pyq-meta">
+              <h3>
+                ${escapeHtml(entry.label)}
+                <span class="status-pill ${pillClass}">${pillText}</span>
+              </h3>
+              <p class="muted">${metaText}</p>
+            </div>
+            <div class="pyq-actions">
+              <button class="btn-primary" onclick="openPYQQuiz('${key}')" ${disabledAttr}>Interactive Quiz</button>
+              <button class="btn-secondary" onclick="toggleKeyView('${key}')" ${disabledAttr}>Answer Key</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function openPYQQuiz(examKey) {
       const entry = PYQ_SCHEDULE[examKey];
-      if (!entry || !entry.enabled) return;
+      if (!entry || !entry.enabled || !entry.loaded) return;
 
       activeExamKey = examKey;
+      renderScheduleRows();
       showSection('pyq', document.getElementById('nav-pyq'));
+      document.getElementById('quiz-error').innerHTML = '';
       document.getElementById('active-quiz-title').textContent = `${entry.label} — Full Interactive Quiz`;
       document.getElementById('pyq-quiz-panel').style.display = 'block';
 
@@ -397,12 +516,18 @@
 
     function toggleKeyView(examKey) {
       const entry = PYQ_SCHEDULE[examKey];
-      if (!entry || !entry.enabled) return;
+      if (!entry || !entry.enabled || !entry.loaded) return;
 
+      const wasSame = activeExamKey === examKey;
       activeExamKey = examKey;
+      renderScheduleRows();
       showSection('pyq', document.getElementById('nav-pyq'));
       const keyPanel = document.getElementById('pyq-key-panel');
-      keyPanel.style.display = keyPanel.style.display === 'none' ? 'block' : 'none';
+      if (!wasSame) {
+        keyPanel.style.display = 'block';
+      } else {
+        keyPanel.style.display = keyPanel.style.display === 'none' ? 'block' : 'none';
+      }
       document.getElementById('active-key-title').textContent = `${entry.label} — Answer Key Reference`;
       renderPYQs();
     }
@@ -426,11 +551,10 @@
       }
 
       const filtered = questions.filter(item => {
-        const cat = (item.cat || item.category || '').toString();
         const qText = (item.q || item.question || '').toString().toLowerCase();
         const expText = (item.exp || item.explanation || '').toString().toLowerCase();
         const optsText = Array.isArray(item.options) ? item.options.join(' ').toLowerCase() : '';
-        const matchCat = currentPYQCategory === 'All' || cat.toLowerCase() === currentPYQCategory.toLowerCase();
+        const matchCat = matchesCategory(item, currentPYQCategory);
         const matchQuery = !query || qText.includes(query) || expText.includes(query) || optsText.includes(query);
         return matchCat && matchQuery;
       });
@@ -475,10 +599,7 @@
       }
 
       const sourceQuestions = PYQ_SCHEDULE[activeExamKey]?.questions || [];
-      quizList = sourceQuestions.filter(item => {
-        const cat = (item.cat || item.category || '').toString();
-        return category === 'All' || cat.toLowerCase() === category.toLowerCase();
-      });
+      quizList = sourceQuestions.filter(item => matchesCategory(item, category));
 
       currentQuizIndex = 0;
       userAnswers = {};
@@ -670,48 +791,59 @@
 
     async function loadScheduledPYQs() {
       const errBox = document.getElementById('quiz-error');
+      const summaryEl = document.getElementById('pyq-summary');
+      renderScheduleRows();
 
-      for (const [key, entry] of Object.entries(PYQ_SCHEDULE)) {
-        const statusEl = document.getElementById(`status-${key}`);
-        const metaEl = document.getElementById(`meta-${key}`);
-        const quizBtn = document.getElementById(`btn-quiz-${key}`);
-        const keyBtn = document.getElementById(`btn-key-${key}`);
-
-        if (!entry.enabled) {
-          if (statusEl) {
-            statusEl.textContent = 'Scheduled';
-            statusEl.className = 'status-pill status-scheduled';
-          }
-          continue;
-        }
+      const tasks = PYQ_ORDER.map(async key => {
+        const entry = PYQ_SCHEDULE[key];
+        if (!entry.enabled) return;
 
         try {
-          const response = await fetch(entry.file);
+          const response = await fetch(entry.file, { cache: 'no-store' });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const data = await response.json();
-          entry.questions = Array.isArray(data) ? data : (data.questions || []);
-
-          if (statusEl) {
-            statusEl.textContent = `Ready (${entry.questions.length} Qs)`;
-            statusEl.className = 'status-pill status-ready';
-          }
-          if (metaEl) {
-            metaEl.innerHTML = `Source: <code>${escapeHtml(entry.file.replace('./', ''))}</code> • ${entry.questions.length} Questions Loaded`;
-          }
-          if (quizBtn) quizBtn.disabled = false;
-          if (keyBtn) keyBtn.disabled = false;
+          const list = Array.isArray(data) ? data : (data.questions || []);
+          entry.questions = list;
+          entry.loaded = list.length > 0;
+          entry.error = list.length ? '' : 'Empty JSON array';
         } catch (err) {
-          if (key === activeExamKey) {
-            errBox.innerHTML = `
-              <div class="error-box">
-                <strong>Could not load ${escapeHtml(entry.file)}:</strong> ${escapeHtml(err.message)}
-              </div>
-            `;
-          }
+          entry.loaded = false;
+          entry.error = err.message || 'Fetch failed';
         }
+      });
+
+      await Promise.allSettled(tasks);
+
+      const loadedKeys = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].loaded);
+      const totalQuestions = loadedKeys.reduce((sum, k) => sum + PYQ_SCHEDULE[k].questions.length, 0);
+      const failedEntries = PYQ_ORDER.filter(k => PYQ_SCHEDULE[k].enabled && !PYQ_SCHEDULE[k].loaded);
+
+      summaryEl.textContent =
+        `${loadedKeys.length} of ${PYQ_ORDER.length} datasets deployed • ${totalQuestions} total questions ready.`;
+
+      if (!PYQ_SCHEDULE[activeExamKey]?.loaded && loadedKeys.length > 0) {
+        activeExamKey = loadedKeys[0];
       }
 
-      if (PYQ_SCHEDULE['71st'].questions.length > 0) {
+      renderScheduleRows();
+
+      if (failedEntries.length > 0) {
+        const failedList = failedEntries
+          .map(k => `${PYQ_SCHEDULE[k].file.replace('./', '')} (${PYQ_SCHEDULE[k].error})`)
+          .join(', ');
+        errBox.innerHTML = `
+          <div class="error-box">
+            <strong>Some JSON files could not be loaded:</strong> ${escapeHtml(failedList)}
+          </div>
+        `;
+      } else {
+        errBox.innerHTML = '';
+      }
+
+      const activeEntry = PYQ_SCHEDULE[activeExamKey];
+      if (activeEntry && activeEntry.loaded) {
+        document.getElementById('active-quiz-title').textContent = `${activeEntry.label} — Full Interactive Quiz`;
+        document.getElementById('active-key-title').textContent = `${activeEntry.label} — Answer Key Reference`;
         startQuizCategory('All', document.querySelector('#quiz-filters button'));
         renderPYQs();
       } else {
