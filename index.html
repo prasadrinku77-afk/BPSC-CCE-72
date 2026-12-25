@@ -54,7 +54,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-[100dvh] transition-colors duration-200">
 
-  <!-- ==================== SHARED APP SHELL (Top Header + 5-Tab Nav) ==================== -->
+  <!-- ==================== SHARED APP SHELL ==================== -->
   <div id="app-shell" class="min-h-[100dvh] flex flex-col">
     <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 safe-pt">
       <div class="max-w-4xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-3">
@@ -79,35 +79,19 @@
         </div>
       </div>
 
-      <!-- Responsive Top Navigation Bar (5 Tabs) -->
       <nav aria-label="Main Navigation" class="max-w-4xl mx-auto px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" data-nav="home" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Home
-        </button>
-        <button type="button" data-nav="pyq" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Previous Year Questions
-        </button>
-        <button type="button" data-nav="notes" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Notes
-        </button>
-        <button type="button" data-nav="current-affairs" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Current Affairs
-        </button>
-        <button type="button" data-nav="videos" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Videos
-        </button>
-        <button type="button" data-nav="subject-pyq" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Subject Wise PYQ
-        </button>
-        <button type="button" data-nav="subject-pyq-video" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
-          Subject Wise PYQ Video
-        </button>
+        <button type="button" data-nav="home" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Home</button>
+        <button type="button" data-nav="pyq" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Previous Year Questions</button>
+        <button type="button" data-nav="notes" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Notes</button>
+        <button type="button" data-nav="current-affairs" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Current Affairs</button>
+        <button type="button" data-nav="videos" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Videos</button>
+        <button type="button" data-nav="subject-pyq" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Subject Wise PYQ</button>
+        <button type="button" data-nav="subject-pyq-video" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">Subject Wise PYQ Video</button>
       </nav>
     </header>
 
-    <!-- ==================== VIEW 1: HOME SCREEN WITH COUNTDOWN + HISTORY DI ==================== -->
+    <!-- ==================== VIEW 1: HOME ==================== -->
     <main id="view-home" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-6 anim-fade-up">
-      <!-- Prominent Live Countdown Card -->
       <section class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/20 text-center space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider text-indigo-100">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -119,7 +103,6 @@
           <p id="home-cd-sub" class="text-xs sm:text-sm text-indigo-100">Stay consistent and focused — every day counts toward the exam.</p>
         </div>
 
-        <!-- Live Countdown Timer Boxes -->
         <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-xl mx-auto pt-1">
           <div class="rounded-2xl bg-white/15 backdrop-blur-sm py-3.5 px-2 sm:py-5">
             <div id="cd-days" class="text-2xl sm:text-5xl font-extrabold tabular-nums">00</div>
@@ -141,7 +124,6 @@
         <p id="cd-status" class="hidden text-xs sm:text-sm font-bold text-emerald-200"></p>
       </section>
 
-      <!-- History Prelims DI & Trend Analysis (60th-62nd to 71st) -->
       <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
@@ -178,106 +160,72 @@
           </div>
         </div>
 
-        <!-- Walkthrough Video (MP4 with Sound) -->
         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 id="di-video-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                Video Walkthrough (With Audio)
-              </h4>
-              <p id="di-video-sub" class="text-[11px] text-slate-500 dark:text-slate-400">
-                Narrated summary of the 60th–71st History trend deck, plus the raw PPTX deck.
-              </p>
+              <h4 id="di-video-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Video Walkthrough (With Audio)</h4>
+              <p id="di-video-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Narrated summary of the 60th–71st History trend deck, plus the raw PPTX deck.</p>
             </div>
-            <a
-              href="/BPSC%20History%20Prelims%20Pattern%20Analysis%20%2860th%E2%80%9371st%29.pptx"
-              download
-              class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition"
-            >
+            <a href="/BPSC%20History%20Prelims%20Pattern%20Analysis%20%2860th%E2%80%9371st%29.pptx" download class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition">
               Download PPTX
             </a>
           </div>
-
           <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
-            <video
-              controls
-              preload="metadata"
-              playsinline
-              class="w-full aspect-video bg-black"
-            >
+            <video controls preload="metadata" playsinline class="w-full aspect-video bg-black">
               <source src="./bpsc_history_di_walkthrough.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>
         </div>
 
-        <!-- Bilingual History Bank Quick Preview (reads bpsc_history_quiz_en.json / hi.json if present) -->
         <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span id="di-json-status" class="text-slate-500 dark:text-slate-400 font-medium">
-            Separate files supported: <code class="font-mono">bpsc_history_quiz_en.json</code> &amp; <code class="font-mono">bpsc_history_quiz_hi.json</code>
+            Active bank: <code class="font-mono">bpsccce_prelims_60to71_history_cleaned.json</code>
           </span>
-          <button type="button" data-nav="pyq" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold active:scale-95 transition shrink-0">
-            Open PYQ Hub →
+          <button type="button" data-nav="subject-pyq" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold active:scale-95 transition shrink-0">
+            Open History PYQ →
           </button>
         </div>
       </section>
 
-      <!-- Simple Quick-Access Section Cards -->
       <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <button type="button" data-nav="pyq" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 font-extrabold text-xs">PYQ</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">Previous Year Questions</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Practice 11 untimed BPSC Prelims papers with instant check, answer keys &amp; review.</p>
           </div>
         </button>
-
         <button type="button" data-nav="notes" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 font-extrabold text-xs">NOTE</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Notes</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Concise subject-wise study notes for History, Geography, Polity &amp; Bihar Special.</p>
           </div>
         </button>
-
         <button type="button" data-nav="current-affairs" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 font-extrabold text-xs">CA</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">Current Affairs</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monthly Bihar, National, and International news digests tailored for Prelims.</p>
           </div>
         </button>
-
         <button type="button" data-nav="videos" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg>
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 font-extrabold text-xs">VID</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-rose-600 dark:group-hover:text-rose-400 transition">Videos</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Curated video lectures, PYQ discussions, and rapid revision sessions.</p>
           </div>
         </button>
-
         <button type="button" data-nav="subject-pyq" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-extrabold text-xs">
-            PYQ+
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-extrabold text-xs">PYQ+</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-violet-600 dark:group-hover:text-violet-400 transition">Subject Wise PYQ</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">History, Geography, Polity, Science, Economics, Mathematics &amp; Reasoning.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">History (60th–71st live), Geography, Polity, Science, Economics, Mathematics &amp; Reasoning.</p>
           </div>
         </button>
-
         <button type="button" data-nav="subject-pyq-video" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 font-extrabold text-xs">
-            VID+
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 font-extrabold text-xs">VID+</div>
           <div>
             <h3 class="text-base font-extrabold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition">Subject Wise PYQ Video</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject-wise video walkthroughs for History, Geography, Polity, Science, Economics, Mathematics &amp; Reasoning.</p>
@@ -286,13 +234,12 @@
       </section>
     </main>
 
-    <!-- ==================== VIEW 2: PREVIOUS YEAR QUESTIONS HUB ==================== -->
+    <!-- ==================== VIEW 2: PYQ HUB ==================== -->
     <main id="view-pyq" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
       <section class="anim-fade-up">
         <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/15">
           <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-200">Zero Countdown • Focused Mode</p>
           <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Select a Prelims Paper</h2>
-          <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 leading-relaxed">Each paper opens in a clean, full-screen smartphone interface with swipe navigation, instant explanations, and a slide-up question palette.</p>
           <div class="grid grid-cols-3 gap-2 mt-4">
             <div class="rounded-2xl bg-white/15 backdrop-blur-sm px-3 py-2 text-center">
               <div class="text-sm sm:text-base font-extrabold">11</div>
@@ -309,60 +256,56 @@
           </div>
         </div>
       </section>
-
       <section class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Available Papers</h3>
-          <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">11 Sets • Untimed</span>
-        </div>
         <div id="papers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </section>
     </main>
 
-    <!-- ==================== VIEW 3: NOTES ==================== -->
+    <!-- ==================== VIEW 3–5: PLACEHOLDERS ==================== -->
     <main id="view-notes" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
         <h2 class="text-xl font-extrabold">Study Notes</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Subject-wise PDFs and concise revision notes for BPSC 72nd Prelims will appear here soon.</p>
-        <div class="pt-2">
-          <button type="button" data-nav="pyq" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
-            Practice Previous Year Questions →
-          </button>
-        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Subject-wise PDFs and concise revision notes will appear here soon.</p>
       </div>
     </main>
-
-    <!-- ==================== VIEW 4: CURRENT AFFAIRS ==================== -->
     <main id="view-current-affairs" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
         <h2 class="text-xl font-extrabold">Current Affairs</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Monthly Bihar Special, National, and International current affairs compilations are coming soon.</p>
-        <div class="pt-2">
-          <button type="button" data-nav="pyq" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
-            Practice Previous Year Questions →
-          </button>
-        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Monthly Bihar, National, and International digests are coming soon.</p>
       </div>
     </main>
-
-    <!-- ==================== VIEW 5: VIDEOS ==================== -->
     <main id="view-videos" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
         <h2 class="text-xl font-extrabold">Videos</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Curated BPSC Prelims video lectures, marathon sessions, and PYQ walkthroughs will be added here.</p>
-        <div class="pt-2">
-          <button type="button" data-nav="pyq" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition">
-            Practice Previous Year Questions →
-          </button>
-        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Curated BPSC Prelims video lectures and walkthroughs will be added here.</p>
       </div>
     </main>
 
-    <!-- ==================== VIEW 6: SUBJECT WISE PYQ ==================== -->
+    <!-- ==================== VIEW 6: SUBJECT WISE PYQ (LIVE HISTORY) ==================== -->
     <main id="view-subject-pyq" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-5 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
-        <h2 class="text-xl font-extrabold">Subject Wise PYQ</h2>
-        <div id="subject-pyq-sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold">Subject Wise PYQ</h2>
+            <p id="subpyq-meta" class="text-xs text-slate-500 dark:text-slate-400">History (60th–71st) • Ready</p>
+          </div>
+          <button id="subpyq-toggle-ans" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            Show/Hide Answers
+          </button>
+        </div>
+
+        <div id="subject-pyq-sections" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+
+        <div id="history-pyq-panel" class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap gap-2">
+            <input id="subpyq-search" type="search" placeholder="Search question, UID, or explanation..."
+              class="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <select id="subpyq-exam" class="px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="ALL">All Exams</option>
+            </select>
+          </div>
+          <div id="subpyq-list" class="space-y-3"></div>
+        </div>
       </div>
     </main>
 
@@ -379,20 +322,15 @@
     </footer>
   </div>
 
-  <!-- ==================== VIEW 6: FULL-SCREEN TEST INTERFACE ==================== -->
+  <!-- ==================== FULL-SCREEN TEST INTERFACE ==================== -->
   <div id="view-test" class="hidden fixed inset-0 z-30 h-[100dvh] w-full flex flex-col bg-white dark:bg-slate-950">
     <header class="shrink-0 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 safe-pt">
       <div class="px-3 py-2 flex items-center justify-between gap-2">
-        <button id="btn-back-hub" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 active:scale-95 transition font-semibold text-xs">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-          <span class="hidden sm:inline">PYQs</span>
-        </button>
+        <button id="btn-back-hub" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold text-xs">PYQs</button>
         <div id="test-paper-title" class="text-sm font-extrabold tracking-tight truncate text-center flex-1">71st BPSC</div>
         <div class="flex items-center gap-1.5">
-          <button id="btn-instant-check" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700">Instant Check</button>
-          <button id="btn-open-palette" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
-            <span id="test-q-counter">1/1</span>
-          </button>
+          <button id="btn-instant-check" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700">Instant Check</button>
+          <button id="btn-open-palette" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-extrabold"><span id="test-q-counter">1/1</span></button>
         </div>
       </div>
       <div class="w-full h-1 bg-slate-100 dark:bg-slate-800">
@@ -418,21 +356,21 @@
 
     <footer class="shrink-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 pt-2.5 safe-pb">
       <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2">
-        <button id="btn-prev" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition disabled:opacity-40">Previous</button>
-        <button id="btn-mark" type="button" class="py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition">Review</button>
-        <button id="btn-clear" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-95 transition">Clear</button>
-        <button id="btn-next" type="button" class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm active:scale-95 transition">Next</button>
+        <button id="btn-prev" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs disabled:opacity-40">Previous</button>
+        <button id="btn-mark" type="button" class="py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs">Review</button>
+        <button id="btn-clear" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs">Clear</button>
+        <button id="btn-next" type="button" class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm">Next</button>
       </div>
     </footer>
   </div>
 
-  <!-- ==================== VIEW 7: RESULT & REVIEW PAGE ==================== -->
+  <!-- ==================== RESULT VIEW ==================== -->
   <div id="view-result" class="hidden min-h-[100dvh] flex flex-col bg-slate-50 dark:bg-slate-950">
     <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 safe-pt">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <button id="btn-result-home" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">← PYQs</button>
+        <button id="btn-result-home" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 font-bold text-xs">← PYQs</button>
         <div class="text-sm font-extrabold">Result &amp; Review</div>
-        <button id="btn-retry-paper" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">Retry</button>
+        <button id="btn-retry-paper" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Retry</button>
       </div>
     </header>
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5 pb-12">
@@ -448,100 +386,63 @@
           </div>
         </div>
         <div class="flex-1 w-full space-y-3 text-center sm:text-left">
-          <div>
-            <h2 id="res-paper-title" class="text-lg font-extrabold">71st BPSC Prelims</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Untimed session summary</p>
-          </div>
+          <h2 id="res-paper-title" class="text-lg font-extrabold">71st BPSC Prelims</h2>
           <div class="grid grid-cols-3 gap-2">
-            <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 p-2.5">
-              <div id="res-correct" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">0</div>
-              <div class="text-[10px] font-bold text-emerald-600/80 dark:text-emerald-400 uppercase">Correct</div>
-            </div>
-            <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/50 p-2.5">
-              <div id="res-wrong" class="text-lg font-extrabold text-rose-700 dark:text-rose-300">0</div>
-              <div class="text-[10px] font-bold text-rose-600/80 dark:text-rose-400 uppercase">Wrong</div>
-            </div>
-            <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-2.5">
-              <div id="res-skipped" class="text-lg font-extrabold text-slate-700 dark:text-slate-200">0</div>
-              <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Skipped</div>
-            </div>
+            <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 p-2.5"><div id="res-correct" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">0</div><div class="text-[10px] font-bold uppercase">Correct</div></div>
+            <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/50 p-2.5"><div id="res-wrong" class="text-lg font-extrabold text-rose-700 dark:text-rose-300">0</div><div class="text-[10px] font-bold uppercase">Wrong</div></div>
+            <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-2.5"><div id="res-skipped" class="text-lg font-extrabold">0</div><div class="text-[10px] font-bold uppercase">Skipped</div></div>
           </div>
         </div>
-      </section>
-      <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-        <h3 class="text-sm font-extrabold">Category-Wise Performance</h3>
-        <div id="category-breakdown" class="space-y-3"></div>
       </section>
       <section class="space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="text-sm font-extrabold">Detailed Review</h3>
-          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-            <button data-review-filter="all" class="review-filter-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white">All</button>
-            <button data-review-filter="correct" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Correct</button>
-            <button data-review-filter="wrong" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Wrong</button>
-            <button data-review-filter="skipped" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Skipped</button>
-            <button data-review-filter="marked" class="review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Marked</button>
-          </div>
-        </div>
+        <h3 class="text-sm font-extrabold">Detailed Review</h3>
         <div id="review-list" class="space-y-3"></div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== SLIDE-UP BOTTOM SHEET QUESTION PALETTE ==================== -->
+  <!-- MODALS -->
   <div id="palette-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
     <div id="palette-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[80dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
-      <div class="flex items-center justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div></div>
-      <div class="px-5 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
-        <div>
-          <h3 class="text-sm font-extrabold">Question Palette</h3>
-          <p id="palette-summary" class="text-[11px] text-slate-500 dark:text-slate-400">0 answered • 0 marked</p>
-        </div>
-        <button id="btn-close-palette" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition">Close</button>
-      </div>
-      <div class="px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold">
-        <button type="button" data-palette-filter="all" class="palette-filter-btn px-3 py-1 rounded-lg bg-indigo-600 text-white shrink-0">All</button>
-        <button type="button" data-palette-filter="answered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Answered</button>
-        <button type="button" data-palette-filter="unanswered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Unanswered</button>
-        <button type="button" data-palette-filter="marked" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Marked</button>
+      <div class="px-5 py-3 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-sm font-extrabold">Question Palette</h3>
+        <button id="btn-close-palette" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Close</button>
       </div>
       <div id="palette-grid" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
     </div>
   </div>
 
-  <!-- ==================== SLIDE-UP BOTTOM SHEET ANSWER KEY ==================== -->
   <div id="answer-key-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
     <div id="answer-key-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[84dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
-      <div class="flex items-center justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div></div>
       <div class="px-5 py-3 flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800">
         <div class="min-w-0">
           <h3 id="answer-key-title" class="text-sm font-extrabold truncate">Answer Key</h3>
-          <p id="answer-key-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Source JSON • 150 Qs</p>
+          <p id="answer-key-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Source JSON</p>
         </div>
-        <button id="btn-close-answer-key" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0 active:scale-95 transition">Close</button>
+        <button id="btn-close-answer-key" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">Close</button>
       </div>
       <div id="answer-key-list" class="p-4 overflow-y-auto space-y-3"></div>
     </div>
   </div>
 
-  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
   <div id="modal-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 anim-fade-up">
       <div>
         <h3 id="modal-title" class="text-base font-extrabold">Submit Practice Test?</h3>
-        <p id="modal-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed"></p>
+        <p id="modal-message" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5"></p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
-        <button id="modal-cancel" type="button" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">Cancel</button>
-        <button id="modal-confirm" type="button" class="py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">Submit</button>
+        <button id="modal-cancel" type="button" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs">Cancel</button>
+        <button id="modal-confirm" type="button" class="py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Submit</button>
       </div>
     </div>
   </div>
 
   <script>
+    const HISTORY_PYQ_FILE = './bpsccce_prelims_60to71_history_cleaned.json';
     const PAPER_CONFIG = [
       { id: '71st', badge: '71', title: '71st BPSC Prelims Questions', shortTitle: '71st BPSC', subtitle: 'Combined Competitive Exam', file: '71st_bpsc_questions.json', accent: 'from-indigo-600 to-violet-600', countLabel: '150 Qs • Untimed' },
       { id: '70th-re', badge: '70R', title: '70th BPSC Re-Exam Questions', shortTitle: '70th Re-Exam', subtitle: 'Re-Examination Paper', file: '70th_reexam_bpsc_questions.json', accent: 'from-fuchsia-600 to-pink-600', countLabel: '150 Qs • Untimed' },
@@ -558,11 +459,8 @@
 
     const CATEGORY_CHIPS = ['All', 'History', 'Geography', 'Polity', 'Economy', 'Science', 'Current Affairs', 'Reasoning & Math'];
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-
     const SAMPLE_QUESTIONS = {
-      '71st': [
-        { id: 1, cat: 'History', q: 'Who led the Revolt of 1857 in Bihar?', options: ['Nana Sahib', 'Tatya Tope', 'Kunwar Singh', 'Maulvi Ahmadullah'], ans: 2, exp: 'Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar.' }
-      ]
+      '71st': [{ id: 1, cat: 'History', q: 'Who led the Revolt of 1857 in Bihar?', options: ['Nana Sahib', 'Tatya Tope', 'Kunwar Singh', 'Maulvi Ahmadullah'], ans: 2, exp: 'Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar.' }]
     };
 
     const HISTORY_DI_DATA = {
@@ -576,50 +474,30 @@
     let lang = localStorage.getItem('bpsc_lang') || 'en';
     let stackChart = null;
     let optEChart = null;
+    let historyPyqData = null;
+    let historyShowAnswers = true;
+    let activeSubjectTab = 'HISTORY';
 
     const state = {
-      activePaper: null,
-      allQuestions: [],
-      activeCategory: 'All',
-      filteredIndices: [],
-      currentPos: 0,
-      answers: {},
-      reviewFlags: new Set(),
-      instantCheck: false,
-      lastDirection: 'next',
-      paletteFilter: 'all',
-      reviewFilter: 'all',
-      bestScores: JSON.parse(localStorage.getItem('bpsc_best_scores') || '{}'),
-      paperStatus: {}
+      activePaper: null, allQuestions: [], activeCategory: 'All', filteredIndices: [],
+      currentPos: 0, answers: {}, reviewFlags: new Set(), instantCheck: false,
+      bestScores: JSON.parse(localStorage.getItem('bpsc_best_scores') || '{}')
     };
 
     const $ = id => document.getElementById(id);
-    const appShell = $('app-shell');
-    const viewHome = $('view-home');
-    const viewPyq = $('view-pyq');
-    const viewNotes = $('view-notes');
-    const viewCA = $('view-current-affairs');
-    const viewVideos = $('view-videos');
-    const viewTest = $('view-test');
-    const viewResult = $('view-result');
-    const papersGrid = $('papers-grid');
-    const categoryChipsEl = $('category-chips');
-    const qContainer = $('question-container');
-    const optionsList = $('options-list');
-    const instantFeedback = $('instant-feedback');
-    const paletteOverlay = $('palette-overlay');
-    const paletteGrid = $('palette-grid');
-    const answerKeyOverlay = $('answer-key-overlay');
-    const answerKeyList = $('answer-key-list');
-    const modalOverlay = $('modal-overlay');
+    const appShell = $('app-shell'), viewHome = $('view-home'), viewPyq = $('view-pyq'),
+          viewNotes = $('view-notes'), viewCA = $('view-current-affairs'), viewVideos = $('view-videos'),
+          viewTest = $('view-test'), viewResult = $('view-result'), papersGrid = $('papers-grid'),
+          categoryChipsEl = $('category-chips'), optionsList = $('options-list'),
+          instantFeedback = $('instant-feedback'), paletteOverlay = $('palette-overlay'),
+          paletteGrid = $('palette-grid'), answerKeyOverlay = $('answer-key-overlay'),
+          answerKeyList = $('answer-key-list'), modalOverlay = $('modal-overlay');
     let modalConfirmCallback = null;
 
     function initTheme() {
       const saved = localStorage.getItem('bpsc_theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
     }
     $('btn-theme-home').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
@@ -630,23 +508,9 @@
     function applyLangUI() {
       $('btn-lang-home').textContent = lang === 'en' ? 'हिंदी' : 'English';
       $('home-cd-heading').textContent = lang === 'en' ? '72nd BPSC Prelims Countdown' : '72वीं BPSC प्रारंभिक परीक्षा काउंटडाउन';
-      $('home-cd-sub').textContent = lang === 'en'
-        ? 'Stay consistent and focused — every day counts toward the exam.'
-        : 'निरंतरता बनाए रखें — परीक्षा तक हर दिन महत्वपूर्ण है।';
-      $('di-heading').textContent = lang === 'en' ? 'BPSC History Prelims Trend Analysis' : 'बीपीएससी इतिहास प्रारंभिक परीक्षा रुझान विश्लेषण';
-      $('di-note').textContent = lang === 'en'
-        ? '60th–62nd & 63rd reflect the 80-question uploaded sets; 64th–71st show preliminary trend estimates (*update once all JSONs are uploaded).'
-        : '60वीं–62वीं व 63वीं अपलोड किए गए 80 प्रश्नों पर आधारित हैं; 64वीं–71वीं प्रारंभिक अनुमान (*सभी JSON अपलोड होने पर अपडेट करें)।';
-      $('di-chart1-title').textContent = lang === 'en' ? 'Sub-Section Distribution' : 'उप-खंड वितरण';
-      $('di-chart2-title').textContent = lang === 'en' ? 'Option E ("None / More than one") Rate %' : 'विकल्प E की आवृत्ति (%)';
-      $('di-video-title').textContent = lang === 'en' ? 'Video Walkthrough (With Audio)' : 'वीडियो व्याख्या (ऑडियो सहित)';
-      $('di-video-sub').textContent = lang === 'en'
-        ? 'Narrated summary of the 60th–71st History trend deck, plus the raw PPTX deck.'
-        : '60वीं–71वीं इतिहास रुझान डेक का ऑडियो सारांश, साथ ही मूल PPTX फ़ाइल।';
+      $('home-cd-sub').textContent = lang === 'en' ? 'Stay consistent and focused — every day counts toward the exam.' : 'निरंतरता बनाए रखें — परीक्षा तक हर दिन महत्वपूर्ण है।';
       renderHistoryCharts();
-      probeHistoryFiles();
     }
-
     $('btn-lang-home').addEventListener('click', () => {
       lang = lang === 'en' ? 'hi' : 'en';
       localStorage.setItem('bpsc_lang', lang);
@@ -658,81 +522,37 @@
       const isDark = document.documentElement.classList.contains('dark');
       const tickColor = isDark ? '#94a3b8' : '#475569';
       const gridColor = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(15,23,42,0.08)';
-
       stackChart?.destroy();
       optEChart?.destroy();
-
       stackChart = new Chart($('historyStackChart'), {
         type: 'bar',
         data: {
           labels: HISTORY_DI_DATA.labels,
           datasets: [
-            { label: lang === 'en' ? 'Ancient' : 'प्राचीन', data: HISTORY_DI_DATA.ancient, backgroundColor: '#0ea5e9' },
-            { label: lang === 'en' ? 'Medieval' : 'मध्यकालीन', data: HISTORY_DI_DATA.medieval, backgroundColor: '#8b5cf6' },
-            { label: lang === 'en' ? 'Modern & Bihar' : 'आधुनिक व बिहार', data: HISTORY_DI_DATA.modernBihar, backgroundColor: '#10b981' }
+            { label: 'Ancient', data: HISTORY_DI_DATA.ancient, backgroundColor: '#0ea5e9' },
+            { label: 'Medieval', data: HISTORY_DI_DATA.medieval, backgroundColor: '#8b5cf6' },
+            { label: 'Modern & Bihar', data: HISTORY_DI_DATA.modernBihar, backgroundColor: '#10b981' }
           ]
         },
-        options: {
-          responsive: true,
-          scales: {
-            x: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } },
-            y: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } }
-          },
-          plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } }
-        }
+        options: { responsive: true, scales: { x: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } }, y: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } } }, plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } } }
       });
-
       optEChart = new Chart($('optionETrendChart'), {
         type: 'line',
         data: {
           labels: HISTORY_DI_DATA.labels,
-          datasets: [{
-            label: lang === 'en' ? 'Option E %' : 'विकल्प E %',
-            data: HISTORY_DI_DATA.optionERate,
-            borderColor: '#f59e0b',
-            backgroundColor: 'rgba(245,158,11,0.15)',
-            tension: 0.3,
-            fill: true
-          }]
+          datasets: [{ label: 'Option E %', data: HISTORY_DI_DATA.optionERate, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', tension: 0.3, fill: true }]
         },
-        options: {
-          responsive: true,
-          scales: {
-            x: { ticks: { color: tickColor }, grid: { color: gridColor } },
-            y: { ticks: { color: tickColor }, grid: { color: gridColor } }
-          },
-          plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } }
-        }
+        options: { responsive: true, scales: { x: { ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: tickColor }, grid: { color: gridColor } } }, plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } } }
       });
-    }
-
-    async function probeHistoryFiles() {
-      const file = lang === 'en' ? 'bpsc_history_quiz_en.json' : 'bpsc_history_quiz_hi.json';
-      try {
-        const res = await fetch(file, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          const total = data.total_questions ?? (data.questions ? data.questions.length : 0);
-          $('di-json-status').textContent = lang === 'en'
-            ? `Loaded ${file} (${total} questions).`
-            : `${file} लोड हो गई (${total} प्रश्न)।`;
-        }
-      } catch (_) {
-        // Keep default status text if file is not yet placed in public/root
-      }
     }
 
     const EXAM_TARGET_MS = new Date('2027-01-17T00:00:00+05:30').getTime();
     function updateCountdown() {
       const diff = EXAM_TARGET_MS - Date.now();
       if (diff <= 0) {
-        $('cd-days').textContent = '00';
-        $('cd-hours').textContent = '00';
-        $('cd-minutes').textContent = '00';
-        $('cd-seconds').textContent = '00';
-        const statusEl = $('cd-status');
-        statusEl.textContent = 'Exam Day is Here! All the very best for 72nd BPSC Prelims.';
-        statusEl.classList.remove('hidden');
+        $('cd-days').textContent = $('cd-hours').textContent = $('cd-minutes').textContent = $('cd-seconds').textContent = '00';
+        $('cd-status').textContent = 'Exam Day is Here! All the very best for 72nd BPSC Prelims.';
+        $('cd-status').classList.remove('hidden');
         return;
       }
       $('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -767,7 +587,7 @@
         updateTopNav(name);
         if (name === 'home') renderHistoryCharts();
         if (name === 'pyq') renderHomeCards();
-        if (name === 'subject-pyq') renderSubjectSections('subject-pyq-sections', 'pyq');
+        if (name === 'subject-pyq') renderSubjectPyqView();
         if (name === 'subject-pyq-video') renderSubjectSections('subject-pyq-video-sections', 'video');
       }
       window.scrollTo(0, 0);
@@ -775,6 +595,7 @@
 
     document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => showView(el.dataset.nav)));
     const SUBJECT_LIST = ['HISTORY', 'GEOGRAPHY', 'POLITY', 'SCIENCE', 'ECONOMICS', 'MATHEMATICS AND REASONING'];
+
     function renderSubjectSections(containerId, mode) {
       const el = $(containerId);
       if (!el) return;
@@ -785,6 +606,90 @@
         </div>
       `).join('');
     }
+
+    function renderSubjectPyqView() {
+      const tabsEl = $('subject-pyq-sections');
+      tabsEl.innerHTML = SUBJECT_LIST.map(subj => {
+        const active = subj === activeSubjectTab;
+        return `<button type="button" data-subj="${subj}" class="subj-tab px-3 py-2 rounded-xl text-[11px] font-bold border ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800'}">${subj}</button>`;
+      }).join('');
+      tabsEl.querySelectorAll('.subj-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubjectTab = btn.dataset.subj;
+          renderSubjectPyqView();
+        });
+      });
+
+      if (activeSubjectTab === 'HISTORY') {
+        $('history-pyq-panel').classList.remove('hidden');
+        loadHistoryPyq();
+      } else {
+        $('history-pyq-panel').classList.add('hidden');
+        $('subpyq-meta').textContent = `${activeSubjectTab} • Coming soon`;
+      }
+    }
+
+    async function loadHistoryPyq() {
+      const metaEl = $('subpyq-meta');
+      const examSel = $('subpyq-exam');
+      const searchEl = $('subpyq-search');
+      const listEl = $('subpyq-list');
+      try {
+        if (!historyPyqData) {
+          const res = await fetch(HISTORY_PYQ_FILE, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          historyPyqData = await res.json();
+          const qs = Array.isArray(historyPyqData?.questions) ? historyPyqData.questions : [];
+          [...new Set(qs.map(q => q.exam).filter(Boolean))].forEach(exam => {
+            const opt = document.createElement('option');
+            opt.value = exam;
+            opt.textContent = exam;
+            examSel.appendChild(opt);
+          });
+          searchEl.addEventListener('input', renderHistoryList);
+          examSel.addEventListener('change', renderHistoryList);
+        }
+        renderHistoryList();
+      } catch (err) {
+        metaEl.textContent = `Could not load ${HISTORY_PYQ_FILE} (${err.message})`;
+      }
+    }
+
+    function renderHistoryList() {
+      const qs = Array.isArray(historyPyqData?.questions) ? historyPyqData.questions : [];
+      const term = ($('subpyq-search').value || '').trim().toLowerCase();
+      const examFilter = $('subpyq-exam').value;
+      const filtered = qs.filter(q => {
+        const okExam = examFilter === 'ALL' || q.exam === examFilter;
+        const okText = !term ||
+          String(q.question || '').toLowerCase().includes(term) ||
+          String(q.uid || '').toLowerCase().includes(term) ||
+          String(q.explanation || '').toLowerCase().includes(term);
+        return okExam && okText;
+      });
+      $('subpyq-meta').textContent = `${historyPyqData?.title || 'History PYQ'} • Showing ${filtered.length} of ${qs.length}`;
+      $('subpyq-list').innerHTML = filtered.map(q => {
+        const opts = Object.entries(q.options || {}).map(([k, v]) =>
+          `<li class="${historyShowAnswers && q.answer === k ? 'font-bold text-emerald-600 dark:text-emerald-400' : ''}"><strong>${k}.</strong> ${v}</li>`
+        ).join('');
+        return `
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 bg-slate-50/50 dark:bg-slate-950/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400">${q.exam || ''} ${q.year ? `(${q.year})` : ''}</span>
+              <span class="font-mono">${q.uid || ''}</span>
+            </div>
+            <p class="text-sm font-semibold">${q.id}. ${q.question}</p>
+            <ul class="text-xs space-y-1 pl-2">${opts}</ul>
+            ${historyShowAnswers && q.explanation ? `<p class="text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-200/70 dark:border-slate-800"><strong>Explanation:</strong> ${q.explanation}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+    $('subpyq-toggle-ans').addEventListener('click', () => {
+      historyShowAnswers = !historyShowAnswers;
+      renderHistoryList();
+    });
+
     $('btn-brand-home').addEventListener('click', () => showView('home'));
 
     function renderHomeCards() {
@@ -862,10 +767,7 @@
     $('answer-key-backdrop').addEventListener('click', () => answerKeyOverlay.classList.add('hidden'));
 
     async function startPaper(paper) {
-      state.activePaper = paper;
-      state.answers = {};
-      state.reviewFlags = new Set();
-      state.instantCheck = false;
+      state.activePaper = paper; state.answers = {}; state.reviewFlags = new Set(); state.instantCheck = false;
       $('test-paper-title').textContent = paper.shortTitle;
       showView('test');
       state.allQuestions = await loadPaperData(paper);
