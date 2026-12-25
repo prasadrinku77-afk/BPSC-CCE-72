@@ -1,4 +1,4 @@
-html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="antialiased">
 <head>
   <meta charset="UTF-8" />
@@ -172,15 +172,15 @@ html = """<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Presentation Deck (PPTX) -->
+        <!-- Walkthrough Video (MP4 with Sound) -->
         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                Presentation Deck (PPTX)
+              <h4 id="di-video-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Video Walkthrough (With Audio)
               </h4>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                Download the raw PowerPoint file or view slides inline.
+              <p id="di-video-sub" class="text-[11px] text-slate-500 dark:text-slate-400">
+                Narrated summary of the 60th–71st History trend deck, plus the raw PPTX deck.
               </p>
             </div>
             <a
@@ -192,14 +192,16 @@ html = """<!DOCTYPE html>
             </a>
           </div>
 
-          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
-            <iframe
-              src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fbpsc-cce-72.vercel.app%2FBPSC%2520History%2520Prelims%2520Pattern%2520Analysis%2520%252860th%25E2%2580%259371st%2529.pptx"
-              class="w-full h-72 sm:h-96"
-              frameborder="0"
-              loading="lazy"
-              title="BPSC History DI Presentation"
-            ></iframe>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              class="w-full aspect-video bg-black"
+            >
+              <source src="/bpsc_history_di_walkthrough.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
           </div>
         </div>
 
@@ -595,6 +597,10 @@ html = """<!DOCTYPE html>
         : '60वीं–62वीं व 63वीं अपलोड किए गए 80 प्रश्नों पर आधारित हैं; 64वीं–71वीं प्रारंभिक अनुमान (*सभी JSON अपलोड होने पर अपडेट करें)।';
       $('di-chart1-title').textContent = lang === 'en' ? 'Sub-Section Distribution' : 'उप-खंड वितरण';
       $('di-chart2-title').textContent = lang === 'en' ? 'Option E ("None / More than one") Rate %' : 'विकल्प E की आवृत्ति (%)';
+      $('di-video-title').textContent = lang === 'en' ? 'Video Walkthrough (With Audio)' : 'वीडियो व्याख्या (ऑडियो सहित)';
+      $('di-video-sub').textContent = lang === 'en'
+        ? 'Narrated summary of the 60th–71st History trend deck, plus the raw PPTX deck.'
+        : '60वीं–71वीं इतिहास रुझान डेक का ऑडियो सारांश, साथ ही मूल PPTX फ़ाइल।';
       renderHistoryCharts();
       probeHistoryFiles();
     }
@@ -924,7 +930,3 @@ html = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html)
-print("Wrote clean index.html with PPTX block")
