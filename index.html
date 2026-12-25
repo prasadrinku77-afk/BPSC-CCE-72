@@ -1,10 +1,12 @@
-<!DOCTYPE html>
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write("""<!DOCTYPE html>
 <html lang="en" class="antialiased">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>BPSC Prelims Mock Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,10 +69,15 @@
           </div>
         </button>
 
-        <button id="btn-theme-home" type="button" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition shrink-0">
-          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-lang-home" type="button" class="px-3 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 active:scale-95 transition shrink-0">
+            हिंदी
+          </button>
+          <button id="btn-theme-home" type="button" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition shrink-0">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Responsive Top Navigation Bar (5 Tabs) -->
@@ -93,7 +100,7 @@
       </nav>
     </header>
 
-    <!-- ==================== VIEW 1: SIMPLE HOME SCREEN WITH COUNTDOWN ==================== -->
+    <!-- ==================== VIEW 1: HOME SCREEN WITH COUNTDOWN + HISTORY DI ==================== -->
     <main id="view-home" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-6 anim-fade-up">
       <!-- Prominent Live Countdown Card -->
       <section class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/20 text-center space-y-5">
@@ -103,8 +110,8 @@
         </div>
 
         <div class="space-y-1.5">
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">72nd BPSC Prelims Countdown</h2>
-          <p class="text-xs sm:text-sm text-indigo-100">Stay consistent and focused — every day counts toward the exam.</p>
+          <h2 id="home-cd-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight">72nd BPSC Prelims Countdown</h2>
+          <p id="home-cd-sub" class="text-xs sm:text-sm text-indigo-100">Stay consistent and focused — every day counts toward the exam.</p>
         </div>
 
         <!-- Live Countdown Timer Boxes -->
@@ -127,6 +134,54 @@
           </div>
         </div>
         <p id="cd-status" class="hidden text-xs sm:text-sm font-bold text-emerald-200"></p>
+      </section>
+
+      <!-- History Prelims DI & Trend Analysis (60th-62nd to 71st) -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Data Interpretation • 60th–62nd to 71st</span>
+            <h3 id="di-heading" class="text-lg sm:text-xl font-extrabold mt-0.5">BPSC History Prelims Trend Analysis</h3>
+            <p id="di-note" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              60th–62nd &amp; 63rd reflect the 80-question uploaded sets; 64th–71st show preliminary trend estimates (*update once all JSONs are uploaded).
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 shrink-0">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-center">
+              <div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">~42%</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Modern &amp; Bihar</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-center">
+              <div class="text-sm font-extrabold text-sky-600 dark:text-sky-400">~24%</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Ancient</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-center">
+              <div class="text-sm font-extrabold text-amber-600 dark:text-amber-400">27%</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Peak Opt E (63rd)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-4">
+            <h4 id="di-chart1-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">Sub-Section Distribution</h4>
+            <canvas id="historyStackChart" height="210"></canvas>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-4">
+            <h4 id="di-chart2-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">Option E ("None / More than one") Rate %</h4>
+            <canvas id="optionETrendChart" height="210"></canvas>
+          </div>
+        </div>
+
+        <!-- Bilingual History Bank Quick Preview (reads bpsc_history_quiz_en.json / hi.json if present) -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <span id="di-json-status" class="text-slate-500 dark:text-slate-400 font-medium">
+            Separate files supported: <code class="font-mono">bpsc_history_quiz_en.json</code> &amp; <code class="font-mono">bpsc_history_quiz_hi.json</code>
+          </span>
+          <button type="button" data-nav="pyq" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold active:scale-95 transition shrink-0">
+            Open PYQ Hub →
+          </button>
+        </div>
       </section>
 
       <!-- Simple Quick-Access Section Cards -->
@@ -175,7 +230,6 @@
 
     <!-- ==================== VIEW 2: PREVIOUS YEAR QUESTIONS HUB ==================== -->
     <main id="view-pyq" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
-      <!-- Intro Banner (Moved here from Home) -->
       <section class="anim-fade-up">
         <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white p-5 sm:p-6 shadow-lg shadow-indigo-500/15">
           <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-200">Zero Countdown • Focused Mode</p>
@@ -198,7 +252,6 @@
         </div>
       </section>
 
-      <!-- Exam Cards Grid -->
       <section class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Available Papers</h3>
@@ -208,12 +261,9 @@
       </section>
     </main>
 
-    <!-- ==================== VIEW 3: NOTES (Placeholder) ==================== -->
+    <!-- ==================== VIEW 3: NOTES ==================== -->
     <main id="view-notes" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-        </div>
         <h2 class="text-xl font-extrabold">Study Notes</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Subject-wise PDFs and concise revision notes for BPSC 72nd Prelims will appear here soon.</p>
         <div class="pt-2">
@@ -224,12 +274,9 @@
       </div>
     </main>
 
-    <!-- ==================== VIEW 4: CURRENT AFFAIRS (Placeholder) ==================== -->
+    <!-- ==================== VIEW 4: CURRENT AFFAIRS ==================== -->
     <main id="view-current-affairs" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
-        </div>
         <h2 class="text-xl font-extrabold">Current Affairs</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Monthly Bihar Special, National, and International current affairs compilations are coming soon.</p>
         <div class="pt-2">
@@ -240,12 +287,9 @@
       </div>
     </main>
 
-    <!-- ==================== VIEW 5: VIDEOS (Placeholder) ==================== -->
+    <!-- ==================== VIEW 5: VIDEOS ==================== -->
     <main id="view-videos" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg>
-        </div>
         <h2 class="text-xl font-extrabold">Videos</h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Curated BPSC Prelims video lectures, marathon sessions, and PYQ walkthroughs will be added here.</p>
         <div class="pt-2">
@@ -263,49 +307,34 @@
 
   <!-- ==================== VIEW 6: FULL-SCREEN TEST INTERFACE ==================== -->
   <div id="view-test" class="hidden fixed inset-0 z-30 h-[100dvh] w-full flex flex-col bg-white dark:bg-slate-950">
-    <!-- Sticky Top Bar -->
     <header class="shrink-0 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 safe-pt">
       <div class="px-3 py-2 flex items-center justify-between gap-2">
         <button id="btn-back-hub" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 active:scale-95 transition font-semibold text-xs">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
           <span class="hidden sm:inline">PYQs</span>
         </button>
-
         <div id="test-paper-title" class="text-sm font-extrabold tracking-tight truncate text-center flex-1">71st BPSC</div>
-
         <div class="flex items-center gap-1.5">
-          <button id="btn-instant-check" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700">
-            Instant Check
-          </button>
+          <button id="btn-instant-check" type="button" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700">Instant Check</button>
           <button id="btn-open-palette" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
             <span id="test-q-counter">1/1</span>
           </button>
         </div>
       </div>
-
-      <!-- Thin Progress Bar (% Answered) -->
       <div class="w-full h-1 bg-slate-100 dark:bg-slate-800">
         <div id="test-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
       </div>
-
-      <!-- Horizontal Scrollable Category Filter Chips -->
       <div id="category-chips" class="flex items-center gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40"></div>
     </header>
 
-    <!-- Main Scrollable Question Area (Touch Swipe Target) -->
     <main id="question-swipe-area" class="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
       <div id="question-container" class="max-w-2xl mx-auto space-y-5 pb-6">
         <div class="flex items-center justify-between gap-2">
           <span id="q-cat-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">Category</span>
           <span id="q-status-badge" class="text-[11px] font-semibold text-slate-400"></span>
         </div>
-
         <h2 id="q-text" class="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-white"></h2>
-
         <div id="options-list" class="space-y-2.5"></div>
-
-        <!-- Instant Check Feedback Banner -->
         <div id="instant-feedback" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
           <div id="instant-feedback-title" class="font-extrabold mb-1"></div>
           <p id="instant-feedback-exp" class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm"></p>
@@ -313,21 +342,12 @@
       </div>
     </main>
 
-    <!-- Fixed Thumb-Friendly Bottom Navigation Bar -->
     <footer class="shrink-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 pt-2.5 safe-pb">
       <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2">
-        <button id="btn-prev" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition disabled:opacity-40">
-          Previous
-        </button>
-        <button id="btn-mark" type="button" class="py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition">
-          Review
-        </button>
-        <button id="btn-clear" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-95 transition">
-          Clear
-        </button>
-        <button id="btn-next" type="button" class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm active:scale-95 transition">
-          Next
-        </button>
+        <button id="btn-prev" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition disabled:opacity-40">Previous</button>
+        <button id="btn-mark" type="button" class="py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition">Review</button>
+        <button id="btn-clear" type="button" class="py-3 px-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-95 transition">Clear</button>
+        <button id="btn-next" type="button" class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm active:scale-95 transition">Next</button>
       </div>
     </footer>
   </div>
@@ -336,18 +356,12 @@
   <div id="view-result" class="hidden min-h-[100dvh] flex flex-col bg-slate-50 dark:bg-slate-950">
     <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 safe-pt">
       <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <button id="btn-result-home" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
-          ← PYQs
-        </button>
+        <button id="btn-result-home" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">← PYQs</button>
         <div class="text-sm font-extrabold">Result &amp; Review</div>
-        <button id="btn-retry-paper" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">
-          Retry
-        </button>
+        <button id="btn-retry-paper" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs active:scale-95 transition">Retry</button>
       </div>
     </header>
-
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5 pb-12">
-      <!-- Summary Card with Circular Accuracy Ring -->
       <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center gap-5">
         <div class="relative w-28 h-28 shrink-0">
           <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
@@ -359,7 +373,6 @@
             <span class="text-[10px] font-semibold text-slate-400 uppercase">Accuracy</span>
           </div>
         </div>
-
         <div class="flex-1 w-full space-y-3 text-center sm:text-left">
           <div>
             <h2 id="res-paper-title" class="text-lg font-extrabold">71st BPSC Prelims</h2>
@@ -381,14 +394,10 @@
           </div>
         </div>
       </section>
-
-      <!-- Category-Wise Accuracy Breakdown -->
       <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <h3 class="text-sm font-extrabold">Category-Wise Performance</h3>
         <div id="category-breakdown" class="space-y-3"></div>
       </section>
-
-      <!-- Filterable Question Review -->
       <section class="space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h3 class="text-sm font-extrabold">Detailed Review</h3>
@@ -409,9 +418,7 @@
   <div id="palette-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
     <div id="palette-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[80dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
-      <div class="flex items-center justify-center pt-2.5 pb-1">
-        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-      </div>
+      <div class="flex items-center justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div></div>
       <div class="px-5 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
         <div>
           <h3 class="text-sm font-extrabold">Question Palette</h3>
@@ -419,23 +426,12 @@
         </div>
         <button id="btn-close-palette" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition">Close</button>
       </div>
-
-      <!-- Legend -->
-      <div class="px-5 py-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span>Current</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Answered</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span>Marked</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span>Unanswered</span>
-      </div>
-
-      <!-- Palette Filter Tabs -->
       <div class="px-5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold">
         <button type="button" data-palette-filter="all" class="palette-filter-btn px-3 py-1 rounded-lg bg-indigo-600 text-white shrink-0">All</button>
         <button type="button" data-palette-filter="answered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Answered</button>
         <button type="button" data-palette-filter="unanswered" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Unanswered</button>
         <button type="button" data-palette-filter="marked" class="palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Marked</button>
       </div>
-
       <div id="palette-grid" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
     </div>
   </div>
@@ -444,9 +440,7 @@
   <div id="answer-key-overlay" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
     <div id="answer-key-backdrop" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
     <div class="relative bg-white dark:bg-slate-900 rounded-t-3xl max-h-[84dvh] flex flex-col shadow-2xl anim-sheet-up safe-pb">
-      <div class="flex items-center justify-center pt-2.5 pb-1">
-        <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-      </div>
+      <div class="flex items-center justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div></div>
       <div class="px-5 py-3 flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800">
         <div class="min-w-0">
           <h3 id="answer-key-title" class="text-sm font-extrabold truncate">Answer Key</h3>
@@ -474,7 +468,6 @@
   </div>
 
   <script>
-    // Exam Configuration (All 11 BPSC Prelims Datasets)
     const PAPER_CONFIG = [
       { id: '71st', badge: '71', title: '71st BPSC Prelims Questions', shortTitle: '71st BPSC', subtitle: 'Combined Competitive Exam', file: '71st_bpsc_questions.json', accent: 'from-indigo-600 to-violet-600', countLabel: '150 Qs • Untimed' },
       { id: '70th-re', badge: '70R', title: '70th BPSC Re-Exam Questions', shortTitle: '70th Re-Exam', subtitle: 'Re-Examination Paper', file: '70th_reexam_bpsc_questions.json', accent: 'from-fuchsia-600 to-pink-600', countLabel: '150 Qs • Untimed' },
@@ -492,61 +485,24 @@
     const CATEGORY_CHIPS = ['All', 'History', 'Geography', 'Polity', 'Economy', 'Science', 'Current Affairs', 'Reasoning & Math'];
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
-    // Compact built-in fallback questions for all 11 sets so preview works immediately
     const SAMPLE_QUESTIONS = {
       '71st': [
-        { id: 1, cat: 'Reasoning & Math', q: 'Out of four words given below, three are alike in some manner and fourth word is different. Find the different one.', options: ['MICROSCOPE', 'TELESCOPE', 'STETHOSCOPE', 'PERISCOPE'], ans: 2, exp: 'Microscope, Telescope, and Periscope are optical instruments used for viewing, whereas a Stethoscope is an acoustic medical device used for listening.' },
-        { id: 2, cat: 'History', q: 'Who led the Revolt of 1857 in Bihar?', options: ['Nana Sahib', 'Tatya Tope', 'Kunwar Singh', 'Maulvi Ahmadullah'], ans: 2, exp: 'Babu Kunwar Singh of Jagdishpur (Arrah) led the 1857 uprising in Bihar.' },
-        { id: 3, cat: 'Polity', q: 'Which Article of the Constitution of India deals with the Election Commission?', options: ['Article 324', 'Article 148', 'Article 342', 'Article 325'], ans: 0, exp: 'Article 324 vests superintendence, direction, and control of elections in the Election Commission of India.' },
-        { id: 4, cat: 'Science', q: 'When light passes from one medium to another, which property remains unchanged?', options: ['Velocity', 'Wavelength', 'Frequency', 'Refractive index'], ans: 2, exp: 'Frequency depends only on the light source and stays constant across media boundaries.' },
-        { id: 5, cat: 'Geography', q: 'In which district of Bihar is Valmiki National Park located?', options: ['Nalanda', 'Bhagalpur', 'West Champaran', 'East Champaran'], ans: 2, exp: 'Valmiki National Park, Bihar’s only national park, is situated in West Champaran district.' }
-      ],
-      '70th-re': [
-        { id: 1, cat: 'History', q: 'Which session of the Indian National Congress was presided over by Mahatma Gandhi?', options: ['Belgaum (1924)', 'Lahore (1929)', 'Karachi (1931)', 'Haripura (1938)'], ans: 0, exp: 'Mahatma Gandhi presided over the 1924 Belgaum session of the Indian National Congress.' },
-        { id: 2, cat: 'Polity', q: 'Which Schedule of the Indian Constitution deals with Anti-Defection law?', options: ['8th Schedule', '9th Schedule', '10th Schedule', '11th Schedule'], ans: 2, exp: 'The Tenth Schedule was added by the 52nd Constitutional Amendment Act, 1985.' }
-      ],
-      '70th': [
-        { id: 1, cat: 'Current Affairs', q: 'Which Bihar district is famous for Makhana GI tag cultivation?', options: ['Madhubani', 'Darbhanga', 'Purnia', 'None of the above/More than one of the above'], ans: 4, exp: 'Mithila Makhana GI covers multiple districts in Mithilanchal including Darbhanga and Madhubani.' },
-        { id: 2, cat: 'Economy', q: 'Which institution publishes the Economic Survey of India?', options: ['RBI', 'Ministry of Finance', 'NITI Aayog', 'MOSPI'], ans: 1, exp: 'The Department of Economic Affairs, Ministry of Finance prepares and tables the Economic Survey.' }
-      ],
-      '69th': [
-        { id: 1, cat: 'Geography', q: 'Which river forms the northern boundary of Bihar’s Rohtas plateau in part?', options: ['Son', 'Ganga', 'Kosi', 'Gandak'], ans: 1, exp: 'The Ganga flows along the northern plain while the Son drains the southwestern flank.' },
-        { id: 2, cat: 'Science', q: 'Which organelle is known as the powerhouse of the cell?', options: ['Ribosome', 'Mitochondria', 'Golgi body', 'Lysosome'], ans: 1, exp: 'Mitochondria generate most of the cell’s ATP supply.' }
-      ],
-      '68th': [
-        { id: 1, cat: 'History', q: 'Who founded the Atmiya Sabha in 1815?', options: ['Raja Ram Mohan Roy', 'Debendranath Tagore', 'Ishwar Chandra Vidyasagar', 'Swami Vivekananda'], ans: 0, exp: 'Raja Ram Mohan Roy established Atmiya Sabha in Calcutta in 1815.' },
-        { id: 2, cat: 'Polity', q: 'Maximum strength of the Lok Sabha prescribed by the Constitution is:', options: ['545', '550', '552', '543'], ans: 2, exp: 'Article 81 sets the maximum constitutional strength of the Lok Sabha at 552 (550 after abolishing Anglo-Indian nomination).' }
-      ],
-      '67th': [
-        { id: 1, cat: 'History', q: 'Who was the first Governor-General of independent India?', options: ['Lord Mountbatten', 'C. Rajagopalachari', 'Rajendra Prasad', 'Jawaharlal Nehru'], ans: 0, exp: 'Lord Mountbatten served as the first Governor-General of independent India; C. Rajagopalachari was the first Indian Governor-General.' },
-        { id: 2, cat: 'Geography', q: 'Kanwar Lake (Kabartal) wetland is situated in which district of Bihar?', options: ['Begusarai', 'Bhagalpur', 'Katihar', 'Supaul'], ans: 0, exp: 'Kanwar Lake Bird Sanctuary is located in Begusarai district.' }
-      ],
-      '66th': [
-        { id: 1, cat: 'History', q: 'Pietra dura (Parchin kari) is related to which of the following?', options: ['Carving floral designs by inlaying semi-precious stones into walls', 'Building slanting walls in minarets', 'Using arches in structures', 'Using marble in buildings', 'None of the above/More than one of the above'], ans: 0, exp: 'Pietra dura involves inlaying semi-precious stones into marble/walls to form floral and geometric patterns.' },
-        { id: 2, cat: 'History', q: 'By whom was the dual government system introduced in Bengal?', options: ['Warren Hastings', 'William Bentinck', 'Robert Clive', 'Lord Curzon', 'None of the above/More than one of the above'], ans: 2, exp: 'Robert Clive introduced dual government in Bengal in 1765 following the Treaty of Allahabad.' },
-        { id: 3, cat: 'Science', q: 'Milk is a poor source of which nutrient?', options: ['Calcium', 'Protein', 'Vitamin C', 'Carbohydrate', 'None of the above/More than one of the above'], ans: 2, exp: 'Milk contains negligible Vitamin C.' }
-      ],
-      '65th': [
-        { id: 1, cat: 'Polity', q: 'Which of the following was constituted under the Panchayati Raj system?', options: ['Khap Panchayat', 'Caste Panchayat', 'Gram Panchayat', 'Jan Panchayat', 'None of the above/More than one of the above'], ans: 2, exp: 'Gram Panchayat is a statutory local self-government body under the Panchayati Raj system.' },
-        { id: 2, cat: 'History', q: 'Who was the first Satyagrahi of the Individual Satyagraha Movement?', options: ['Sarojini Naidu', 'C. Rajagopalachari', 'Vinoba Bhave', 'Subhash Chandra Bose', 'None of the above/More than one of the above'], ans: 2, exp: 'Acharya Vinoba Bhave was chosen as the first Individual Satyagrahi in October 1940.' },
-        { id: 3, cat: 'Geography', q: 'Which district of Bihar recorded the highest sex ratio in Census 2011?', options: ['Siwan', 'Gopalganj', 'Saran', 'Kishanganj', 'None of the above/More than one of the above'], ans: 1, exp: 'Gopalganj recorded Bihar’s highest sex ratio (1,021) in the 2011 Census.' }
-      ],
-      '64th': [
-        { id: 1, cat: 'History', q: 'Who formed the Bihar Provincial Kisan Sabha?', options: ['Swami Sahajanand Saraswati', 'Ram Sundar Singh', 'Ganga Sharan Sinha', 'Ramanand Mishra', 'None of the above/More than one of the above'], ans: 0, exp: 'Swami Sahajanand Saraswati founded the Bihar Provincial Kisan Sabha in 1929.' },
-        { id: 2, cat: 'Economy', q: 'Who determines the minimum support price (MSP) recommendations in India?', options: ['CACP', 'Agriculture Ministry', 'Finance Commission', 'NABARD', 'None of the above/More than one of the above'], ans: 0, exp: 'The Commission for Agricultural Costs and Prices (CACP) recommends MSPs.' },
-        { id: 3, cat: 'Science', q: 'What is the molecular formula of glucose?', options: ['C6H22O11', 'C6H10O5', 'C6H12O6', 'C6H6O6', 'None of the above/More than one of the above'], ans: 2, exp: 'Glucose has the molecular formula C6H12O6.' }
-      ],
-      '63rd': [
-        { id: 1, cat: 'History', q: 'Who was the founder of the Servants of India Society?', options: ['Gopal Krishna Gokhale', 'Bal Gangadhar Tilak', 'M. G. Ranade', 'Dadabhai Naoroji'], ans: 0, exp: 'Gopal Krishna Gokhale founded the Servants of India Society in 1905.' },
-        { id: 2, cat: 'Geography', q: 'Which state is the largest producer of uranium in India?', options: ['Jharkhand', 'Andhra Pradesh', 'Rajasthan', 'Karnataka'], ans: 1, exp: 'Andhra Pradesh (Tummalapalle belt) holds major reserves/production share in recent assessments.' }
-      ],
-      '60-62nd': [
-        { id: 1, cat: 'Polity', q: 'Which Constitutional Amendment lowered the voting age from 21 to 18 years?', options: ['42nd Amendment', '44th Amendment', '61st Amendment', '73rd Amendment'], ans: 2, exp: 'The 61st Constitutional Amendment Act, 1988 reduced the voting age to 18.' },
-        { id: 2, cat: 'Science', q: 'Which gas is primarily responsible for the greenhouse effect?', options: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Argon'], ans: 2, exp: 'Carbon dioxide is a principal anthropogenic greenhouse gas.' }
+        { id: 1, cat: 'History', q: 'Who led the Revolt of 1857 in Bihar?', options: ['Nana Sahib', 'Tatya Tope', 'Kunwar Singh', 'Maulvi Ahmadullah'], ans: 2, exp: 'Babu Kunwar Singh of Jagdishpur led the 1857 uprising in Bihar.' }
       ]
     };
 
-    // App State
+    const HISTORY_DI_DATA = {
+      labels: ['60–62nd', '63rd', '64th*', '65th*', '66th*', '67th*', '68th*', '69th*', '70th*', '71st*'],
+      ancient: [10, 10, 9, 8, 9, 10, 8, 7, 8, 8],
+      medieval: [7, 6, 6, 7, 6, 6, 5, 6, 6, 6],
+      modernBihar: [23, 14, 15, 16, 15, 16, 15, 14, 15, 15],
+      optionERate: [10, 27, 22, 20, 24, 25, 18, 16, 15, 15]
+    };
+
+    let lang = localStorage.getItem('bpsc_lang') || 'en';
+    let stackChart = null;
+    let optEChart = null;
+
     const state = {
       activePaper: null,
       allQuestions: [],
@@ -563,7 +519,6 @@
       paperStatus: {}
     };
 
-    // DOM References
     const $ = id => document.getElementById(id);
     const appShell = $('app-shell');
     const viewHome = $('view-home');
@@ -583,10 +538,8 @@
     const answerKeyOverlay = $('answer-key-overlay');
     const answerKeyList = $('answer-key-list');
     const modalOverlay = $('modal-overlay');
-
     let modalConfirmCallback = null;
 
-    // Theme Handling
     function initTheme() {
       const saved = localStorage.getItem('bpsc_theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -597,9 +550,100 @@
     $('btn-theme-home').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('bpsc_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      renderHistoryCharts();
     });
 
-    // Live Countdown Timer: January 17, 2027 00:00:00 IST (+05:30)
+    function applyLangUI() {
+      $('btn-lang-home').textContent = lang === 'en' ? 'हिंदी' : 'English';
+      $('home-cd-heading').textContent = lang === 'en' ? '72nd BPSC Prelims Countdown' : '72वीं BPSC प्रारंभिक परीक्षा काउंटडाउन';
+      $('home-cd-sub').textContent = lang === 'en'
+        ? 'Stay consistent and focused — every day counts toward the exam.'
+        : 'निरंतरता बनाए रखें — परीक्षा तक हर दिन महत्वपूर्ण है।';
+      $('di-heading').textContent = lang === 'en' ? 'BPSC History Prelims Trend Analysis' : 'बीपीएससी इतिहास प्रारंभिक परीक्षा रुझान विश्लेषण';
+      $('di-note').textContent = lang === 'en'
+        ? '60th–62nd & 63rd reflect the 80-question uploaded sets; 64th–71st show preliminary trend estimates (*update once all JSONs are uploaded).'
+        : '60वीं–62वीं व 63वीं अपलोड किए गए 80 प्रश्नों पर आधारित हैं; 64वीं–71वीं प्रारंभिक अनुमान (*सभी JSON अपलोड होने पर अपडेट करें)।';
+      $('di-chart1-title').textContent = lang === 'en' ? 'Sub-Section Distribution' : 'उप-खंड वितरण';
+      $('di-chart2-title').textContent = lang === 'en' ? 'Option E ("None / More than one") Rate %' : 'विकल्प E की आवृत्ति (%)';
+      renderHistoryCharts();
+      probeHistoryFiles();
+    }
+
+    $('btn-lang-home').addEventListener('click', () => {
+      lang = lang === 'en' ? 'hi' : 'en';
+      localStorage.setItem('bpsc_lang', lang);
+      applyLangUI();
+    });
+
+    function renderHistoryCharts() {
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const gridColor = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(15,23,42,0.08)';
+
+      stackChart?.destroy();
+      optEChart?.destroy();
+
+      stackChart = new Chart($('historyStackChart'), {
+        type: 'bar',
+        data: {
+          labels: HISTORY_DI_DATA.labels,
+          datasets: [
+            { label: lang === 'en' ? 'Ancient' : 'प्राचीन', data: HISTORY_DI_DATA.ancient, backgroundColor: '#0ea5e9' },
+            { label: lang === 'en' ? 'Medieval' : 'मध्यकालीन', data: HISTORY_DI_DATA.medieval, backgroundColor: '#8b5cf6' },
+            { label: lang === 'en' ? 'Modern & Bihar' : 'आधुनिक व बिहार', data: HISTORY_DI_DATA.modernBihar, backgroundColor: '#10b981' }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } },
+            y: { stacked: true, ticks: { color: tickColor }, grid: { color: gridColor } }
+          },
+          plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } }
+        }
+      });
+
+      optEChart = new Chart($('optionETrendChart'), {
+        type: 'line',
+        data: {
+          labels: HISTORY_DI_DATA.labels,
+          datasets: [{
+            label: lang === 'en' ? 'Option E %' : 'विकल्प E %',
+            data: HISTORY_DI_DATA.optionERate,
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(245,158,11,0.15)',
+            tension: 0.3,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+            y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+          },
+          plugins: { legend: { labels: { color: tickColor, boxWidth: 12 } } }
+        }
+      });
+    }
+
+    async function probeHistoryFiles() {
+      const file = lang === 'en' ? 'bpsc_history_quiz_en.json' : 'bpsc_history_quiz_hi.json';
+      try {
+        const res = await fetch(file, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const total = data.total_questions ?? (data.questions ? data.questions.length : 0);
+          $('di-json-status').textContent = lang === 'en'
+            ? `Loaded ${file} (${total} questions).`
+            : `${file} लोड हो गई (${total} प्रश्न)।`;
+        }
+      } catch (_) {
+        // Keep default status text if file is not yet placed in public/root
+      }
+    }
+
     const EXAM_TARGET_MS = new Date('2027-01-17T00:00:00+05:30').getTime();
     function updateCountdown() {
       const diff = EXAM_TARGET_MS - Date.now();
@@ -613,18 +657,12 @@
         statusEl.classList.remove('hidden');
         return;
       }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      $('cd-days').textContent = String(days).padStart(2, '0');
-      $('cd-hours').textContent = String(hours).padStart(2, '0');
-      $('cd-minutes').textContent = String(minutes).padStart(2, '0');
-      $('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      $('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      $('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      $('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      $('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
 
-    // View & Top Navigation Switcher
     const SHELL_VIEWS = new Set(['home', 'pyq', 'notes', 'current-affairs', 'videos']);
     function updateTopNav(active) {
       document.querySelectorAll('.top-nav-btn').forEach(btn => {
@@ -640,7 +678,6 @@
       appShell.classList.toggle('hidden', !inShell);
       viewTest.classList.toggle('hidden', name !== 'test');
       viewResult.classList.toggle('hidden', name !== 'result');
-
       if (inShell) {
         viewHome.classList.toggle('hidden', name !== 'home');
         viewPyq.classList.toggle('hidden', name !== 'pyq');
@@ -648,103 +685,49 @@
         viewCA.classList.toggle('hidden', name !== 'current-affairs');
         viewVideos.classList.toggle('hidden', name !== 'videos');
         updateTopNav(name);
+        if (name === 'home') renderHistoryCharts();
         if (name === 'pyq') renderHomeCards();
       }
       window.scrollTo(0, 0);
     }
 
-    // Attach Top Nav & Quick Access Listeners
-    document.querySelectorAll('[data-nav]').forEach(el => {
-      el.addEventListener('click', () => showView(el.dataset.nav));
-    });
+    document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => showView(el.dataset.nav)));
     $('btn-brand-home').addEventListener('click', () => showView('home'));
 
-    // Render Previous Year Question Exam Cards (inside view-pyq)
     function renderHomeCards() {
       papersGrid.innerHTML = '';
       const scores = Object.values(state.bestScores).filter(v => typeof v === 'number');
       $('hub-best-score').textContent = scores.length ? `${Math.max(...scores)}%` : '—';
-
       PAPER_CONFIG.forEach(paper => {
         const best = state.bestScores[paper.id];
-        const status = state.paperStatus[paper.id];
-        const badgeText = status === 'loaded' ? `${paper.countLabel} • JSON` : paper.countLabel;
-        const bestBadge = best !== undefined
-          ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Best: ${best}%</span>`
-          : `<span class="text-[11px] font-medium text-slate-400">Not attempted</span>`;
-
         const card = document.createElement('div');
-        card.className = 'group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4';
+        card.className = 'group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4';
         card.innerHTML = `
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
-              <div class="min-w-9 h-11 px-2.5 rounded-2xl bg-gradient-to-br ${paper.accent} text-white flex items-center justify-center font-extrabold text-xs shadow-sm">
-                ${paper.badge}
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shrink-0">
-                ${badgeText}
-              </span>
+              <div class="min-w-9 h-11 px-2.5 rounded-2xl bg-gradient-to-br ${paper.accent} text-white flex items-center justify-center font-extrabold text-xs shadow-sm">${paper.badge}</div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shrink-0">${paper.countLabel}</span>
             </div>
             <div>
-              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition leading-snug">${paper.title}</h4>
-              <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 truncate" title="${paper.file}">${paper.file}</p>
+              <h4 class="text-base sm:text-lg font-extrabold leading-snug">${paper.title}</h4>
+              <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 truncate">${paper.file}</p>
             </div>
           </div>
           <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex items-center justify-between">
-              ${bestBadge}
-              <span class="text-[10px] font-semibold text-slate-400">${paper.subtitle}</span>
+            <div class="flex items-center justify-between text-[11px]">
+              ${best !== undefined ? `<span class="font-bold text-emerald-600 dark:text-emerald-400">Best: ${best}%</span>` : '<span class="text-slate-400">Not attempted</span>'}
+              <span class="text-slate-400">${paper.subtitle}</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-action="start" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs active:scale-95 transition flex items-center justify-center gap-1">
-                <span>Start Mock</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-              </button>
-              <button type="button" data-action="key" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition">
-                Answer Key
-              </button>
+              <button type="button" data-action="start" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">Start Mock</button>
+              <button type="button" data-action="key" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs transition">Answer Key</button>
             </div>
-          </div>
-        `;
+          </div>`;
         card.querySelector('[data-action="start"]').addEventListener('click', () => startPaper(paper));
         card.querySelector('[data-action="key"]').addEventListener('click', () => openAnswerKey(paper));
         papersGrid.appendChild(card);
       });
     }
-
-    // Slide-Up Answer Key Sheet
-    async function openAnswerKey(paper) {
-      $('answer-key-title').textContent = `${paper.shortTitle} — Answer Key`;
-      $('answer-key-subtitle').textContent = `Source: ${paper.file}`;
-      answerKeyList.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400">Loading answer key...</div>`;
-      answerKeyOverlay.classList.remove('hidden');
-
-      const questions = await loadPaperData(paper);
-      answerKeyList.innerHTML = '';
-
-      questions.forEach((q, idx) => {
-        const ansLetter = LETTERS[q.ans] || 'A';
-        const ansText = q.options && q.options[q.ans] ? q.options[q.ans] : '';
-        const item = document.createElement('div');
-        item.className = 'rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5';
-        item.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">Q${q.id || idx + 1} • ${normalizeCat(q.cat)}</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Ans: ${ansLetter}</span>
-          </div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">${q.q}</p>
-          <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">${ansLetter}) ${ansText}</p>
-          ${q.exp ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${q.exp}</p>` : ''}
-        `;
-        answerKeyList.appendChild(item);
-      });
-    }
-
-    function closeAnswerKey() {
-      answerKeyOverlay.classList.add('hidden');
-    }
-    $('btn-close-answer-key').addEventListener('click', closeAnswerKey);
-    $('answer-key-backdrop').addEventListener('click', closeAnswerKey);
 
     function normalizeCat(cat) {
       if (!cat) return 'General Studies';
@@ -753,9 +736,9 @@
       if (c.includes('current')) return 'Current Affairs';
       if (c.includes('hist')) return 'History';
       if (c.includes('geo')) return 'Geography';
-      if (c.includes('polit') || c.includes('const')) return 'Polity';
+      if (c.includes('polit')) return 'Polity';
       if (c.includes('econ')) return 'Economy';
-      if (c.includes('sci') || c.includes('bio') || c.includes('phys') || c.includes('chem')) return 'Science';
+      if (c.includes('sci')) return 'Science';
       return cat;
     }
 
@@ -764,51 +747,44 @@
         const res = await fetch(paper.file, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            state.paperStatus[paper.id] = 'loaded';
-            return data;
-          }
+          if (Array.isArray(data) && data.length > 0) return data;
         }
-      } catch (_) {
-        // Fallback to embedded sample questions in sandboxed/offline preview
-      }
-      state.paperStatus[paper.id] = 'sample';
+      } catch (_) {}
       return SAMPLE_QUESTIONS[paper.id] || SAMPLE_QUESTIONS['71st'];
     }
 
+    async function openAnswerKey(paper) {
+      $('answer-key-title').textContent = `${paper.shortTitle} — Answer Key`;
+      $('answer-key-subtitle').textContent = `Source: ${paper.file}`;
+      answerKeyList.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">Loading...</div>';
+      answerKeyOverlay.classList.remove('hidden');
+      const questions = await loadPaperData(paper);
+      answerKeyList.innerHTML = questions.map((q, i) => `
+        <div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-800/70 space-y-1">
+          <div class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400">Q${q.id || i + 1} • Ans: ${LETTERS[q.ans] || 'A'}</div>
+          <p class="text-xs font-semibold">${q.q}</p>
+        </div>`).join('');
+    }
+    $('btn-close-answer-key').addEventListener('click', () => answerKeyOverlay.classList.add('hidden'));
+    $('answer-key-backdrop').addEventListener('click', () => answerKeyOverlay.classList.add('hidden'));
+
     async function startPaper(paper) {
-      if (!paper) return;
       state.activePaper = paper;
       state.answers = {};
       state.reviewFlags = new Set();
       state.instantCheck = false;
-      state.lastDirection = 'next';
-      updateInstantCheckUI();
-
       $('test-paper-title').textContent = paper.shortTitle;
-      $('q-text').textContent = 'Loading questions...';
-      optionsList.innerHTML = '';
-      instantFeedback.classList.add('hidden');
       showView('test');
-
       state.allQuestions = await loadPaperData(paper);
       applyCategoryFilter('All', true);
     }
 
     function applyCategoryFilter(cat, rerenderChips = true) {
       state.activeCategory = cat;
-      if (cat === 'All') {
-        state.filteredIndices = state.allQuestions.map((_, i) => i);
-      } else {
-        state.filteredIndices = state.allQuestions
-          .map((q, i) => ({ cat: normalizeCat(q.cat), i }))
-          .filter(item => item.cat === cat)
-          .map(item => item.i);
-      }
-      if (state.filteredIndices.length === 0) {
-        state.filteredIndices = state.allQuestions.map((_, i) => i);
-        state.activeCategory = 'All';
-      }
+      state.filteredIndices = cat === 'All'
+        ? state.allQuestions.map((_, i) => i)
+        : state.allQuestions.map((q, i) => ({ cat: normalizeCat(q.cat), i })).filter(x => x.cat === cat).map(x => x.i);
+      if (!state.filteredIndices.length) state.filteredIndices = state.allQuestions.map((_, i) => i);
       state.currentPos = 0;
       if (rerenderChips) renderCategoryChips();
       renderQuestion();
@@ -817,392 +793,106 @@
     function renderCategoryChips() {
       categoryChipsEl.innerHTML = '';
       CATEGORY_CHIPS.forEach(cat => {
-        const count = cat === 'All'
-          ? state.allQuestions.length
-          : state.allQuestions.filter(q => normalizeCat(q.cat) === cat).length;
-        if (cat !== 'All' && count === 0) return;
-
-        const isActive = state.activeCategory === cat;
+        const count = cat === 'All' ? state.allQuestions.length : state.allQuestions.filter(q => normalizeCat(q.cat) === cat).length;
+        if (cat !== 'All' && !count) return;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 border transition active:scale-95 ${
-          isActive
-            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-        }`;
+        btn.className = `px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 border ${state.activeCategory === cat ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}`;
         btn.textContent = `${cat} (${count})`;
         btn.addEventListener('click', () => applyCategoryFilter(cat));
         categoryChipsEl.appendChild(btn);
       });
     }
 
-    // Render Current Question
     function renderQuestion() {
       const globalIdx = state.filteredIndices[state.currentPos];
       const q = state.allQuestions[globalIdx];
-      const totalAll = state.allQuestions.length;
-      const totalFiltered = state.filteredIndices.length;
       const answeredCount = Object.keys(state.answers).length;
       const userAns = state.answers[globalIdx];
-      const isMarked = state.reviewFlags.has(globalIdx);
-
-      // Update header & progress bar
-      $('test-q-counter').textContent = `${globalIdx + 1}/${totalAll}`;
-      $('test-progress-bar').style.width = `${(answeredCount / totalAll) * 100}%`;
-
-      // Animate container
-      qContainer.classList.remove('anim-slide-next', 'anim-slide-prev');
-      void qContainer.offsetWidth;
-      qContainer.classList.add(state.lastDirection === 'prev' ? 'anim-slide-prev' : 'anim-slide-next');
-
+      $('test-q-counter').textContent = `${globalIdx + 1}/${state.allQuestions.length}`;
+      $('test-progress-bar').style.width = `${(answeredCount / state.allQuestions.length) * 100}%`;
       $('q-cat-badge').textContent = normalizeCat(q.cat);
-      $('q-status-badge').textContent = isMarked ? 'Marked for review' : (userAns !== undefined ? 'Answered' : `Q${globalIdx + 1} of ${totalAll}`);
       $('q-text').textContent = `Q${q.id || globalIdx + 1}. ${q.q}`;
-
-      // Render Options (supports 4 or 5 options cleanly)
       optionsList.innerHTML = '';
       q.options.forEach((opt, optIdx) => {
         const isSelected = userAns === optIdx;
-        const showCheck = state.instantCheck && userAns !== undefined;
-        const isCorrect = optIdx === q.ans;
-
-        let cardStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100';
-        let letterStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-
-        if (showCheck) {
-          if (isCorrect) {
-            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100';
-            letterStyle = 'bg-emerald-500 text-white';
-          } else if (isSelected && !isCorrect) {
-            cardStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
-            letterStyle = 'bg-rose-500 text-white';
-          }
-        } else if (isSelected) {
-          cardStyle = 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500 text-indigo-900 dark:text-indigo-100 ring-1 ring-indigo-500';
-          letterStyle = 'bg-indigo-600 text-white';
-        }
-
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 active:scale-[0.985] transition-all ${cardStyle}`;
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${letterStyle}">${LETTERS[optIdx] || optIdx + 1}</span>
-          <span class="text-sm sm:text-[15px] font-medium leading-snug pt-0.5">${opt}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.answers[globalIdx] = optIdx;
-          renderQuestion();
-        });
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 ${isSelected ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold bg-slate-100 dark:bg-slate-800">${LETTERS[optIdx]}</span><span class="text-sm font-medium">${opt}</span>`;
+        btn.addEventListener('click', () => { state.answers[globalIdx] = optIdx; renderQuestion(); });
         optionsList.appendChild(btn);
       });
-
-      // Instant Check Feedback Banner
+      instantFeedback.classList.toggle('hidden', !(state.instantCheck && userAns !== undefined));
       if (state.instantCheck && userAns !== undefined) {
-        const isCorrect = userAns === q.ans;
-        instantFeedback.classList.remove('hidden');
-        instantFeedback.className = `rounded-2xl p-4 border text-sm leading-relaxed ${
-          isCorrect
-            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
-            : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800'
-        }`;
-        $('instant-feedback-title').className = `font-extrabold mb-1 ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`;
-        $('instant-feedback-title').textContent = isCorrect ? 'Correct!' : `Incorrect • Answer: ${LETTERS[q.ans]}`;
-        $('instant-feedback-exp').textContent = q.exp || 'No explanation provided.';
-      } else {
-        instantFeedback.classList.add('hidden');
+        $('instant-feedback-title').textContent = userAns === q.ans ? 'Correct!' : `Incorrect • Answer: ${LETTERS[q.ans]}`;
+        $('instant-feedback-exp').textContent = q.exp || '';
       }
-
-      // Bottom bar states
       $('btn-prev').disabled = state.currentPos === 0;
-      $('btn-next').textContent = state.currentPos === totalFiltered - 1 ? 'Submit' : 'Next';
-      $('btn-mark').textContent = isMarked ? 'Unmark' : 'Review';
-      $('btn-mark').className = isMarked
-        ? 'py-3 px-2 rounded-xl bg-amber-400 text-amber-950 border border-amber-400 font-bold text-xs active:scale-95 transition'
-        : 'py-3 px-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 font-bold text-xs active:scale-95 transition';
+      $('btn-next').textContent = state.currentPos === state.filteredIndices.length - 1 ? 'Submit' : 'Next';
     }
 
-    // Instant Check Toggle
-    function updateInstantCheckUI() {
-      const btn = $('btn-instant-check');
-      btn.className = state.instantCheck
-        ? 'px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-emerald-600 text-white border-emerald-600'
-        : 'px-2.5 py-1.5 rounded-full text-[11px] font-bold border transition active:scale-95 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-    }
-    $('btn-instant-check').addEventListener('click', () => {
-      state.instantCheck = !state.instantCheck;
-      updateInstantCheckUI();
-      renderQuestion();
+    $('btn-instant-check').addEventListener('click', () => { state.instantCheck = !state.instantCheck; renderQuestion(); });
+    $('btn-prev').addEventListener('click', () => { if (state.currentPos > 0) { state.currentPos--; renderQuestion(); } });
+    $('btn-next').addEventListener('click', () => {
+      if (state.currentPos < state.filteredIndices.length - 1) { state.currentPos++; renderQuestion(); }
+      else {
+        $('modal-message').textContent = `Answered: ${Object.keys(state.answers).length} / ${state.allQuestions.length}. Submit now?`;
+        modalConfirmCallback = showResults;
+        modalOverlay.classList.remove('hidden');
+      }
     });
-
-    // Bottom Navigation Actions
-    function goPrev() {
-      if (state.currentPos > 0) {
-        state.lastDirection = 'prev';
-        state.currentPos--;
-        renderQuestion();
-      }
-    }
-    function goNext() {
-      if (state.currentPos < state.filteredIndices.length - 1) {
-        state.lastDirection = 'next';
-        state.currentPos++;
-        renderQuestion();
-      } else {
-        openSubmitConfirm();
-      }
-    }
-    $('btn-prev').addEventListener('click', goPrev);
-    $('btn-next').addEventListener('click', goNext);
     $('btn-mark').addEventListener('click', () => {
-      const globalIdx = state.filteredIndices[state.currentPos];
-      if (state.reviewFlags.has(globalIdx)) state.reviewFlags.delete(globalIdx);
-      else state.reviewFlags.add(globalIdx);
+      const idx = state.filteredIndices[state.currentPos];
+      state.reviewFlags.has(idx) ? state.reviewFlags.delete(idx) : state.reviewFlags.add(idx);
       renderQuestion();
     });
-    $('btn-clear').addEventListener('click', () => {
-      const globalIdx = state.filteredIndices[state.currentPos];
-      delete state.answers[globalIdx];
-      renderQuestion();
-    });
-    // Return to Previous Year Questions Hub
+    $('btn-clear').addEventListener('click', () => { delete state.answers[state.filteredIndices[state.currentPos]]; renderQuestion(); });
     $('btn-back-hub').addEventListener('click', () => showView('pyq'));
 
-    // Touch Swipe Left/Right Navigation
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const swipeArea = $('question-swipe-area');
-    swipeArea.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    swipeArea.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        if (dx < 0) goNext();
-        else goPrev();
-      }
-    }, { passive: true });
-
-    // Bottom Sheet Question Palette
-    function updatePaletteFilterBtns() {
-      document.querySelectorAll('.palette-filter-btn').forEach(btn => {
-        const active = btn.dataset.paletteFilter === state.paletteFilter;
-        btn.className = active
-          ? 'palette-filter-btn px-3 py-1 rounded-lg bg-indigo-600 text-white shrink-0'
-          : 'palette-filter-btn px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0';
-      });
-    }
-    function renderPalette() {
-      const answeredCount = Object.keys(state.answers).length;
-      const markedCount = state.reviewFlags.size;
-      const currentGlobalIdx = state.filteredIndices[state.currentPos];
-      $('palette-summary').textContent = `${answeredCount} answered • ${markedCount} marked`;
-      paletteGrid.innerHTML = '';
-
-      state.allQuestions.forEach((_, idx) => {
-        const isAnswered = state.answers[idx] !== undefined;
-        const isMarked = state.reviewFlags.has(idx);
-        if (state.paletteFilter === 'answered' && !isAnswered) return;
-        if (state.paletteFilter === 'unanswered' && isAnswered) return;
-        if (state.paletteFilter === 'marked' && !isMarked) return;
-
-        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
-        if (idx === currentGlobalIdx) cls = 'bg-indigo-600 text-white ring-2 ring-indigo-300 dark:ring-indigo-500';
-        else if (isMarked) cls = 'bg-amber-400 text-amber-950';
-        else if (isAnswered) cls = 'bg-emerald-500 text-white';
-
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `aspect-square rounded-xl text-sm font-bold flex items-center justify-center active:scale-90 transition ${cls}`;
-        b.textContent = idx + 1;
-        b.addEventListener('click', () => {
-          state.activeCategory = 'All';
-          state.filteredIndices = state.allQuestions.map((_, i) => i);
-          state.lastDirection = idx >= currentGlobalIdx ? 'next' : 'prev';
-          state.currentPos = idx;
-          renderCategoryChips();
-          closePalette();
-          renderQuestion();
-        });
-        paletteGrid.appendChild(b);
-      });
-    }
-    function openPalette() {
-      state.paletteFilter = 'all';
-      updatePaletteFilterBtns();
-      renderPalette();
+    $('btn-open-palette').addEventListener('click', () => {
+      paletteGrid.innerHTML = state.allQuestions.map((_, i) => `<button type="button" class="aspect-square rounded-xl text-sm font-bold ${state.answers[i] !== undefined ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800'}" onclick="jumpToQ(${i})">${i + 1}</button>`).join('');
       paletteOverlay.classList.remove('hidden');
-    }
-    function closePalette() {
-      paletteOverlay.classList.add('hidden');
-    }
-    $('btn-open-palette').addEventListener('click', openPalette);
-    $('btn-close-palette').addEventListener('click', closePalette);
-    $('palette-backdrop').addEventListener('click', closePalette);
-    document.querySelectorAll('.palette-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.paletteFilter = btn.dataset.paletteFilter;
-        updatePaletteFilterBtns();
-        renderPalette();
-      });
     });
+    window.jumpToQ = idx => { state.activeCategory = 'All'; state.filteredIndices = state.allQuestions.map((_, i) => i); state.currentPos = idx; paletteOverlay.classList.add('hidden'); renderQuestion(); };
+    $('btn-close-palette').addEventListener('click', () => paletteOverlay.classList.add('hidden'));
+    $('palette-backdrop').addEventListener('click', () => paletteOverlay.classList.add('hidden'));
 
-    // Submit Confirmation Modal
-    function openSubmitConfirm() {
-      const total = state.allQuestions.length;
-      const answered = Object.keys(state.answers).length;
-      const unanswered = total - answered;
-      const marked = state.reviewFlags.size;
+    $('modal-cancel').addEventListener('click', () => modalOverlay.classList.add('hidden'));
+    $('modal-backdrop').addEventListener('click', () => modalOverlay.classList.add('hidden'));
+    $('modal-confirm').addEventListener('click', () => { modalOverlay.classList.add('hidden'); modalConfirmCallback?.(); });
 
-      $('modal-title').textContent = 'Submit Practice Test?';
-      $('modal-message').textContent = `Answered: ${answered} • Unanswered: ${unanswered} • Marked for Review: ${marked}. Ready to view your score and explanations?`;
-      modalConfirmCallback = showResults;
-      modalOverlay.classList.remove('hidden');
-    }
-    function closeModal() {
-      modalOverlay.classList.add('hidden');
-      modalConfirmCallback = null;
-    }
-    $('modal-cancel').addEventListener('click', closeModal);
-    $('modal-backdrop').addEventListener('click', closeModal);
-    $('modal-confirm').addEventListener('click', () => {
-      const cb = modalConfirmCallback;
-      closeModal();
-      if (cb) cb();
-    });
-
-    // Results & Review Page
     function showResults() {
       let correct = 0, wrong = 0, skipped = 0;
-      const catStats = {};
-
-      state.allQuestions.forEach((q, idx) => {
-        const cat = normalizeCat(q.cat);
-        if (!catStats[cat]) catStats[cat] = { total: 0, correct: 0 };
-        catStats[cat].total++;
-
-        const ans = state.answers[idx];
-        if (ans === undefined) skipped++;
-        else if (ans === q.ans) { correct++; catStats[cat].correct++; }
+      state.allQuestions.forEach((q, i) => {
+        const a = state.answers[i];
+        if (a === undefined) skipped++;
+        else if (a === q.ans) correct++;
         else wrong++;
       });
-
-      const attempted = correct + wrong;
-      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-
-      // Save Best Score
-      const prevBest = state.bestScores[state.activePaper.id];
-      if (prevBest === undefined || accuracy > prevBest) {
-        state.bestScores[state.activePaper.id] = accuracy;
-        localStorage.setItem('bpsc_best_scores', JSON.stringify(state.bestScores));
-      }
-
+      const acc = (correct + wrong) ? Math.round((correct / (correct + wrong)) * 100) : 0;
+      state.bestScores[state.activePaper.id] = Math.max(acc, state.bestScores[state.activePaper.id] || 0);
+      localStorage.setItem('bpsc_best_scores', JSON.stringify(state.bestScores));
       $('res-paper-title').textContent = state.activePaper.title;
-      $('res-accuracy').textContent = `${accuracy}%`;
+      $('res-accuracy').textContent = `${acc}%`;
       $('res-correct').textContent = correct;
       $('res-wrong').textContent = wrong;
       $('res-skipped').textContent = skipped;
-
-      const circumference = 263.89;
-      $('accuracy-ring').style.strokeDashoffset = circumference - (accuracy / 100) * circumference;
-
-      // Category breakdown bars
-      const breakdownEl = $('category-breakdown');
-      breakdownEl.innerHTML = '';
-      Object.entries(catStats).forEach(([cat, s]) => {
-        const pct = Math.round((s.correct / s.total) * 100);
-        const row = document.createElement('div');
-        row.className = 'space-y-1';
-        row.innerHTML = `
-          <div class="flex justify-between text-xs font-semibold">
-            <span>${cat}</span>
-            <span class="text-slate-500 dark:text-slate-400">${s.correct}/${s.total} (${pct}%)</span>
-          </div>
-          <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-indigo-600 transition-all duration-500" style="width:${pct}%"></div>
-          </div>
-        `;
-        breakdownEl.appendChild(row);
-      });
-
-      state.reviewFilter = 'all';
-      updateReviewFilterBtns();
-      renderReviewList();
+      $('accuracy-ring').style.strokeDashoffset = 263.89 - (acc / 100) * 263.89;
+      $('review-list').innerHTML = state.allQuestions.map((q, i) => `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-1"><div class="text-xs font-bold text-indigo-600">Q${q.id || i + 1} • Ans: ${LETTERS[q.ans]}</div><p class="text-sm font-semibold">${q.q}</p><p class="text-xs text-slate-500">${q.exp || ''}</p></div>`).join('');
       showView('result');
     }
-
-    function updateReviewFilterBtns() {
-      document.querySelectorAll('.review-filter-btn').forEach(btn => {
-        const active = btn.dataset.reviewFilter === state.reviewFilter;
-        btn.className = active
-          ? 'review-filter-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white'
-          : 'review-filter-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-      });
-    }
-
-    function renderReviewList() {
-      const listEl = $('review-list');
-      listEl.innerHTML = '';
-
-      const items = state.allQuestions.map((q, idx) => ({ q, idx, userAns: state.answers[idx] })).filter(item => {
-        if (state.reviewFilter === 'correct') return item.userAns !== undefined && item.userAns === item.q.ans;
-        if (state.reviewFilter === 'wrong') return item.userAns !== undefined && item.userAns !== item.q.ans;
-        if (state.reviewFilter === 'skipped') return item.userAns === undefined;
-        if (state.reviewFilter === 'marked') return state.reviewFlags.has(item.idx);
-        return true;
-      });
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">No questions match this filter.</div>`;
-        return;
-      }
-
-      items.forEach(({ q, idx, userAns }) => {
-        const isSkipped = userAns === undefined;
-        const isCorrect = !isSkipped && userAns === q.ans;
-        const badge = isSkipped
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Skipped</span>'
-          : isCorrect
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Correct</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Wrong</span>';
-
-        const card = document.createElement('div');
-        card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">Q${q.id || idx + 1} • ${normalizeCat(q.cat)}</span>
-            ${badge}
-          </div>
-          <p class="text-sm font-semibold leading-snug">${q.q}</p>
-          <div class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
-            <div><span class="font-bold text-emerald-600 dark:text-emerald-400">Correct:</span> ${LETTERS[q.ans]}) ${q.options[q.ans]}</div>
-            ${!isSkipped && !isCorrect ? `<div><span class="font-bold text-rose-600 dark:text-rose-400">Your Answer:</span> ${LETTERS[userAns]}) ${q.options[userAns]}</div>` : ''}
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl leading-relaxed">${q.exp || ''}</p>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll('.review-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.reviewFilter = btn.dataset.reviewFilter;
-        updateReviewFilterBtns();
-        renderReviewList();
-      });
-    });
-
-    // Return to Previous Year Questions Hub from Result View
     $('btn-result-home').addEventListener('click', () => showView('pyq'));
     $('btn-retry-paper').addEventListener('click', () => startPaper(state.activePaper));
 
-    // Init
     initTheme();
     updateCountdown();
     setInterval(updateCountdown, 1000);
     renderHomeCards();
+    applyLangUI();
     showView('home');
   </script>
 </body>
 </html>
+""")
+print("Saved updated index.html")
