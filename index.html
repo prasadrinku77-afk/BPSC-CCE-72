@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html = """<!DOCTYPE html>
 <html lang="en" class="antialiased">
 <head>
   <meta charset="UTF-8" />
@@ -169,6 +169,37 @@
           <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-4">
             <h4 id="di-chart2-title" class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">Option E ("None / More than one") Rate %</h4>
             <canvas id="optionETrendChart" height="210"></canvas>
+          </div>
+        </div>
+
+        <!-- Presentation Deck (PPTX) -->
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Presentation Deck (PPTX)
+              </h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Download the raw PowerPoint file or view slides inline.
+              </p>
+            </div>
+            <a
+              href="/BPSC%20History%20Prelims%20Pattern%20Analysis%20%2860th%E2%80%9371st%29.pptx"
+              download
+              class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition"
+            >
+              Download PPTX
+            </a>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <iframe
+              src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fbpsc-cce-72.vercel.app%2FBPSC%2520History%2520Prelims%2520Pattern%2520Analysis%2520%252860th%25E2%2580%259371st%2529.pptx"
+              class="w-full h-72 sm:h-96"
+              frameborder="0"
+              loading="lazy"
+              title="BPSC History DI Presentation"
+            ></iframe>
           </div>
         </div>
 
@@ -893,3 +924,7 @@
   </script>
 </body>
 </html>
+"""
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
+print("Wrote clean index.html with PPTX block")
