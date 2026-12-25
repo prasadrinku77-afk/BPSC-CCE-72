@@ -262,10 +262,61 @@
     </main>
 
     <!-- ==================== VIEW 3–5: PLACEHOLDERS ==================== -->
-    <main id="view-notes" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm text-center space-y-3">
-        <h2 class="text-xl font-extrabold">Study Notes</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Subject-wise PDFs and concise revision notes will appear here soon.</p>
+    <main id="view-notes" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-5 anim-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Study Notes • Prelims Hub</span>
+            <h2 class="text-xl font-extrabold mt-0.5">Study Notes</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Subject-wise PDFs and chronological revision packs for 72nd BPSC Prelims.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">History Ready</span>
+        </div>
+
+        <section id="notes-history-block" class="rounded-3xl p-5 border border-indigo-200/80 dark:border-indigo-800/70 bg-gradient-to-br from-indigo-50/70 via-white to-violet-50/60 dark:from-indigo-950/40 dark:via-slate-900 dark:to-violet-950/30 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white">History</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Vol. 1–21 Merged • 39 Pages</span>
+              </div>
+              <h3 class="text-lg font-extrabold">History — Chronological Master Notes (Vol. 1–21)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 max-w-2xl">
+                Modern, Ancient, Medieval, and Post-Independence India &amp; Bihar notes, 60th–71st PYQ trap sheets, matrices, glossary, Bihar 48-hour fact sheet, and portal runbooks.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a id="notes-history-open" href="./bpsc_history_vols_1_to_21_chronological.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
+                Open PDF
+              </a>
+              <a id="notes-history-download" href="./bpsc_history_vols_1_to_21_chronological.pdf" download="bpsc_history_vols_1_to_21_chronological.pdf" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition active:scale-95">
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <iframe id="notes-history-viewer" src="./bpsc_history_vols_1_to_21_chronological.pdf#view=FitH" title="BPSC History Notes Vol. 1-21" class="w-full h-[460px] sm:h-[560px]"></iframe>
+          </div>
+          <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            Repo root file: <span>bpsc_history_vols_1_to_21_chronological.pdf</span>
+          </p>
+        </section>
+
+        <section class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+            <div class="text-xs font-extrabold">Geography</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Coming soon</div>
+          </div>
+          <div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+            <div class="text-xs font-extrabold">Polity</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Coming soon</div>
+          </div>
+          <div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+            <div class="text-xs font-extrabold">Science &amp; Economy</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Coming soon</div>
+          </div>
+        </section>
       </div>
     </main>
     <main id="view-current-affairs" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 anim-fade-up">
@@ -444,6 +495,7 @@
   <script>
     const HISTORY_PYQ_FILE = './bpsccce_prelims_60to71_history_cleaned.json';
     const HISTORY_HINDI_PYQ_FILE = './bpsccce_prelims_60to71_history_pyq_hindi_deploy.json';
+    const HISTORY_NOTES_PDF = './bpsc_history_vols_1_to_21_chronological.pdf';
     const PAPER_CONFIG = [
       { id: '71st', badge: '71', title: '71st BPSC Prelims Questions', shortTitle: '71st BPSC', subtitle: 'Combined Competitive Exam', file: '71st_bpsc_questions.json', accent: 'from-indigo-600 to-violet-600', countLabel: '150 Qs • Untimed' },
       { id: '70th-re', badge: '70R', title: '70th BPSC Re-Exam Questions', shortTitle: '70th Re-Exam', subtitle: 'Re-Examination Paper', file: '70th_reexam_bpsc_questions.json', accent: 'from-fuchsia-600 to-pink-600', countLabel: '150 Qs • Untimed' },
@@ -904,6 +956,9 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
     renderHomeCards();
+    if ($('notes-history-open')) $('notes-history-open').href = HISTORY_NOTES_PDF;
+    if ($('notes-history-download')) $('notes-history-download').href = HISTORY_NOTES_PDF;
+    if ($('notes-history-viewer')) $('notes-history-viewer').src = `${HISTORY_NOTES_PDF}#view=FitH`;
     applyLangUI();
     showView('home');
   </script>
