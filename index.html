@@ -96,6 +96,12 @@
         <button type="button" data-nav="videos" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
           Videos
         </button>
+        <button type="button" data-nav="subject-pyq" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
+          Subject Wise PYQ
+        </button>
+        <button type="button" data-nav="subject-pyq-video" class="top-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition active:scale-95">
+          Subject Wise PYQ Video
+        </button>
       </nav>
     </header>
 
@@ -199,7 +205,7 @@
               playsinline
               class="w-full aspect-video bg-black"
             >
-              <source src="/bpsc_history_di_walkthrough.mp4" type="video/mp4" />
+              <source src="./bpsc_history_di_walkthrough.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>
@@ -255,6 +261,26 @@
           <div>
             <h3 class="text-base font-extrabold group-hover:text-rose-600 dark:group-hover:text-rose-400 transition">Videos</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Curated video lectures, PYQ discussions, and rapid revision sessions.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="subject-pyq" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
+          <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-extrabold text-xs">
+            PYQ+
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold group-hover:text-violet-600 dark:group-hover:text-violet-400 transition">Subject Wise PYQ</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">History, Geography, Polity, Science, Economics, Mathematics &amp; Reasoning.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="subject-pyq-video" class="group text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex items-start gap-4 active:scale-[0.985]">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 font-extrabold text-xs">
+            VID+
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition">Subject Wise PYQ Video</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Subject-wise video walkthroughs for History, Geography, Polity, Science, Economics, Mathematics &amp; Reasoning.</p>
           </div>
         </button>
       </section>
@@ -329,6 +355,22 @@
             Practice Previous Year Questions →
           </button>
         </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 6: SUBJECT WISE PYQ ==================== -->
+    <main id="view-subject-pyq" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-5 anim-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-xl font-extrabold">Subject Wise PYQ</h2>
+        <div id="subject-pyq-sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 7: SUBJECT WISE PYQ VIDEO ==================== -->
+    <main id="view-subject-pyq-video" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-5 anim-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-xl font-extrabold">Subject Wise PYQ Video</h2>
+        <div id="subject-pyq-video-sections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </main>
 
@@ -699,7 +741,7 @@
       $('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
 
-    const SHELL_VIEWS = new Set(['home', 'pyq', 'notes', 'current-affairs', 'videos']);
+    const SHELL_VIEWS = new Set(['home', 'pyq', 'notes', 'current-affairs', 'videos', 'subject-pyq', 'subject-pyq-video']);
     function updateTopNav(active) {
       document.querySelectorAll('.top-nav-btn').forEach(btn => {
         const isActive = btn.dataset.nav === active;
@@ -720,14 +762,29 @@
         viewNotes.classList.toggle('hidden', name !== 'notes');
         viewCA.classList.toggle('hidden', name !== 'current-affairs');
         viewVideos.classList.toggle('hidden', name !== 'videos');
+        $('view-subject-pyq').classList.toggle('hidden', name !== 'subject-pyq');
+        $('view-subject-pyq-video').classList.toggle('hidden', name !== 'subject-pyq-video');
         updateTopNav(name);
         if (name === 'home') renderHistoryCharts();
         if (name === 'pyq') renderHomeCards();
+        if (name === 'subject-pyq') renderSubjectSections('subject-pyq-sections', 'pyq');
+        if (name === 'subject-pyq-video') renderSubjectSections('subject-pyq-video-sections', 'video');
       }
       window.scrollTo(0, 0);
     }
 
     document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => showView(el.dataset.nav)));
+    const SUBJECT_LIST = ['HISTORY', 'GEOGRAPHY', 'POLITY', 'SCIENCE', 'ECONOMICS', 'MATHEMATICS AND REASONING'];
+    function renderSubjectSections(containerId, mode) {
+      const el = $(containerId);
+      if (!el) return;
+      el.innerHTML = SUBJECT_LIST.map(subj => `
+        <div class="rounded-2xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-2">
+          <h3 class="text-sm font-extrabold">${subj}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${mode === 'pyq' ? 'Previous Year Questions' : 'Previous Year Questions Video'}</p>
+        </div>
+      `).join('');
+    }
     $('btn-brand-home').addEventListener('click', () => showView('home'));
 
     function renderHomeCards() {
